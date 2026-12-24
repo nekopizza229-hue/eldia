@@ -527,7 +527,6 @@ img{max-width:100%}
  .hotspot{min-height:44px}
 }
 @media(max-width:420px){.grid-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.user-bar{font-size:.82rem}}
-<style>
 /* 手機骨架補強 2026-12-24：稱號防擠／測試收合／hover 位移停用 */
 @media(max-width:768px){
  .title-grid>*{min-width:0;overflow-wrap:anywhere}
@@ -535,6 +534,23 @@ img{max-width:100%}
  .g-card:hover,.race-card:hover{transform:none}
  #eldia-test-panel.test-collapsed{right:auto!important;padding:0!important;border-radius:999px;overflow:hidden}
  #eldia-test-panel.test-collapsed button{min-height:44px;padding:10px 18px}
+
+ /* 2026-12-24 實機截圖修正：建角／圖鑑／教學橫幅／測試鈕 */
+ #eldia-test-panel.test-collapsed{width:44px!important;height:44px!important;max-width:44px!important;border-radius:50%!important;left:8px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important}
+ #eldia-test-panel.test-collapsed button{white-space:nowrap;width:44px;height:44px;padding:0!important;font-size:11px;border-radius:50%}
+ #tut-banner{position:fixed!important;left:10px!important;right:10px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:none!important;box-sizing:border-box;padding:12px 12px 12px 82px!important;margin:0!important;z-index:85!important}
+ #tut-banner>div:first-child{width:64px!important;height:76px!important;left:6px!important}
+ #tut-reward{float:none!important;display:block;margin-top:2px}
+ #auth-box{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;box-sizing:border-box;max-height:88dvh;overflow-y:auto}
+ .reg-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .reg-grid select,.reg-grid input{width:100%;box-sizing:border-box}
+ #tab-towns>div{grid-template-columns:minmax(0,1fr)!important}
+ #explore-class-grid,#class-grid{grid-template-columns:minmax(0,1fr)!important}
+ .monster-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .monster-card{flex-direction:row!important;align-items:flex-start!important;text-align:left!important;padding:12px!important;gap:12px!important;min-width:0;width:100%;box-sizing:border-box}
+ .monster-card img{width:88px!important;height:88px!important;flex-basis:88px!important}
+ .monster-card>div{text-align:left!important;flex:1;min-width:0;overflow-wrap:anywhere}
+ .monster-card span{white-space:normal!important}
 }
 </style></head>
 <body>
@@ -1004,7 +1020,7 @@ showKingdomMonsters('dawn');
     <h2 id="auth-title">旅人帳號登入 / 註冊</h2>
     <div class="field"><label>帳號 ID</label><input id="auth-id"placeholder="例如：umi_eldia"></div>
     <div class="field"><label>密碼</label><input id="auth-pw"type="password"placeholder="請輸入密碼"></div>
-    <div id="register-fields"style="display:none;"><div style="display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start"><div style="background:#140f0a;border:1px solid #4a3b28;border-radius:10px;padding:14px;text-align:center"><div style="font-size:12px;color:#d4b886;font-weight:bold">旅人外觀預覽</div><div style="height:210px;display:flex;align-items:center;justify-content:center"><img id="reg-sprite" style="max-height:200px;image-rendering:pixelated"></div><div id="reg-sprite-cap" style="font-size:12px;color:#ffd97d;margin-bottom:8px"></div><div style="display:flex;gap:8px"><button class="btn btn-sm" style="flex:1" id="reg-g-m" onclick="setRegGender('M')">男性</button><button class="btn btn-sm" style="flex:1" id="reg-g-f" onclick="setRegGender('F')">女性</button></div></div><div>
+    <div id="register-fields"style="display:none;"><div class="reg-grid" style="display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start"><div style="background:#140f0a;border:1px solid #4a3b28;border-radius:10px;padding:14px;text-align:center"><div style="font-size:12px;color:#d4b886;font-weight:bold">旅人外觀預覽</div><div style="height:210px;display:flex;align-items:center;justify-content:center"><img id="reg-sprite" style="max-height:200px;image-rendering:pixelated"></div><div id="reg-sprite-cap" style="font-size:12px;color:#ffd97d;margin-bottom:8px"></div><div style="display:flex;gap:8px"><button class="btn btn-sm" style="flex:1" id="reg-g-m" onclick="setRegGender('M')">男性</button><button class="btn btn-sm" style="flex:1" id="reg-g-f" onclick="setRegGender('F')">女性</button></div></div><div>
       <div class="field"><label>旅人名稱</label><input id="auth-name"placeholder="角色名稱"></div>
       <div class="field">
         <label>所屬王國</label>

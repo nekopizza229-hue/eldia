@@ -274,7 +274,6 @@ img{max-width:100%}
  .summary-party{grid-template-columns:1fr}
  .summary-currencies{flex-wrap:wrap;gap:8px}
 }
-<style>
 /* 手機骨架補強 2026-12-24：底部高頻列＋更多抽屜／稱號摘要／戰鬥高度／測試收合 */
 #nav-more{display:none}
 @media(max-width:768px){
@@ -299,7 +298,7 @@ img{max-width:100%}
  .eslot.alive:hover{outline:none}
  .wave-next-btn:hover{filter:none}
  /* 測試面板收合小按鈕 */
- #eldia-test-panel.test-collapsed{right:auto!important;padding:0!important;border-radius:999px;overflow:hidden}
+ #eldia-test-panel.test-collapsed{right:auto!important;width:fit-content!important;max-width:fit-content!important;padding:0!important;border-radius:999px;overflow:hidden}
  #eldia-test-panel.test-collapsed button{min-height:44px;padding:10px 18px}
 }
 @media(max-width:768px) and (max-height:760px){
