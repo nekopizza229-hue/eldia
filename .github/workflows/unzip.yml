@@ -9,14 +9,31 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract site to repository root
         run: |
-          unzip -o eldia-github.zip
-          rm eldia-github.zip .github/workflows/unzip.yml
+          unzip -o eldia-github-v2.zip
+          rm eldia-github.zip eldia-github-v2.zip .github/workflows/unzip.yml
           test -f index.html
           test -f rpg.html
           test -d images
           test -d audio
+          python3 - <<'PY'
+          import os, re, sys, urllib.parse
+          missing=[]; checked=0
+          for page in ['index.html','rpg.html']:
+              text=open(page,encoding='utf-8',errors='ignore').read()
+              refs=re.findall(r'''(?:src|href)\s*=\s*["']([^"']+)["']''',text)
+              refs+=re.findall(r"(?:images|audio)/[^\s\"'()<>`,;\]}]+",text)
+              for ref in sorted(set(refs)):
+                  if ref.startswith(('http://','https://','//','#','data:','mailto:','javascript:','tel:')): continue
+                  path=urllib.parse.unquote(ref.split('#')[0].split('?')[0])
+                  while path.startswith('./'): path=path[2:]
+                  if not path: continue
+                  checked+=1
+                  if not os.path.exists(path): missing.append(page+' -> '+ref)
+          print('checked',checked,'missing',missing)
+          sys.exit(1 if missing else 0)
+          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Add Eldia site files"
+          git commit -m "Add Eldia site files v2"
           git push
