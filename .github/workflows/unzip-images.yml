@@ -1,7 +1,7 @@
 name: unzip-images
 on:
   push:
-    paths: ['images-a.zip','images-b.zip','equip-kingdom.zip']
+    paths: ['images-a.zip','images-b.zip','equip-kingdom.zip','equip-kingdom2.zip']
 permissions:
   contents: write
 jobs:
@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           for z in images-a.zip images-b.zip; do if [ -f "$z" ]; then unzip -o "$z"; rm "$z"; fi; done
-          if [ -f equip-kingdom.zip ]; then mkdir -p images/equipment /tmp/equip; unzip -o equip-kingdom.zip -d /tmp/equip; find /tmp/equip -type f -exec cp -f {} images/equipment/ \; ; rm equip-kingdom.zip; ls images/equipment | wc -l; fi
+          for z in equip-kingdom.zip equip-kingdom2.zip; do if [ -f "$z" ]; then mkdir -p images/equipment /tmp/equip; unzip -o "$z" -d /tmp/equip; find /tmp/equip -type f -exec cp -f {} images/equipment/ \; ; rm "$z"; ls images/equipment | wc -l; fi; done
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -A
