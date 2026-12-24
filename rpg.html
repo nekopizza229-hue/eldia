@@ -3482,8 +3482,8 @@ function skillDetailHtml(job,idx,cur){const d=(typeof SKILL_DETAIL!=='undefined'
 function passiveCardsHtml(name,job,prog,skLv){
  const list=PASSIVES[job]||[];
  const cards=list.map((x,i)=>{const idx=6+i;const cur=skLv[idx]||0;const max=x[2];
-  return '<div style="background:#221a12;border:1px solid '+(cur>=max?'#ffd97d':'#52402b')+';border-radius:10px;padding:12px;text-align:left;display:flex;flex-direction:column;height:100%;box-sizing:border-box">'
-  +'<div style="display:flex;justify-content:space-between"><b style="color:#ffd97d"><span style="background:#36291b;color:#e2cfa8;border-radius:4px;padding:1px 6px;font-size:.75rem;margin-right:5px">被'+(i+1)+'</span>'+(cur>=max?'★ ':'')+x[0]+'</b><span style="color:#a8e6a3;font-weight:900;font-size:.85rem">Lv.'+cur+'/'+max+'</span></div>'
+  return '<div style="background:#221a12;border:1px solid '+(cur>=max?'#ffd97d':'#52402b')+';border-radius:10px;padding:12px;text-align:left;display:flex;flex-direction:column;height:100%;box-sizing:border-box;min-width:0;overflow:hidden">'
+  +'<div style="display:flex;justify-content:space-between;gap:6px;min-width:0"><b style="color:#ffd97d;min-width:0"><span style="background:#36291b;color:#e2cfa8;border-radius:4px;padding:1px 6px;font-size:.75rem;margin-right:5px">被'+(i+1)+'</span>'+(cur>=max?'★ ':'')+x[0]+'</b><span style="color:#a8e6a3;font-weight:900;font-size:.78rem;white-space:nowrap">Lv.'+cur+'/'+max+'</span></div>'
   +'<div style="color:#9e8c74;font-size:.72rem;margin:4px 0">被動技能・每點提升</div><div style="font-size:.9rem">'+passiveCurText(x,cur)+'</div>'
   +'<div style="margin-top:auto;padding-top:8px">'+(cur>=max?'<div style="text-align:center;color:#ffd97d;background:#19130d;border-radius:6px;padding:5px">已達滿級</div>'
     :availSp(name,prog)>0?'<button onclick="upgradeSkill(\''+name+'\','+idx+')" style="font-family:inherit;width:100%;background:linear-gradient(180deg,#e5b354,#b57c1e);border:1px solid #ffe082;border-radius:6px;padding:6px;font-weight:900;cursor:pointer;color:#1b1208">＋ 升級被動（消耗 1 點）</button>'
