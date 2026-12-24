@@ -870,7 +870,7 @@ function renderMonsterDetail(){
 
 const CODEX_NAMES={dawn:'晨曦王國',frost:'凜霜王國',arcane:'奧術王國',azure:'碧潮王國'};
 function showKingdomMonsters(k){
- let defeated=JSON.parse(localStorage.getItem('eldia_defeated')||'[]'); /* 測試模式：主網頁怪物圖鑑全亮 */ defeated=[...new Set(Object.values(MONSTER_CODEX).flat().map(x=>x[0]))];
+ let defeated=JSON.parse(localStorage.getItem('eldia_defeated')||'[]'); if(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE&&localStorage.getItem('eldia_gacha_current_v7'))defeated=[...new Set(Object.values(MONSTER_CODEX).flat().map(x=>x[0]))];
  const list=MONSTER_CODEX[k];
  document.getElementById('kingdom-monsters').innerHTML='<b style="color:var(--gold)">'+CODEX_NAMES[k]+'（'+list.filter(x=>defeated.includes(x[0])).length+'/'+list.length+'）</b><div class="monster-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px">'
  +list.map((x,xi)=>{const un=defeated.includes(x[0]);const im=MONSTER_IMG[x[0]]?'images/monsters/'+MONSTER_IMG[x[0]]+'.webp':'';const _tm=(x[6]||'').match(/^【(首領|菁英|稀有)】\s*/);const _tag=monsterTagHtml('【'+(_tm?_tm[1]:'普通')+'】');const _note=_tm?x[6].slice(_tm[0].length):x[6];
@@ -893,7 +893,8 @@ showKingdomMonsters('dawn');
         <h3 id="guide-start">開始冒險</h3>
         <ul>
           <li>先點右上角「註冊建角」，建立旅人帳號，選擇王國、種族與職業。新帳號會獲得 3200 星輝晶石。</li>
-          <li>帳號與進度保存在目前瀏覽器中，換裝置前請先匯出存檔（見下方存檔教學）。</li>
+          <li>建立角色後，嗚咪會進行 6 步新手教學，依序完成即可熟悉基本操作。</li>
+          <li>帳號與進度保存在目前瀏覽器中，換裝置前請先匯出存檔（見存檔教學）。</li>
         </ul>
       </div>
       <div class="card-box">
@@ -950,7 +951,7 @@ showKingdomMonsters('dawn');
         </ul>
       </div>
       <div class="card-box">
-        <h3>支援卡與裝備</h3>
+        <h3>裝備與稱號</h3>
         <ul>
           <li>祈願可獲得支援卡，最多同時裝備 3 張，效果套用於全隊。加成類型包含攻擊、生命、防禦、經驗、金幣與幸運，可依需求自由搭配。</li>
           <li>重複支援卡可用於升星，最高 5 星，並進一步提升加成。不同王國的支援卡取得後即可使用，無須等待該王國解鎖。</li>
@@ -976,12 +977,41 @@ showKingdomMonsters('dawn');
           <li>100 銅幣＝1 銀幣，100 銀幣＝1 金幣。抽卡用星輝晶石：單抽 160、十連 1600，十連保證 SR 以上，累計 80 抽必出 SSR／UR；補給每小時整點 320 晶石、每日 00:00 有 1600 晶石。</li>
         </ul>
       </div>
+      <div class="card-box">
+        <h3>四大王國</h3>
+        <ul>
+          <li>晨曦王國：旅程起點，晨星鎮與翠影森林所在。</li>
+          <li>凜霜王國：總探索度 25% 解鎖，雪原與鐵砧鎮。</li>
+          <li>奧術王國：總探索度 50% 解鎖，星塔城與遺跡。</li>
+          <li>碧潮王國：總探索度 75% 解鎖，海岸與翠葉聚落。</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h3>支援卡</h3>
+        <ul>
+          <li>祈願可獲得支援卡，最多同時裝備 3 張，效果套用於全隊。加成類型包含攻擊、生命、防禦、經驗、金幣與幸運，可依需求自由搭配。</li>
+          <li>重複支援卡可用於升星，最高 5 星，並進一步提升加成。不同王國的支援卡取得後即可使用，無須等待該王國解鎖。</li>
+          <li>支援卡升至 5 星後，多餘的重複卡可分解為粉塵，兌換指定 SSR／UR 卡片。</li>
+        </ul>
+      </div>
+      <div class="card-box">
+        <h3>實戰小貼士</h3>
+        <ul>
+          <li>戰鬥中可開啟「狀態圖示指南」，查詢灼燒、中毒、破甲、易傷等效果。</li>
+          <li>前期可善用「防禦蓄力」應對第 5 波菁英戰與第 10 波首領戰。</li>
+          <li>商店購買的藥水會先進入共用倉庫，出發前請放入個人背包，戰鬥中才可使用。</li>
+          <li>商店與武器店於 Lv.5 解鎖，可作為前期升級目標。</li>
+        </ul>
+      </div>
       <div class="card-box"><h3>存檔教學</h3><ul><li>匯出：登入後點上方「匯出存檔」，下載 .json 備份。</li><li>匯入：新裝置點右上角登入，再點「匯入存檔」選擇檔案。</li><li>存檔含帳號資料，請自己保管不要公開。</li></ul></div>
+      <div class="card-box"><h3>存檔注意事項</h3><ul><li>清除瀏覽器資料或使用無痕模式，可能導致進度遺失。</li><li>獲得稀有卡片或完成王國首通後，建議匯出一次存檔備份。</li><li>匯入存檔會覆蓋目前裝置上的同帳號資料，操作前請確認檔案為最新版本。</li></ul></div>
+      <div class="card-box"><h3>常見問題</h3><ul><li>換瀏覽器找不到帳號：存檔保存在原瀏覽器中，請先於原瀏覽器匯出，再至新瀏覽器匯入。</li><li>存檔檔案無法讀取：請勿手動修改 .json 內容，以免格式錯誤。</li></ul></div>
       <div class="card-box">
         <h3>圖鑑</h3>
         <ul>
-          <li>抽到的卡片會收錄在圖鑑中，可依王國與稀有度篩選。</li>
-          <li>點擊已收錄的卡片，可以閱讀它的記事。</li>
+          <li>支援卡圖鑑：收錄已獲得的卡片，可依王國與稀有度篩選，點擊可閱讀記事。</li>
+          <li>裝備圖鑑：共 153 件，收錄里程碑與套裝稱號加成，解鎖後永久疊加。</li>
+          <li>怪物圖鑑：擊敗怪物後解鎖記事；各王國全收集可領取 800 星輝晶石與稱號。</li>
         </ul>
       </div>
     </div>
@@ -2893,7 +2923,7 @@ renderUI();
 renderCodex();
 </script>
 <script>
-function showGuide(cat){const groups={start:['開始冒險','世界地圖'],gacha:['祈願祭壇','補給與粉塵','圖鑑'],rpg:['冒險探索 RPG','戰鬥與 MP','技能點（共 60 點）','支援卡與裝備','探索、委託與王國解鎖','城鎮設施與貨幣'],save:['存檔教學','匯出存檔','匯入存檔']};document.querySelectorAll('#tab-guide .card-box').forEach(b=>{b.style.display=groups[cat].some(t=>b.textContent.includes(t))?'block':'none';});}
+function showGuide(cat){const groups={start:['開始冒險','世界地圖','四大王國'],gacha:['祈願祭壇（抽卡）','補給與粉塵','支援卡','圖鑑'],rpg:['冒險探索 RPG・第一次玩','戰鬥與 MP','技能點（共 60 點）','裝備與稱號','探索、委託與王國解鎖','城鎮設施與貨幣','實戰小貼士'],save:['存檔教學','存檔注意事項','常見問題']};document.querySelectorAll('#tab-guide .card-box').forEach(b=>{const h=(b.querySelector('h3')||{}).textContent||'';b.style.display=groups[cat].includes(h.trim())?'block':'none';});}
 document.querySelectorAll('#tab-guide .card-box').forEach(b=>b.style.display='none');
 </script><style>@keyframes roadScroll{from{transform:translateX(0)}to{transform:translateX(-48px)}}@keyframes carriageBounce{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-4px)}}@keyframes wheelSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}</style>
 <div id="carriage-overlay" style="position:fixed;inset:0;background:radial-gradient(circle at center,#1e1710,#0a0806);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s ease">
