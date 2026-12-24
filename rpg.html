@@ -300,6 +300,30 @@ img{max-width:100%}
  /* 測試面板收合小按鈕 */
  #eldia-test-panel.test-collapsed{right:auto!important;width:fit-content!important;max-width:fit-content!important;padding:0!important;border-radius:999px;overflow:hidden}
  #eldia-test-panel.test-collapsed button{min-height:44px;padding:10px 18px}
+
+ /* 2026-12-24 RPG實機截圖修正 */
+ #eldia-test-panel.test-collapsed{width:44px!important;height:44px!important;max-width:44px!important;border-radius:50%!important;left:8px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important}
+ #eldia-test-panel.test-collapsed button{width:44px;height:44px;padding:0!important;font-size:11px;border-radius:50%;white-space:nowrap}
+ #tut-banner{left:10px!important;right:10px!important;top:8px!important;transform:none!important;width:auto!important;max-width:none!important;padding:12px 12px 12px 82px!important}
+ #tut-banner>div:first-child{width:64px!important;height:76px!important;left:6px!important}
+ #tut-reward{float:none!important;display:block;margin-top:2px}
+ body:has(>#tut-banner[style*="display: flex"]){padding-top:258px!important}
+ div[style*="repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .monster-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .monster-card{flex-direction:row!important;align-items:flex-start!important;padding:12px!important;gap:12px!important;min-width:0;width:100%}
+ .monster-card img{width:88px!important;height:88px!important;flex:0 0 88px!important}
+ .monster-card>div{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left!important}
+ .monster-card span{white-space:normal!important}
+ .recruit-genders{gap:10px!important}
+ .recruit-genders button{flex:1;min-width:0;padding:10px 6px!important}
+ .recruit-genders img{height:128px!important;max-width:100%}
+ #guild-dialog{padding-bottom:76px!important}
+ #guild-dialog input,#guild-dialog select{max-width:100%;box-sizing:border-box}
+ .map-spot{font-size:11px!important;padding:4px 8px!important;min-height:0!important;border-width:1.5px!important;line-height:1.3!important}
+ #rpg-side-nav button{font-size:.85rem!important;padding:8px 2px!important;min-height:44px}
+ #top-status{font-size:.8rem!important}
+ #rpg-side-nav.more-open{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important}
+ #rpg-side-nav.more-open button{width:100%;min-width:0;white-space:nowrap;font-size:.85rem!important;padding:8px 2px!important}
 }
 @media(max-width:768px) and (max-height:760px){
  #enemies{top:22px}.eslot{height:172px;padding-top:14px}.eimgwrap{height:60px}.eslot img{height:54px}.estatus{height:26px}
@@ -370,10 +394,10 @@ img{max-width:100%}
  <p>點選王國進入探索。探索一次消耗體力 10 點，探索度提高後解鎖更多王國。</p>
  <div style="position:relative;max-width:860px;margin:16px auto;border:2px solid #8a6d3b;border-radius:14px;overflow:hidden">
   <img src="images/maps/map_00_world.webp" style="width:100%;display:block">
-  <button onclick="enterKingdomK('dawn')" style="position:absolute;left:21%;top:49%;transform:translate(-50%,-50%);font-family:inherit;background:#000c;color:#ffd75e;border:2px solid #ffd75e;border-radius:14px;padding:6px 12px;font-weight:900;cursor:pointer;text-align:center;line-height:1.35;white-space:nowrap">晨曦王國<br><span style="font-size:.78em;font-weight:700;opacity:.92">點擊進入</span></button>
-  <button onclick="enterKingdomK('frost')" style="position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);font-family:inherit;background:#000c;color:#bfe3ff;border:2px solid #7fb2e5;border-radius:14px;padding:6px 12px;font-weight:900;cursor:pointer;text-align:center;line-height:1.35;white-space:nowrap">凜霜王國<br><span style="font-size:.78em;font-weight:700;opacity:.92">探索 25%｜建議 Lv.16+</span></button>
-  <button onclick="enterKingdomK('arcanth')" style="position:absolute;left:82%;top:47%;transform:translate(-50%,-50%);font-family:inherit;background:#000c;color:#e3c8ff;border:2px solid #c084fc;border-radius:14px;padding:6px 12px;font-weight:900;cursor:pointer;text-align:center;line-height:1.35;white-space:nowrap">奧術王國<br><span style="font-size:.78em;font-weight:700;opacity:.92">探索 50%｜建議 Lv.30+</span></button>
-  <button onclick="enterKingdomK('tide')" style="position:absolute;left:53%;top:81%;transform:translate(-50%,-50%);font-family:inherit;background:#000c;color:#b8f0e0;border:2px solid #2dd4bf;border-radius:14px;padding:6px 12px;font-weight:900;cursor:pointer;text-align:center;line-height:1.35;white-space:nowrap">碧潮王國<br><span style="font-size:.78em;font-weight:700;opacity:.92">探索 75%｜建議 Lv.45+</span></button>
+  <button class="map-spot" onclick="enterKingdomK('dawn')" style="position:absolute;left:21%;top:49%;transform:translate(-50%,-50%);font-family:inherit;background:#000c;color:#ffd75e;border:2px solid #ffd75e;border-radius:14px;padding:6px 12px;font-weight:900;cursor:pointer;text-align:center;line-height:1.35;white-space:nowrap">晨曦王國<br><span style="font-size:.78em;font-weight:700;opacity:.92">點擊進入</span></button>
+  <button class="map-spot" onclick="enterKingdomK('frost')" style="position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);font-family:inherit;background:#000c;color:#bfe3ff;border:2px solid #7fb2e5;border-radius:14px;padding:6px 12px;font-weight:900;cursor:pointer;text-align:center;line-height:1.35;white-space:nowrap">凜霜王國<br><span style="font-size:.78em;font-weight:700;opacity:.92">探索 25%｜建議 Lv.16+</span></button>
+  <button class="map-spot" onclick="enterKingdomK('arcanth')" style="position:absolute;left:82%;top:47%;transform:translate(-50%,-50%);font-family:inherit;background:#000c;color:#e3c8ff;border:2px solid #c084fc;border-radius:14px;padding:6px 12px;font-weight:900;cursor:pointer;text-align:center;line-height:1.35;white-space:nowrap">奧術王國<br><span style="font-size:.78em;font-weight:700;opacity:.92">探索 50%｜建議 Lv.30+</span></button>
+  <button class="map-spot" onclick="enterKingdomK('tide')" style="position:absolute;left:53%;top:81%;transform:translate(-50%,-50%);font-family:inherit;background:#000c;color:#b8f0e0;border:2px solid #2dd4bf;border-radius:14px;padding:6px 12px;font-weight:900;cursor:pointer;text-align:center;line-height:1.35;white-space:nowrap">碧潮王國<br><span style="font-size:.78em;font-weight:700;opacity:.92">探索 75%｜建議 Lv.45+</span></button>
  </div>
 </div>
 <div id="kingdom" style="display:none;max-width:980px;margin:14px auto;background:linear-gradient(165deg,#2e2114,#1d150d);border:2px solid #8a6d3b;border-radius:18px;padding:24px">
@@ -1272,7 +1296,7 @@ function renderMonsterCodex(){try{applyKingdomGlow();}catch(e){}
  +'</div>'
  +'<div style="text-align:center;color:#cbbba0;margin-bottom:12px">'+info[0]+'討伐進度 '+done+' / '+list.length+'　全收集獎勵：'+info[1]+' 星輝晶石＋稱號【'+info[2]+'】 '
  +(complete?(isClaimed?'<span style="color:#7ce38b">已領取</span>':'<button onclick="claimCodexReward()" style="font-family:inherit;background:#d9b26f;color:#241a10;border:0;border-radius:999px;padding:6px 16px;font-weight:900;cursor:pointer">領取獎勵</button>'):'')+'</div>'
- +'<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">'
+ +'<div class="monster-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">'
  +list.map((x,xi)=>{const un=defeated.includes(x[0]);const _tm=(x[6]||'').match(/^【(首領|菁英|稀有)】\s*/);const _tag=monsterTagHtml('【'+(_tm?_tm[1]:'普通')+'】');const _note=_tm?x[6].slice(_tm[0].length):x[6];
    return '<div class="monster-card" title="點開詳情" onclick="openMonsterDetail(\''+codexKingdom+'\',\''+monsterId(x[0])+'\')" style="display:flex;gap:14px;align-items:flex-start;background:#261e16;border:1px solid #c89d54;border-radius:12px;padding:16px 18px 18px;line-height:1.65;box-sizing:border-box;cursor:pointer;transition:transform .15s ease,border-color .15s ease" onmouseover="this.style.transform=\'translateY(-3px)\';this.style.borderColor=\'#e2b86b\'" onmouseout="this.style.transform=\'\';this.style.borderColor=\'#c89d54\'">'
    +(MONSTER_IMG[x[0]]?'<img src="images/monsters/'+MONSTER_IMG[x[0]]+'.webp" style="width:96px;height:108px;flex:0 0 96px;object-fit:contain;image-rendering:pixelated;'+(un?'':'filter:brightness(0) opacity(.35)')+'">':'<div style="width:96px;height:108px;flex:0 0 96px"></div>')
@@ -2394,7 +2418,7 @@ function tavernKeeperName(){return {dawn:'穗穗',frost:'寒梅',arcanth:'賽拉
 function weaponKeeperName(){return {dawn:'阿鍛',frost:'格朗',arcanth:'奧登',tide:'塔克'}[currentKingdom]||'阿鍛';}/* 武器店老闆（大小姐 2026-12-23 確認） */
 function bardName(){return {dawn:'風弦',frost:'羅克',arcanth:'墨羽',tide:'阿浪'}[currentKingdom]||'風弦';}/* 酒館特色 NPC1（大小姐 2026-12-23 確認） */
 function drunkName(){return {dawn:'巴頓大叔',frost:'巴恩',arcanth:'塔羅',tide:'露娜婆婆'}[currentKingdom]||'巴頓大叔';}/* 酒館特色 NPC2（大小姐 2026-12-23 確認） */
-function spotBtn(label,x,y,onclick,color,key){return '<button data-spot="'+(key||'')+'" onclick="'+onclick+'" style="position:absolute;left:'+x+'%;top:'+y+'%;transform:translate(-50%,-50%);font-family:inherit;background:#000c;color:'+(color||'#ffd75e')+';border:2px solid '+(color||'#ffd75e')+';border-radius:999px;padding:7px 14px;font-weight:900;cursor:pointer;white-space:nowrap">● '+label+'</button>';}
+function spotBtn(label,x,y,onclick,color,key){return '<button class="map-spot" data-spot="'+(key||'')+'" onclick="'+onclick+'" style="position:absolute;left:'+x+'%;top:'+y+'%;transform:translate(-50%,-50%);font-family:inherit;background:#000c;color:'+(color||'#ffd75e')+';border:2px solid '+(color||'#ffd75e')+';border-radius:999px;padding:7px 14px;font-weight:900;cursor:pointer;white-space:nowrap">● '+label+'</button>';}
 function renderKingdom(){const k=K();document.getElementById('kingdom-title').textContent=k.name;const _el=document.getElementById('kingdom-explore-label');if(_el)_el.textContent=k.name+'探索度';const _ke=document.getElementById('kingdom-explore');if(_ke)_ke.textContent=kingdomExplorePct();const _ep=document.getElementById('explorePct');if(_ep)_ep.textContent=kingdomExplorePct();document.getElementById('kingdom-map-img').src=k.map;
  let h=spotBtn(k.town+'・點擊進入',k.townPos[0],k.townPos[1],'enterTown()');
  const _areaLv={'翠影森林':1,'金穗丘陵':4,'曙光港':7,'凜湖港':16,'蒼木森林':20,'永霜山脈':24,'月影峽谷':30,'晶岩山脈':34,'遺忘谷地':38,'琉璃海岸':45,'瀑布高地':49,'南方群島':53};k.areas.forEach(a=>{h+=spotBtn(a[0]+' 探索・建議 Lv.'+(_areaLv[a[0]]||1)+'+',a[1],a[2],"openStages('"+a[0]+"')",'#bfffbf');});
@@ -2600,7 +2624,7 @@ function recruitPartner(job){document.getElementById('guild-dialog').onclick=nul
  +'<div id="recruit-stat-preview" style="color:#cbbba0;font-size:.92rem"></div>'
  +'<div style="margin:12px 0">夥伴名字：<input id="recruit-name" value="'+job+'" style="font-family:inherit;background:#1a140e;color:#f3e7cf;border:1px solid #c89d54;border-radius:8px;padding:7px 12px"> <button onclick="randomRecruitName()" style="font-family:inherit;background:#2a2118;color:#ffd75e;border:1px solid #ffd75e;border-radius:999px;padding:7px 16px;cursor:pointer">隨機取名</button></div>'
  +'<button onclick="showRecruit()" style="float:right;font-family:inherit;background:#2a2118;color:#e8c87a;border:1px solid #e8c87a;border-radius:999px;padding:6px 16px;cursor:pointer">返回職業列表</button>'
- +'<div style="display:flex;gap:16px;justify-content:center;margin:14px 0">'
+ +'<div class="recruit-genders" style="display:flex;gap:16px;justify-content:center;margin:14px 0">'
  +['m','f'].map(g=>'<button id="recruit-g-'+g+'" onclick="pickRecruitGender(\''+g+'\')" style="font-family:inherit;background:#2a2118;color:#f3e7cf;border:2px solid '+(g==='f'?'#ffd75e':'#8a6d3b')+';border-radius:14px;padding:12px;cursor:pointer"><img src="images/classes/'+JOB_IMG[job].slice(0,-1)+g+'.webp" style="height:150px"><br>'+(g==='m'?'男性':'女性')+'</button>').join('')
  +'</div>'
  +'<button onclick="confirmRecruit(\''+job+'\',recruitGender)" style="font-family:inherit;background:#d9b26f;color:#241a10;border:0;border-radius:999px;padding:13px 36px;font-weight:900;font-size:1.05rem;cursor:pointer">確認招募'+job+'（'+(free>0?'免費':'50 銀幣')+'）</button>';
