@@ -324,6 +324,27 @@ img{max-width:100%}
  #top-status{font-size:.8rem!important}
  #rpg-side-nav.more-open{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important}
  #rpg-side-nav.more-open button{width:100%;min-width:0;white-space:nowrap;font-size:.85rem!important;padding:8px 2px!important}
+ #prep-detail select{width:100%;max-width:100%;box-sizing:border-box;padding:8px 6px!important;font-size:.85rem}
+ #rpg-ritual-results{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:62dvh}
+ #rpg-ritual-result-wrap{padding:0 10px 70px;box-sizing:border-box}
+ div[style*="repeat(5,150px)"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:100%!important}
+ div[style*="grid-template-columns:1fr 300px"]{grid-template-columns:minmax(0,1fr)!important}
+ #prep-detail button{max-width:100%}
+ #current-party{gap:8px!important}
+ #current-party img{height:110px!important;max-width:28vw}
+ #current-party>*{flex:1;min-width:0;font-size:.85rem}
+ a[href="index.html"]{top:8px!important;left:8px!important;font-size:.75rem!important;padding:6px 10px!important;z-index:60!important}
+ #teamInfoBtn{top:46px!important;left:8px!important;font-size:.75rem!important;padding:6px 10px!important;z-index:60!important}
+ #musicBtn{top:8px!important;right:8px!important;width:40px!important;height:40px!important;z-index:60!important}
+ #member-modal>div{width:calc(100vw - 16px)!important;height:92dvh!important;max-height:92dvh!important;padding:16px 14px!important;overflow-y:auto!important}
+ .member-3col{display:block!important;overflow:visible!important}
+ .member-3col>div{overflow:visible!important;margin-bottom:18px;justify-content:flex-start!important}
+ .char-skills-col{height:auto!important}
+ .stage-card{flex-direction:column!important;align-items:stretch!important;gap:10px!important;padding:14px!important}
+ .stage-card>span:nth-child(2){width:100%!important;height:120px!important}
+ .stage-card>span:nth-child(3){min-width:0;line-height:1.6}
+ .stage-card>span:last-child{margin-top:0!important}
+ .stage-card>span:last-child span{display:block!important;text-align:center;padding:12px!important}
 }
 @media(max-width:768px) and (max-height:760px){
  #enemies{top:22px}.eslot{height:172px;padding-top:14px}.eimgwrap{height:60px}.eslot img{height:54px}.estatus{height:26px}
@@ -1330,7 +1351,7 @@ function openStages(area){currentArea=area;if(recruited.length<2){alert('先到�
  const clearedMap=stageClearedMap();let recIdx=-1;for(let j=0;j<6;j++){const l2=Math.min(60,levels[j]);const lk=playerLevel<l2&&!(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE&&j===0);if(!lk&&!clearedMap[area+'_'+l2]){recIdx=j;break;}}
  for(let i=0;i<6;i++){const lv=Math.min(60,levels[i]);const cleared=!!clearedMap[area+'_'+lv];const locked=playerLevel<lv&&!(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE&&i===0);const gate=i>=5?'終盤':i>=4?'高壓':i>=2?'適中':'暖身';const rec=i===recIdx;
   const badge=locked?`<span style="display:inline-block;background:#17120c;color:#9e8c74;border:1px solid #4a3b28;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:900;white-space:nowrap;line-height:1.4">需 Lv.${lv}</span>`:cleared?`<span title="重刷 +1%" style="display:inline-block;background:linear-gradient(180deg,#2e7d4f,#1d5c38);color:#d8ffe6;border:1px solid #3ddc97;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:900;white-space:nowrap;line-height:1.4">✓ 已通關・重刷 +1%</span>`:`<span style="display:inline-block;background:linear-gradient(180deg,#ffe082,#d9a441);color:#241a10;border:1px solid #fff2b0;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:900;white-space:nowrap;line-height:1.4">首通 +5%</span>${rec?'<span style="display:inline-block;margin-left:6px;background:#3a2a10;color:#ffd75e;border:1px solid #ffd75e;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:900;white-space:nowrap;line-height:1.4">推薦</span>':''}`;
-  html+=`<button ${locked?'disabled':''} class="${rec?'stage-rec':''}" onclick="startExplore('${area}',${lv})" style="position:relative;font-family:inherit;display:flex;align-items:center;gap:16px;background:${locked?'#1d160f':cleared?'linear-gradient(90deg,#24301f,#1d160f)':'linear-gradient(90deg,#2b2116,#1d160f)'};color:#f3e7cf;border:${locked?'1px solid #4a3b28':cleared?'2px solid #3ddc97':'2px solid #e5b354'};border-radius:12px;padding:10px 16px;cursor:${locked?'not-allowed':'pointer'};text-align:left;opacity:${locked?'.55':'1'}">`
+  html+=`<button ${locked?'disabled':''} class="stage-card ${rec?'stage-rec':''}" onclick="startExplore('${area}',${lv})" style="position:relative;font-family:inherit;display:flex;align-items:center;gap:16px;background:${locked?'#1d160f':cleared?'linear-gradient(90deg,#24301f,#1d160f)':'linear-gradient(90deg,#2b2116,#1d160f)'};color:#f3e7cf;border:${locked?'1px solid #4a3b28':cleared?'2px solid #3ddc97':'2px solid #e5b354'};border-radius:12px;padding:10px 16px;cursor:${locked?'not-allowed':'pointer'};text-align:left;opacity:${locked?'.55':'1'}">`
   +`<span style="position:absolute;top:8px;right:12px;z-index:2;display:flex;align-items:center;pointer-events:none">${badge}</span>`
   +`<span style="width:140px;height:78px;border-radius:8px;border:1px solid #6b5335;overflow:hidden;flex-shrink:0"><img src="${thumb}" onerror="this.onerror=null;this.src='images/towns/town_08_dawnport.webp'" style="width:100%;height:100%;object-fit:cover;${locked?'filter:grayscale(100%) brightness(.6)':''}"></span>`
   +`<span style="flex:1"><b style="color:${locked?'#9e8c74':'#ffd97d'};font-size:1.05rem">${area} ${i+1}-${i+1}（${['普通','普通','進階','進階','困難','噩夢'][i]}）</b><br><span style="color:#d6c7b2">推薦等級 Lv.${lv}｜門檻：${gate}｜體力 -10</span><br><span style="color:#cbbba0;font-size:.88rem">弱點／對策：${stageMeta[0]}｜Boss：${stageMeta[1]}</span><br><span style="color:${locked?'#8c7a62':'#a8e6a3'};font-size:.88rem">${locked?'達到 Lv.'+lv+' 解鎖':i>=3?'獎勵：經驗、銅幣、銀幣、裝備機率掉落':'獎勵：經驗、銅幣、裝備機率掉落'}</span></span>`
