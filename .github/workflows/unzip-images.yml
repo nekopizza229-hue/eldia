@@ -1,0 +1,18 @@
+name: unzip-images
+on:
+  push:
+    paths: ['images-a.zip','images-b.zip']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for z in images-a.zip images-b.zip; do if [ -f "$z" ]; then unzip -o "$z"; rm "$z"; fi; done
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Restore original images" || true
+          git push
