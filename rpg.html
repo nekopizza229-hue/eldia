@@ -491,6 +491,19 @@ img{max-width:100%}
 @media(max-width:1366px){
  body.nav-collapsed:has(#nav-more.has-quest) #nav-toggle::after,body.nav-collapsed:has(#nav-title.has-quest) #nav-toggle::after,body.nav-collapsed:has(#nav-supply-gacha.has-supply) #nav-toggle::after{content:'';position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#ffd75e 55%,#c99b49);border:2px solid #241a10;box-shadow:0 0 10px #ffd75e;animation:supplyDotPulse 1.6s ease-in-out infinite;pointer-events:none}
 }
+
+/* 捲動穿透修復 2026-12-25：整備/彈窗內層捲到底不再帶動背景（世界地圖）；電腦版排版不動 */
+html{scrollbar-gutter:stable}
+html,body{overscroll-behavior-y:contain}
+body.eldia-prep-open,body.eldia-modal-open{overflow:hidden}
+#prep{overscroll-behavior:contain}
+body.eldia-prep-open #prep{overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;max-height:calc(100dvh - 212px)}
+@media(max-width:768px){body.eldia-prep-open #prep{max-height:calc(100dvh - 302px - env(safe-area-inset-bottom))}}
+@media(min-width:769px) and (max-width:1024px) and (orientation:portrait){body.eldia-prep-open #prep{max-height:calc(100dvh - 312px - env(safe-area-inset-bottom))}}
+@media(min-width:769px) and (max-width:1180px) and (orientation:landscape),(min-width:1181px) and (max-width:1366px) and (orientation:landscape) and (pointer:coarse){body.eldia-prep-open #prep{max-height:calc(100dvh - 294px - env(safe-area-inset-bottom))}}
+#title-modal,#monster-codex-modal,#monster-detail-modal,#member-modal,#equip-picker,#equip-modal,#prebattle-modal,#job-change-modal,#quest-claim-modal,#vault-modal,#flee-confirm-modal,#battle-lock-modal,#teamInfo,#rpg-supply-modal,#rpg-ritual-overlay,#battle-summary-modal,#meal-confirm,#buy-equip-confirm,#buy-item-confirm,#bag-potion-picker,#bag-item-menu{overscroll-behavior:contain}
+#title-modal>div,#monster-codex-modal>div,#monster-detail-modal>div,#member-modal>div,#equip-picker>div,#equip-modal>div,#prebattle-modal>div,#job-change-modal>div,#quest-claim-modal>div,#vault-modal>div,#flee-confirm-modal>div,#battle-lock-modal>div,#teamInfo>div,.summary-box,.wave-clear-panel,#battle-support,#status-guide,.rpg-supply-box,#rpg-ritual-results,#meal-confirm>div,#buy-equip-confirm>div,#buy-item-confirm>div,#bag-potion-picker>div,#bag-item-menu>div{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+[style*="overflow-y:auto"],[style*="overflow-y: auto"],[style*="overflow:auto"],[style*="overflow: auto"]{overscroll-behavior:contain}
 </style></head><body>
 <a href="index.html" onclick="return carriageHome(event)" style="position:fixed;top:16px;left:16px;z-index:99;background:rgba(217,178,111,0.16);color:#e8c87a;border:1px solid #d9b26f;border-radius:999px;padding:8px 18px;text-decoration:none;font-weight:600;font-size:.92rem">回艾爾迪亞首頁</a><button id="teamInfoBtn" onclick="openTeamInfo()" style="position:fixed;top:60px;left:16px;z-index:99;background:rgba(217,178,111,.16);color:#e8c87a;border:1px solid #d9b26f;border-radius:999px;padding:8px 18px;cursor:pointer;font-family:inherit">隊伍資訊</button><div id="teamInfo" style="display:none;position:fixed;inset:0;background:#000a;z-index:999"><div style="max-width:980px;margin:5vh auto;background:#241a10;border:2px solid #d9b26f;border-radius:18px;padding:24px;color:#f5ebd6;max-height:80vh;overflow:auto"><b style="color:#ffd75e">隊伍資訊・技能詳細</b><div id="teamInfoBody" style="margin-top:14px;line-height:1.8;text-align:left">技能詳細載入中</div><button id="teamInfoClose" onclick="document.getElementById('teamInfo').style.display='none'" style="margin-top:16px;background:#d9b26f;border:0;border-radius:999px;padding:8px 26px;font-weight:900;cursor:pointer">關閉</button></div></div>
 <h1>艾爾迪亞・冒險探索</h1>
@@ -1540,7 +1553,7 @@ function syncBattleChrome(){const sc=document.getElementById('scene');const inSc
 setInterval(syncBattleChrome,300);
 function inBattle(){const sc=document.getElementById('scene');return sc&&sc.style.display!=='none'&&!battleFinished;}
 function battleLock(){document.getElementById('battle-lock-modal').style.display='flex';return true;}
-function showOnly(id){try{applyKingdomGlow();}catch(e){}if(id!=='scene'&&typeof inBattle==='function'&&inBattle()){battleLock();return;}setNav({hub:'world',kingdom:'world',town:'world',guild:'guild',inn:'inn',tavern:'tavern',prep:'prep','shop-scene':'shop','weapon-scene':'weapon',market:'market'}[id]||'');['hub','kingdom','town','guild','tavern','inn','stages','prep','scene','shop-scene','weapon-scene','market'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display=x===id?'block':'none';});['nav-title','player-title-plate'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display=id==='scene'?'none':'';});if(id==='scene'){const tm=document.getElementById('title-modal');if(tm)tm.style.display='none';}window.scrollTo(0,0);}
+function showOnly(id){try{applyKingdomGlow();}catch(e){}if(id!=='scene'&&typeof inBattle==='function'&&inBattle()){battleLock();return;}setNav({hub:'world',kingdom:'world',town:'world',guild:'guild',inn:'inn',tavern:'tavern',prep:'prep','shop-scene':'shop','weapon-scene':'weapon',market:'market'}[id]||'');['hub','kingdom','town','guild','tavern','inn','stages','prep','scene','shop-scene','weapon-scene','market'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display=x===id?'block':'none';});['nav-title','player-title-plate'].forEach(x=>{const e=document.getElementById(x);if(e)e.style.display=id==='scene'?'none':'';});if(id==='scene'){const tm=document.getElementById('title-modal');if(tm)tm.style.display='none';}document.body.classList.toggle('eldia-prep-open',id==='prep');if(id==='prep'){const _p=document.getElementById('prep');if(_p)_p.scrollTop=0;}window.scrollTo(0,0);if(window.fitPrepHeight)requestAnimationFrame(window.fitPrepHeight);}
 function enterKingdom(){playMusic(K().music);transitionToScene(K().name,_enterKingdom);setTimeout(()=>{const e=document.getElementById('kingdom-explore');if(e)e.textContent=explorePct;const t=document.getElementById('explorePct');if(t)t.textContent=explorePct;},1500);}
 function _enterKingdom(){showOnly('kingdom');playMusic(K().music);renderKingdom();document.getElementById('hub').style.display='none';document.getElementById('guild').style.display='none';document.getElementById('scene').style.display='none';document.getElementById('kingdom').style.display='block';}
 
@@ -4241,4 +4254,32 @@ function equipPickTap(btn,ev){if(ev)ev.stopPropagation();if(btn.dataset.armed!==
 function toggleWeaponShopTip(el,ev){if(!isMobileTap())return;if(ev&&ev.target&&ev.target.closest&&ev.target.closest('button'))return;const t=document.getElementById('weapon-shop-tip');const same=t&&t.style.display!=='none'&&window._tipEquip===(el.dataset&&el.dataset.equip);if(same&&Date.now()-(window._tipAt||0)>400){hideWeaponShopTip();window._tipEquip='';return;}showWeaponShopTip(el,ev);}
 window.mobileTestPanelInit=function(d){if(!isMobileTap())return;const orig=d.innerHTML;const collapse=()=>{d.classList.add('test-collapsed');d.innerHTML='<button type="button" style="font-family:inherit;background:#ff5da2;color:#fff;border:0;border-radius:999px;font-weight:900;cursor:pointer">測試</button>';d.querySelector('button').onclick=expand;};const expand=()=>{d.classList.remove('test-collapsed');d.innerHTML=orig;d.querySelectorAll('button').forEach(b=>{if(b.textContent.trim()==='收起'){b.textContent='收合';b.onclick=collapse;}else{const oc=b.getAttribute('onclick');b.onclick=()=>{try{if(oc)eval(oc);}finally{d.style.display='none';}};}});};collapse();};
 </script>
-<script>document.addEventListener('DOMContentLoaded',()=>{const n=document.getElementById('rpg-side-nav');if(!n||document.getElementById('nav-toggle'))return;const b=document.createElement('button');b.id='nav-toggle';b.type='button';b.textContent='收起導航';b.setAttribute('aria-expanded','true');b.setAttribute('aria-controls','rpg-side-nav');b.onclick=()=>{const c=n.classList.toggle('collapsed');document.body.classList.toggle('nav-collapsed',c);if(c&&typeof closeMobileMore==='function')closeMobileMore();b.textContent=c?'展開導航':'收起導航';b.setAttribute('aria-expanded',c?'false':'true');};document.body.appendChild(b);});</script></body></html>
+<script>document.addEventListener('DOMContentLoaded',()=>{const n=document.getElementById('rpg-side-nav');if(!n||document.getElementById('nav-toggle'))return;const b=document.createElement('button');b.id='nav-toggle';b.type='button';b.textContent='收起導航';b.setAttribute('aria-expanded','true');b.setAttribute('aria-controls','rpg-side-nav');b.onclick=()=>{const c=n.classList.toggle('collapsed');document.body.classList.toggle('nav-collapsed',c);if(c&&typeof closeMobileMore==='function')closeMobileMore();b.textContent=c?'展開導航':'收起導航';b.setAttribute('aria-expanded',c?'false':'true');};document.body.appendChild(b);});</script><script>
+/* 彈窗開啟時鎖定背景捲動，關閉恢復（整備鎖定由 showOnly 的 eldia-prep-open 處理） */
+(function(){
+ var IDS=['title-modal','monster-codex-modal','monster-detail-modal','member-modal','equip-picker','equip-modal','prebattle-modal','job-change-modal','quest-claim-modal','vault-modal','flee-confirm-modal','battle-lock-modal','teamInfo','rpg-supply-modal','rpg-ritual-overlay','battle-summary-modal','meal-confirm','buy-equip-confirm','buy-item-confirm','bag-potion-picker','bag-item-menu'];
+ function anyOpen(){return IDS.some(function(id){var e=document.getElementById(id);return !!e&&getComputedStyle(e).display!=='none';});}
+ function sync(){if(document.body)document.body.classList.toggle('eldia-modal-open',anyOpen());}
+ function relevant(node){if(!node||node.nodeType!==1)return false;if(IDS.indexOf(node.id)>=0)return true;return !!(node.querySelector&&IDS.some(function(id){return node.querySelector('#'+id);}));}
+ var mo=new MutationObserver(function(muts){
+   for(var i=0;i<muts.length;i++){var m=muts[i];
+     if(m.type==='attributes'&&IDS.indexOf(m.target.id)>=0){sync();return;}
+     if(m.type==='childList'){var nodes=[].concat([].slice.call(m.addedNodes),[].slice.call(m.removedNodes));if(nodes.some(relevant)){sync();return;}}
+   }
+ });
+ function start(){sync();mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ /* 整備內部捲動高度：依實際標題列與底部導航高度計算，內容捲到底不被導航擋住 */
+ window.fitPrepHeight=function(){
+   var prep=document.getElementById('prep');if(!prep)return;
+   if(!document.body.classList.contains('eldia-prep-open')){prep.style.maxHeight='';return;}
+   var top=prep.getBoundingClientRect().top;
+   var nav=document.getElementById('rpg-side-nav'),reserve=12;
+   if(nav&&getComputedStyle(nav).display!=='none'){var r=nav.getBoundingClientRect();if(r.top>window.innerHeight/2&&r.bottom>=window.innerHeight-2)reserve=r.height+10;}
+   prep.style.maxHeight=Math.max(180,window.innerHeight-top-reserve)+'px';
+ };
+ window.addEventListener('resize',function(){if(window.fitPrepHeight)window.fitPrepHeight();});
+ window.addEventListener('orientationchange',function(){setTimeout(window.fitPrepHeight,120);});
+ if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){if(window.fitPrepHeight)window.fitPrepHeight();});
+})();
+</script></body></html>
