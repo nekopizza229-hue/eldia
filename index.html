@@ -260,8 +260,8 @@
     padding: 20px;
     box-shadow: 0 10px 26px rgba(0,0,0,0.35);
   }
-  #tab-rpg .panel { width: min(1180px, calc(100vw - 48px)); box-sizing: border-box; position: relative; left: 50%; transform: translateX(-50%); }
-  #tab-codex .panel { width: min(1480px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); }
+  #tab-rpg .panel { width: min(1180px, calc(100vw - 48px)); box-sizing: border-box; margin:0 auto; }
+  #tab-codex .panel { width: min(1480px, calc(100vw - 48px)); margin:0 auto; }
   .panel h2 { color: var(--gold-soft); font-size: 1.35rem; margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .badge-clickable, .pill-clickable { cursor: pointer; transition: all .2s; }
   .pill-clickable:hover { background: var(--gold); color: #241a10; border-color: var(--gold-soft); box-shadow: 0 0 14px rgba(217,178,111,0.55); }
@@ -497,7 +497,7 @@
 @media(max-width:620px){.title-grid{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:769px){html{font-size:16.5px}}
 @media(min-width:769px){.nav-tabs{position:sticky;top:0;z-index:50;background:rgba(20,16,12,.97);padding:10px 0}.nav-tabs.collapsed{display:none}#nav-toggle{z-index:950;background:#2a2118;color:#ffe9ad;border:1px solid #d9b26f;border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit;font-weight:900}}@media(max-width:768px){#nav-toggle{display:none}}
-@media(min-width:769px){body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}main{overflow-y:auto;min-height:0;flex:1;width:100%}}
+@media(min-width:769px){body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}main{overflow-y:auto;overflow-x:hidden;min-height:0;flex:1;width:100%;box-sizing:border-box}}
 </style>
 <link rel="preconnect"href="https://fonts.googleapis.com">
 <link rel="preconnect"href="https://fonts.gstatic.com"crossorigin>
