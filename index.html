@@ -498,6 +498,30 @@
 @media(min-width:769px){html{font-size:16.5px}}
 @media(min-width:769px){.nav-tabs{position:sticky;top:0;z-index:50;background:rgba(20,16,12,.97);padding:10px 0}.nav-tabs.collapsed{display:none}#nav-toggle{z-index:950;background:#2a2118;color:#ffe9ad;border:1px solid #d9b26f;border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit;font-weight:900}}@media(max-width:768px){#nav-toggle{display:none}}
 @media(min-width:769px){body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}main{overflow-y:auto;overflow-x:hidden;min-height:0;flex:1;width:100%;box-sizing:border-box}}
+
+/* 音樂鑑賞播放器 */
+#tab-music .music-player{max-width:980px;margin:0 auto}
+#tab-music .music-now{background:linear-gradient(165deg,#2e2114,#1d150d);border:2px solid #b88b4a;border-radius:16px;padding:22px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#tab-music .music-now-title{font-size:1.35rem;font-weight:900;color:#ffd97d;min-height:1.6em}
+#tab-music .music-now-cat{color:#cbb27a;margin-top:2px}
+#tab-music .music-controls{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:16px}
+#tab-music .music-btn{font-family:inherit;background:#2a2118;color:#f3e7cf;border:1px solid #e8c87a;border-radius:999px;padding:11px 22px;cursor:pointer;font-weight:900;min-height:48px}
+#tab-music .music-btn:hover,#tab-music .music-btn.on{background:#d9b26f;color:#241a10}
+#tab-music .music-btn.main{font-size:1.05rem;padding:12px 34px;background:linear-gradient(180deg,#8a5a1e,#5c3a10);color:#ffe9bb;border-color:#ffd75e}
+#tab-music .music-progress{display:flex;gap:10px;align-items:center;margin-top:16px;color:#cbb27a;font-size:.9rem}
+#tab-music .music-progress input[type=range]{flex:1;accent-color:#d9b26f;min-height:32px}
+#tab-music .music-vol{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:8px;color:#cbb27a}
+#tab-music .music-vol input[type=range]{width:min(260px,55vw);accent-color:#d9b26f;min-height:32px}
+#tab-music .music-filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0 6px}
+#tab-music .music-group{color:#ffd97d;margin:22px 0 10px;font-size:1.1rem}
+#tab-music .music-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+#tab-music .music-track{font-family:inherit;text-align:left;background:rgba(42,33,24,.85);color:#f3e7cf;border:1px solid #8a6d3b;border-radius:12px;padding:13px 15px;cursor:pointer;min-height:58px;line-height:1.45}
+#tab-music .music-track:hover{border-color:#ffd75e}
+#tab-music .music-track.playing{background:linear-gradient(180deg,#8a5a1e,#5c3a10);border-color:#ffd75e;color:#ffe9bb}
+#tab-music .music-track .mt-cat{display:block;font-size:.8rem;color:#cbb27a}
+#tab-music .music-track.playing .mt-cat{color:#ffe9ad}
+#tab-music .music-note{color:#cbb27a;text-align:center;line-height:1.8}
+@media(max-width:768px){#tab-music .music-grid{grid-template-columns:minmax(0,1fr)}#tab-music .music-btn{padding:11px 16px}}
 </style>
 <link rel="preconnect"href="https://fonts.googleapis.com">
 <link rel="preconnect"href="https://fonts.gstatic.com"crossorigin>
@@ -594,6 +618,7 @@ img{max-width:100%}
   <button class="tab-btn"onclick="showTab('exchange')">分解兌換</button>
   <button class="tab-btn"onclick="showTab('rpg')" style="background:linear-gradient(180deg,#8a5a1e,#5c3a10);color:#ffe9bb;border-color:#ffd75e;font-weight:900">開始冒險</button>
   <button class="tab-btn"onclick="showTab('guide')">遊玩與存檔教學</button>
+  <button class="tab-btn"onclick="showTab('music')">音樂鑑賞</button>
 </nav>
 
 <main>
@@ -804,8 +829,11 @@ img{max-width:100%}
         </div>
         <div id="explore-equipment-codex" style="display:none">
           <h3 style="color:var(--gold)">裝備圖鑑 <span class="badge" id="equip-codex-count">91 / 91</span></h3>
-          <p style="color:var(--muted);font-size:0.92rem">十二職業專屬武器與通用防具共 425 件，可依稀有度、職業與部位篩選；點擊任一裝備查看數值詳情。</p>
+          <p style="color:var(--muted);font-size:0.92rem">十二職業專屬武器與通用防具共 425 件，可依王國套裝、稀有度、職業與部位篩選；點擊任一裝備查看數值詳情。</p>
           <div class="row-actions">
+            <select id="equip-codex-kingdom" onchange="renderEquipCodex()" class="btn" style="background:var(--panel-2); color:var(--text);">
+              <option value="all">全部王國套裝</option><option value="generic">通用</option><option value="dawn">晨曦</option><option value="frost">凜霜</option><option value="arcanth">奧術</option><option value="tide">碧潮</option>
+            </select>
             <select id="equip-codex-rarity" onchange="renderEquipCodex()" class="btn" style="background:var(--panel-2); color:var(--text);">
               <option value="all">全部稀有度</option><option value="SP">SP・王國特色</option><option value="UR">UR・星輝</option><option value="SSR">SSR・秘銀</option><option value="SR">SR・金輝</option><option value="R">R・銀月</option><option value="N">N・新手</option>
             </select>
@@ -1013,12 +1041,50 @@ showKingdomMonsters('dawn');
         <h3>圖鑑</h3>
         <ul>
           <li>支援卡圖鑑：收錄已獲得的卡片，可依王國與稀有度篩選，點擊可閱讀記事。</li>
-          <li>裝備圖鑑：共 425 件，收錄里程碑與套裝稱號加成，解鎖後永久疊加。</li>
+          <li>裝備圖鑑：共 425 件，可依王國套裝分類；收錄里程碑與套裝稱號達成後手動領取，領取後加成永久疊加。</li>
           <li>怪物圖鑑：擊敗怪物後解鎖記事；各王國全收集可領取 800 星輝晶石與稱號。</li>
         </ul>
       </div>
     </div>
     </section>
+  <!-- 音樂鑑賞（掛機聽歌） -->
+  <section id="tab-music"class="section">
+    <div class="music-player">
+      <h2 style="text-align:center">音樂鑑賞</h2>
+      <p class="music-note">艾爾迪亞的全部音樂都在這裡，點一首就能播放，適合掛機慢慢聽。<br>離開這個分頁後，會自動恢復原本的場景音樂。</p>
+      <div class="music-now">
+        <div class="music-now-title" id="music-now-title">尚未播放</div>
+        <div class="music-now-cat" id="music-now-cat">從下方選一首開始吧</div>
+        <div class="music-progress">
+          <span id="music-cur">0:00</span>
+          <input type="range" id="music-seek" min="0" max="1000" value="0" aria-label="播放進度" oninput="musicPlayerSeek(this.value)">
+          <span id="music-dur">0:00</span>
+        </div>
+        <div class="music-controls">
+          <button class="music-btn" onclick="musicPlayerStep(-1)" aria-label="上一首">|◀ 上一首</button>
+          <button class="music-btn main" id="music-play-btn" onclick="musicPlayerToggle()">▶ 播放</button>
+          <button class="music-btn" onclick="musicPlayerStep(1)" aria-label="下一首">下一首 ▶|</button>
+        </div>
+        <div class="music-controls" role="group" aria-label="播放模式">
+          <button class="music-btn music-mode-btn on" data-mode="all" onclick="musicPlayerSetMode('all')">全部循環</button>
+          <button class="music-btn music-mode-btn" data-mode="one" onclick="musicPlayerSetMode('one')">單曲循環</button>
+          <button class="music-btn music-mode-btn" data-mode="shuffle" onclick="musicPlayerSetMode('shuffle')">隨機播放</button>
+        </div>
+        <div class="music-vol">
+          <span>音量</span>
+          <input type="range" id="music-player-vol" min="0" max="100" value="35" aria-label="音樂音量" oninput="setMusicVolume(this.value)">
+          <span id="music-player-vol-num">35</span>
+        </div>
+      </div>
+      <div class="music-filters" role="group" aria-label="音樂分類">
+        <button class="music-btn music-filter-btn on" data-filter="全部" onclick="musicPlayerFilter('全部')">全部</button>
+        <button class="music-btn music-filter-btn" data-filter="主題" onclick="musicPlayerFilter('主題')">主題</button>
+        <button class="music-btn music-filter-btn" data-filter="戰鬥" onclick="musicPlayerFilter('戰鬥')">戰鬥</button>
+        <button class="music-btn music-filter-btn" data-filter="設施" onclick="musicPlayerFilter('設施')">設施</button>
+      </div>
+      <div id="music-list"></div>
+    </div>
+  </section>
   <!-- 個人檔案（右上角點名字進入） -->
   <section id="tab-profile"class="section">
     <div class="panel" id="profile-panel"></div>
@@ -1529,17 +1595,20 @@ function initAuthOptions() {
 }
 
 function showTab(id) {
+  const wasMusicTab = (typeof currentTab !== 'undefined' && currentTab === 'music');
   currentTab=id;
   document.querySelectorAll('.section').forEach(s =>s.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b =>b.classList.remove('active'));
   document.getElementById('tab-' + id).classList.add('active');
-  const idx = { world:0, towns:1, races:2, culture:3, gacha:4, codex:5, exchange:6, rpg:7, guide:8 }[id];
+  const idx = { world:0, towns:1, races:2, culture:3, gacha:4, codex:5, exchange:6, rpg:7, guide:8, music:9 }[id];
   if (idx !== undefined) document.querySelectorAll('.tab-btn')[idx].classList.add('active');
   if (id === 'profile') renderProfile();
   if (id === 'rpg') { renderRpg(); setExploreCodexOpen(false); }
   if (id === 'codex') renderCodex();
   if (id === 'exchange') renderExchange();
-  if (typeof playKingdomMusic === 'function' && musicOn) {
+  if (id === 'music') { if (typeof enterMusicPlayer === 'function') enterMusicPlayer(); }
+  else if (wasMusicTab && typeof exitMusicPlayer === 'function') exitMusicPlayer();
+  if (id !== 'music' && typeof playKingdomMusic === 'function' && musicOn) {
     const TAB_MUSIC = { world:(typeof currentKingdom!=='undefined'&&currentKingdom)||'world', races:'world', culture:'world', gacha:'world', codex:'arcanth', exchange:'world', rpg:'rpg', guide:'world', profile:'world' };
     if (TAB_MUSIC[id]) playKingdomMusic(TAB_MUSIC[id]);
   }
@@ -2147,8 +2216,8 @@ function renderProfile() {
           <button class="btn btn-sm"onclick="document.getElementById('import-file').click()">匯入存檔</button>
           <button class="btn btn-sm"onclick="logout(); showTab('world');">登出</button>
         </div>
-<details class="profile-collapse"><summary style="cursor:pointer;padding:10px 14px;border:1px solid #8a6d3b;border-radius:10px;font-weight:900;color:#ffe9ad">稱號與累計加成（已解鎖 ${profileTitles(u).length} / ${ALL_TITLES.length}・點擊展開）</summary><details style="margin:10px 0"><summary style="cursor:pointer;color:#cbb27a">圖鑑累計加成明細</summary><div class="title-buff-chips">${titleBuffChipsHtml()}</div></details><div class="title-grid" style="max-height:360px;overflow-y:auto">
-          ${(() => { const owned = profileTitles(u); return ALL_TITLES.map(t => owned.includes(t) ? `<button class="btn btn-sm" ${u.title===t?'disabled style="opacity:.65;text-align:left;"':'style="text-align:left;"'} onclick="setProfileTitle('${t}')"><span class="${titleGlowClass(t)}" style="display:block;font-weight:700;${titleColorStyle(t)}">${u.title===t?'使用中・':''}【${t}】</span><span style="display:block;font-size:12px;line-height:1.4;color:rgba(235,224,200,.75);font-weight:400;margin-top:2px;">${titleHow(t)}</span><span style="display:block;font-size:12px;line-height:1.4;color:#7ce38b;font-weight:400;margin-top:2px;">${titleUnlockBuffText(t)==='紀念稱號'?'紀念稱號':'解鎖加成（永久疊加）：'+titleUnlockBuffText(t)}</span></button>` : `<button class="btn btn-sm" disabled style="text-align:left;opacity:.55;filter:grayscale(1);cursor:not-allowed;"><span style="display:block;font-weight:700;color:#8a8a8a;">${titleLockedName(t)}</span><span style="display:block;font-size:12px;line-height:1.4;color:#777;font-weight:400;margin-top:2px;">${titleHow(t)}</span><span style="display:block;font-size:12px;line-height:1.4;color:#666;font-weight:400;margin-top:2px;">${titleProgressText(t)}・尚未獲得</span></button>`).join('') + `<button class="btn btn-sm" ${!u.title?'disabled style="opacity:.65;"':''} onclick="setProfileTitle('')">不使用稱號</button>`; })()}
+<details class="profile-collapse"><summary style="cursor:pointer;padding:10px 14px;border:1px solid #8a6d3b;border-radius:10px;font-weight:900;color:#ffe9ad">稱號與累計加成（已解鎖 ${profileTitles(u).length} / ${ALL_TITLES.length}・點擊展開）${claimableTitles(u).length?' <span aria-label="有稱號可領取" style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#ffd75e;box-shadow:0 0 10px #ffd75e;vertical-align:middle"></span> 有 '+claimableTitles(u).length+' 個可領取':''}</summary><details style="margin:10px 0"><summary style="cursor:pointer;color:#cbb27a">圖鑑累計加成明細</summary><div class="title-buff-chips">${titleBuffChipsHtml()}</div></details><div class="title-grid" style="max-height:360px;overflow-y:auto">
+          ${(() => { const owned = profileTitles(u); const claimable = claimableTitles(u); return ALL_TITLES.map(t => claimable.includes(t) ? `<button class="btn btn-sm" style="text-align:left;border:2px solid #ffd75e;background:#2b2114;" onclick="claimProfileTitle('${t}')"><span style="display:block;font-weight:700;color:#ffd75e;">【${t}】・已達成</span><span style="display:block;font-size:12px;line-height:1.4;color:rgba(235,224,200,.85);font-weight:400;margin-top:2px;">${titleHow(t)}</span><span style="display:block;font-size:12px;line-height:1.4;color:#7ce38b;font-weight:700;margin-top:2px;">點此領取・${titleUnlockBuffText(t)==='紀念稱號'?'紀念稱號':'解鎖加成（永久疊加）：'+titleUnlockBuffText(t)}</span></button>` : owned.includes(t) ? `<button class="btn btn-sm" ${u.title===t?'disabled style="opacity:.65;text-align:left;"':'style="text-align:left;"'} onclick="setProfileTitle('${t}')"><span class="${titleGlowClass(t)}" style="display:block;font-weight:700;${titleColorStyle(t)}">${u.title===t?'使用中・':''}【${t}】</span><span style="display:block;font-size:12px;line-height:1.4;color:rgba(235,224,200,.75);font-weight:400;margin-top:2px;">${titleHow(t)}</span><span style="display:block;font-size:12px;line-height:1.4;color:#7ce38b;font-weight:400;margin-top:2px;">${titleUnlockBuffText(t)==='紀念稱號'?'紀念稱號':'解鎖加成（永久疊加）：'+titleUnlockBuffText(t)}</span></button>` : `<button class="btn btn-sm" disabled style="text-align:left;opacity:.55;filter:grayscale(1);cursor:not-allowed;"><span style="display:block;font-weight:700;color:#8a8a8a;">${titleLockedName(t)}</span><span style="display:block;font-size:12px;line-height:1.4;color:#777;font-weight:400;margin-top:2px;">${titleHow(t)}</span><span style="display:block;font-size:12px;line-height:1.4;color:#666;font-weight:400;margin-top:2px;">${titleProgressText(t)}・尚未獲得</span></button>`).join('') + `<button class="btn btn-sm" ${!u.title?'disabled style="opacity:.65;"':''} onclick="setProfileTitle('')">不使用稱號</button>`; })()}
         </div>
       </div>
     </div>
@@ -2165,10 +2234,10 @@ function renderProfile() {
 let _rankSort='equipCount';
 function rankSnapshot(u){let eb={};try{eb=JSON.parse(localStorage.getItem('eldia_explore_pct_by_kingdom')||'{}');}catch(e){}const explore=Math.round(Object.values(eb).reduce((a,b)=>a+Math.min(100,Number(b||0)),0)/4);let defeated=[];try{defeated=JSON.parse(localStorage.getItem('eldia_defeated')||'[]');}catch(e){}return{v:1,name:u.name||'無名旅人',title:u.title||'',equipCount:Math.min(425,equipCodexUnlocked().size),monsterCount:new Set(defeated).size,titleCount:profileTitles(u).length,explorePct:explore,updatedAt:new Date().toISOString().slice(0,10)};}
 function copyRankCode(){const u=getUser();if(!u)return;const code='ELDIA-RANK:'+btoa(unescape(encodeURIComponent(JSON.stringify(rankSnapshot(u)))));const done=()=>{const m=document.getElementById('rank-msg');if(m)m.textContent='已複製，貼給朋友即可。';};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(done).catch(()=>prompt('複製排行碼',code));else prompt('複製排行碼',code);}
-function importRankCode(){const raw=prompt('貼上好友的排行碼');if(!raw)return;try{if(!raw.trim().startsWith('ELDIA-RANK:'))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(raw.trim().slice(11)))));if(!d.name)throw 0;d.equipCount=Math.max(0,Math.min(425,Number(d.equipCount||0)));d.monsterCount=Math.max(0,Math.min(84,Number(d.monsterCount||0)));d.titleCount=Math.max(0,Math.min(30,Number(d.titleCount||0)));d.explorePct=Math.max(0,Math.min(100,Number(d.explorePct||0)));let list=[];try{list=JSON.parse(localStorage.getItem('eldia_friend_ranks')||'[]');}catch(e){}const i=list.findIndex(x=>x.name===d.name);if(i>=0)list[i]=d;else list.push(d);localStorage.setItem('eldia_friend_ranks',JSON.stringify(list));renderProfile();}catch(e){alert('分享碼格式不正確或已損壞');}}
+function importRankCode(){const raw=prompt('貼上好友的排行碼');if(!raw)return;try{if(!raw.trim().startsWith('ELDIA-RANK:'))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(raw.trim().slice(11)))));if(!d.name)throw 0;d.equipCount=Math.max(0,Math.min(425,Number(d.equipCount||0)));d.monsterCount=Math.max(0,Math.min(84,Number(d.monsterCount||0)));d.titleCount=Math.max(0,Math.min(ALL_TITLES.length,Number(d.titleCount||0)));d.explorePct=Math.max(0,Math.min(100,Number(d.explorePct||0)));let list=[];try{list=JSON.parse(localStorage.getItem('eldia_friend_ranks')||'[]');}catch(e){}const i=list.findIndex(x=>x.name===d.name);if(i>=0)list[i]=d;else list.push(d);localStorage.setItem('eldia_friend_ranks',JSON.stringify(list));renderProfile();}catch(e){alert('分享碼格式不正確或已損壞');}}
 function removeFriendRank(name){let list=[];try{list=JSON.parse(localStorage.getItem('eldia_friend_ranks')||'[]');}catch(e){}localStorage.setItem('eldia_friend_ranks',JSON.stringify(list.filter(x=>x.name!==name)));renderProfile();}
 function setRankSort(k){_rankSort=k;renderProfile();}
-function friendRankHtml(u){const self=rankSnapshot(u);let friends=[];try{friends=JSON.parse(localStorage.getItem('eldia_friend_ranks')||'[]');}catch(e){}const rows=[self,...friends.filter(f=>f.name!==self.name)].sort((a,b)=>(b[_rankSort]||0)-(a[_rankSort]||0));const labels={equipCount:'裝備圖鑑',monsterCount:'怪物圖鑑',titleCount:'稱號',explorePct:'總探索度'};const suffix={equipCount:' / 425',monsterCount:' / 84',titleCount:' / 30',explorePct:'%'};const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+function friendRankHtml(u){const self=rankSnapshot(u);let friends=[];try{friends=JSON.parse(localStorage.getItem('eldia_friend_ranks')||'[]');}catch(e){}const rows=[self,...friends.filter(f=>f.name!==self.name)].sort((a,b)=>(b[_rankSort]||0)-(a[_rankSort]||0));const labels={equipCount:'裝備圖鑑',monsterCount:'怪物圖鑑',titleCount:'稱號',explorePct:'總探索度'};const suffix={equipCount:' / 425',monsterCount:' / 84',titleCount:' / '+ALL_TITLES.length,explorePct:'%'};const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 return '<h3 style="color:var(--gold);margin-top:26px;">好友排行</h3><p style="color:var(--muted);font-size:.9rem;">複製排行碼給朋友，或貼上好友碼一起比較。分享碼只含展示進度，不含帳號與晶石。</p><div class="row-actions"><button class="btn btn-sm btn-primary" onclick="copyRankCode()">複製我的排行碼</button><button class="btn btn-sm" onclick="importRankCode()">貼上好友碼</button><span id="rank-msg" style="color:#7ce38b;font-size:.88rem;"></span></div><div class="row-actions" style="margin-top:10px;">'+Object.keys(labels).map(k=>'<button class="btn btn-sm" style="'+(_rankSort===k?'border-color:var(--gold);color:var(--gold-soft);':'')+'" onclick="setRankSort(\''+k+'\')">'+labels[k]+'</button>').join('')+'</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;max-width:640px;">'+rows.map((r,i)=>'<div style="display:flex;align-items:center;gap:12px;background:rgba(217,178,111,.08);border:1px solid '+(r.name===self.name?'var(--gold)':'#4a3823')+';border-radius:12px;padding:10px 14px;"><b style="color:var(--gold-soft);min-width:28px;">'+(i+1)+'</b><div style="flex:1;min-width:0;"><div style="font-weight:700;">'+esc(r.name)+(r.name===self.name?'（我）':'')+'</div><div class="'+titleGlowClass(r.title)+'" style="font-size:.85rem;'+titleColorStyle(r.title)+'">'+(r.title?'【'+esc(r.title)+'】':'尚未使用稱號')+'</div><div style="color:#8a7a5f;font-size:.75rem;">更新於 '+esc(r.updatedAt||'')+'</div></div><b style="color:var(--gold-soft);white-space:nowrap;">'+(r[_rankSort]||0)+suffix[_rankSort]+'</b>'+(r.name!==self.name?'<button class="btn btn-sm" onclick="removeFriendRank(\''+esc(r.name).replace(/'/g,"\\'")+'\')">移除</button>':'')+'</div>').join('')+'</div>';}
 
 function setPortrait(img) {
@@ -2177,14 +2246,16 @@ function setPortrait(img) {
 }
 /* ===== 個人檔案：改名字＋稱號（2026-12-23）=====
    改名同步 RPG：RPG 玩家名讀帳號 name；進度/技能/背包/裝備以名字為鍵，一併搬移避免遺失。 */
-const TITLE_COLORS={'初試鋒芒':['#c89b6e',0],'初獵者':['#c89b6e',0],'初心冒險者':['#c89b6e',0],'行囊充盈':['#cbd5e1',0],'討伐行者':['#cbd5e1',0],'多面手':['#cbd5e1',0],'百煉成器':['#f3d79b',0],'晨星新秀':['#f3d79b',0],'翠影巡林客':['#f3d79b',0],'王國獵手':['#f3d79b',0],'職業探索者':['#f3d79b',0],'秘銀藏家':['#93c5fd',0],'遺跡解謎人':['#93c5fd',0],'永霜破冰者':['#93c5fd',0],'萬能冒險者':['#93c5fd',0],'星輝典藏家':['#fde68a',1],'四國行旅':['#fde68a',1],'武庫宗師':['#fde68a',1],'艾爾迪亞傳奇':['#fde68a',1],'深海征服者':['#fde68a',1],'全境討伐者':['#fde68a',1],'十二職大師':['#fde68a',1],'月桂守望者':['#fbbf24',1],'永霜鍛造師':['#7dd3fc',1],'星塔秘學者':['#c084fc',1],'潮汐引航人':['#5eead4',1],'晨曦全軍統帥':['#fbbf24',1],'凜霜武庫之主':['#7dd3fc',1],'奧術星穹典藏者':['#c084fc',1],'碧潮萬象制霸者':['#5eead4',1]};
-const ALL_TITLES=['晨星新秀','翠影巡林客','永霜破冰者','遺跡解謎人','深海征服者','初獵者','討伐行者','王國獵手','全境討伐者','初心冒險者','多面手','職業探索者','萬能冒險者','十二職大師','初試鋒芒','行囊充盈','百煉成器','秘銀藏家','星輝典藏家','四國行旅','武庫宗師','艾爾迪亞傳奇','月桂守望者','永霜鍛造師','星塔秘學者','潮汐引航人','晨曦全軍統帥','凜霜武庫之主','奧術星穹典藏者','碧潮萬象制霸者'];
+const TITLE_COLORS={'初試鋒芒':['#c89b6e',0],'初獵者':['#c89b6e',0],'初心冒險者':['#c89b6e',0],'行囊充盈':['#cbd5e1',0],'討伐行者':['#cbd5e1',0],'多面手':['#cbd5e1',0],'百煉成器':['#f3d79b',0],'晨星新秀':['#f3d79b',0],'翠影巡林客':['#f3d79b',0],'王國獵手':['#f3d79b',0],'職業探索者':['#f3d79b',0],'秘銀藏家':['#93c5fd',0],'遺跡解謎人':['#93c5fd',0],'永霜破冰者':['#93c5fd',0],'萬能冒險者':['#93c5fd',0],'星輝典藏家':['#fde68a',1],'四國行旅':['#fde68a',1],'武庫宗師':['#fde68a',1],'艾爾迪亞傳奇':['#fde68a',1],'深海征服者':['#fde68a',1],'全境討伐者':['#fde68a',1],'十二職大師':['#fde68a',1],'月桂守望者':['#fbbf24',1],'永霜鍛造師':['#7dd3fc',1],'星塔秘學者':['#c084fc',1],'潮汐引航人':['#5eead4',1],'晨曦全軍統帥':['#fbbf24',1],'凜霜武庫之主':['#7dd3fc',1],'奧術星穹典藏者':['#c084fc',1],'碧潮萬象制霸者':['#5eead4',1],'晨露巡行者':['#fbbf24',1],'金穗守望者':['#fbbf24',1],'月桂典藏者':['#fbbf24',1],'曙光統御者':['#fbbf24',1],'晨曦萬象典藏者':['#fbbf24',1],'霜紋行者':['#7dd3fc',1],'寒梅守望者':['#7dd3fc',1],'永霜典藏者':['#7dd3fc',1],'極光統御者':['#7dd3fc',1],'凜霜萬象典藏者':['#7dd3fc',1],'星塵行者':['#c084fc',1],'星紋守望者':['#c084fc',1],'紫晶典藏者':['#c084fc',1],'星穹統御者':['#c084fc',1],'奧術萬象典藏者':['#c084fc',1],'海貝行者':['#5eead4',1],'珊瑚守望者':['#5eead4',1],'潮汐典藏者':['#5eead4',1],'深海統御者':['#5eead4',1],'碧潮萬象典藏者':['#5eead4',1],'四國武庫行者':['#fde68a',1],'萬象裝備典藏家':['#fde68a',1],'四國套裝大師':['#fde68a',1],'全套裝收集者':['#fde68a',1]};
+const ALL_TITLES=['晨星新秀','翠影巡林客','永霜破冰者','遺跡解謎人','深海征服者','初獵者','討伐行者','王國獵手','全境討伐者','初心冒險者','多面手','職業探索者','萬能冒險者','十二職大師','初試鋒芒','行囊充盈','百煉成器','秘銀藏家','星輝典藏家','四國行旅','武庫宗師','艾爾迪亞傳奇','月桂守望者','永霜鍛造師','星塔秘學者','潮汐引航人','晨曦全軍統帥','凜霜武庫之主','奧術星穹典藏者','碧潮萬象制霸者','晨露巡行者','金穗守望者','月桂典藏者','曙光統御者','晨曦萬象典藏者','霜紋行者','寒梅守望者','永霜典藏者','極光統御者','凜霜萬象典藏者','星塵行者','星紋守望者','紫晶典藏者','星穹統御者','奧術萬象典藏者','海貝行者','珊瑚守望者','潮汐典藏者','深海統御者','碧潮萬象典藏者','四國武庫行者','萬象裝備典藏家','四國套裝大師','全套裝收集者'];
 function titleColorStyle(t){const c=TITLE_COLORS[t];if(!c)return '';return 'color:'+c[0]+';'+(c[1]?'--tg:'+c[0]+'99;':'');}
-function titleGlowClass(t){if(t==='艾爾迪亞傳奇')return 'title-rainbow';if(['晨曦全軍統帥','凜霜武庫之主','奧術星穹典藏者','碧潮萬象制霸者'].includes(t))return 'title-full17';const c=TITLE_COLORS[t];return c&&c[1]?'title-glow':'';}
-function titleHow(t){const M={'晨星新秀':'完成新手教學與首次探索翠影森林','翠影巡林客':'收集完整晨曦王國怪物圖鑑並領取獎勵','永霜破冰者':'收集完整凜霜王國怪物圖鑑並領取獎勵','遺跡解謎人':'收集完整奧術王國怪物圖鑑並領取獎勵','深海征服者':'收集完整碧潮王國怪物圖鑑並領取獎勵','初獵者':'討伐 10 隻不同怪物','討伐行者':'討伐 25 隻不同怪物','王國獵手':'討伐 50 隻不同怪物','全境討伐者':'討伐全部怪物','初心冒險者':'解鎖 1 個職業','多面手':'解鎖 3 個職業','職業探索者':'解鎖 6 個職業','萬能冒險者':'解鎖 9 個職業','十二職大師':'解鎖全部 12 個職業'};if(M[t])return M[t];try{const m=EQUIP_MILESTONES.find(x=>x.t===t);if(m)return '裝備圖鑑累計收錄 '+m.n+' 件裝備';const fr=KINGDOM_FULL_REWARDS.find(x=>x.t===t);if(fr)return '裝備圖鑑集齊'+fr.kingdom+'王國全套防具與 12 職業武器（共 17 件）';const r=KINGDOM_SET_REWARDS.find(x=>x.t===t);if(r)return '裝備圖鑑集齊'+r.label+' 6 件';}catch(e){}return '完成對應探索或圖鑑收集後獲得';}
-const HIDDEN_TITLES=['艾爾迪亞傳奇','全境討伐者','十二職大師','晨曦全軍統帥','凜霜武庫之主','奧術星穹典藏者','碧潮萬象制霸者'];
+function titleGlowClass(t){if(t==='艾爾迪亞傳奇')return 'title-rainbow';if(['晨曦全軍統帥','凜霜武庫之主','奧術星穹典藏者','碧潮萬象制霸者','晨曦萬象典藏者','凜霜萬象典藏者','奧術萬象典藏者','碧潮萬象典藏者','四國套裝大師','全套裝收集者'].includes(t))return 'title-full17';const c=TITLE_COLORS[t];return c&&c[1]?'title-glow':'';}
+function titleHow(t){const M={'晨星新秀':'完成新手教學與首次探索翠影森林','翠影巡林客':'收集完整晨曦王國怪物圖鑑並領取獎勵','永霜破冰者':'收集完整凜霜王國怪物圖鑑並領取獎勵','遺跡解謎人':'收集完整奧術王國怪物圖鑑並領取獎勵','深海征服者':'收集完整碧潮王國怪物圖鑑並領取獎勵','初獵者':'討伐 10 隻不同怪物','討伐行者':'討伐 25 隻不同怪物','王國獵手':'討伐 50 隻不同怪物','全境討伐者':'討伐全部怪物','初心冒險者':'解鎖 1 個職業','多面手':'解鎖 3 個職業','職業探索者':'解鎖 6 個職業','萬能冒險者':'解鎖 9 個職業','十二職大師':'解鎖全部 12 個職業'};if(M[t])return M[t];try{const a=(typeof EQUIP_ACHIEVEMENT_TITLES!=='undefined')?EQUIP_ACHIEVEMENT_TITLES.find(x=>x.t===t):null;if(a)return a.k==='all'?'裝備圖鑑集齊四國王國套裝 R～UR 共 272 件':(a.rar?'裝備圖鑑集齊'+a.kingdom+'・'+a.setName+'套 '+a.rar+' 階 17 件':'裝備圖鑑集齊'+a.kingdom+'王國套裝 R～UR 共 68 件');const m=EQUIP_MILESTONES.find(x=>x.t===t);if(m)return '裝備圖鑑累計收錄 '+m.n+' 件裝備';const fr=KINGDOM_FULL_REWARDS.find(x=>x.t===t);if(fr)return '裝備圖鑑集齊'+fr.kingdom+'王國全套防具與 12 職業武器（共 17 件）';const r=KINGDOM_SET_REWARDS.find(x=>x.t===t);if(r)return '裝備圖鑑集齊'+r.label+' 6 件';}catch(e){}return '完成對應探索或圖鑑收集後獲得';}
+const HIDDEN_TITLES=['艾爾迪亞傳奇','全境討伐者','十二職大師','晨曦全軍統帥','凜霜武庫之主','奧術星穹典藏者','碧潮萬象制霸者','晨曦萬象典藏者','凜霜萬象典藏者','奧術萬象典藏者','碧潮萬象典藏者','四國套裝大師','全套裝收集者'];
 function titleProgressText(t){try{
  const set=(typeof equipCodexUnlockedSet==='function')?equipCodexUnlockedSet():((typeof equipCodexUnlocked==='function')?equipCodexUnlocked():new Set());
+ const a=(typeof EQUIP_ACHIEVEMENT_TITLES!=='undefined')?EQUIP_ACHIEVEMENT_TITLES.find(x=>x.t===t):null;
+ if(a&&typeof equipAchievementProgress==='function'){const p=equipAchievementProgress(a,set);return '進度 '+p.done+' / '+p.total+' 件';}
  const m=(typeof EQUIP_MILESTONES!=='undefined')?EQUIP_MILESTONES.find(x=>x.t===t):null;
  if(m)return '進度 '+Math.min(set.size,m.n)+' / '+m.n+' 件';
  const sr=(typeof KINGDOM_SET_REWARDS!=='undefined')?KINGDOM_SET_REWARDS.find(x=>x.t===t):null;
@@ -2203,8 +2274,8 @@ function titleProgressText(t){try{
  if(t==='晨星新秀')return '進度 '+(localStorage.getItem(tutK('eldia_tut_done'))==='1'?'1':'0')+' / 1';
 }catch(e){}return '尚未獲得';}
 function titleLockedName(t){return HIDDEN_TITLES.includes(t)?'【？？？】':'【'+t+'】';}
-function titleUnlockBuffText(t){try{const m=EQUIP_MILESTONES.find(x=>x.t===t);if(m)return m.d.replace('・稱號發光','');const fr=KINGDOM_FULL_REWARDS.find(x=>x.t===t);if(fr)return fr.d;const r=KINGDOM_SET_REWARDS.find(x=>x.t===t);if(r)return r.d;}catch(e){}return '紀念稱號';}
-function titleBuffSummaryText(){try{const set=equipCodexUnlocked();const c=Math.min(425,set.size);const b={hp:0,atk:0,def:0,copper:0,loot:0,spDrop:0,startMp:0,critDmg:0,skillDot:0};if(c>=5)b.copper+=2;if(c>=15)b.hp+=1;if(c>=45)b.def+=1;if(c>=70)b.loot+=3;if(c>=85)b.atk+=2;if(c>=109)b.spDrop+=3;if(c>=135)b.startMp+=3;if(c>=153)b.atk+=3;KINGDOM_FULL_REWARDS.forEach(r=>{if(r.items.every(n=>set.has(n))){if(r.k==='dawn')b.atk+=2;else if(r.k==='frost')b.critDmg+=5;else if(r.k==='arcanth')b.skillDot+=3;else if(r.k==='tide'){b.loot+=3;b.spDrop+=3;}}});const parts=[];if(b.atk)parts.push('全隊物攻／法攻 +'+b.atk+'%');if(b.hp)parts.push('全隊生命 +'+b.hp+'%');if(b.def)parts.push('全隊物防／魔防 +'+b.def+'%');if(b.copper)parts.push('戰後銅幣 +'+b.copper+'%');if(b.loot)parts.push('探索裝備掉落 +'+b.loot+'%');if(b.spDrop)parts.push('SP 裝備掉落率 +'+b.spDrop+'%');if(b.startMp)parts.push('全隊開場 MP +'+b.startMp+'（上限 100）');if(b.critDmg)parts.push('全隊暴擊傷害 +'+b.critDmg+'%');if(b.skillDot)parts.push('全隊技能／DOT 傷害 +'+b.skillDot+'%');const sets=KINGDOM_SET_REWARDS.filter(r=>r.items.every(n=>set.has(n))).map(r=>r.d);if(sets.length)parts.push('王國套裝（於該王國探索時）：'+sets.join('、'));return parts.length?parts.join('、'):'尚未解鎖數值加成';}catch(e){return '尚未解鎖數值加成';}}
+function titleUnlockBuffText(t){try{const a=(typeof EQUIP_ACHIEVEMENT_TITLES!=='undefined')?EQUIP_ACHIEVEMENT_TITLES.find(x=>x.t===t):null;if(a)return a.d;const m=EQUIP_MILESTONES.find(x=>x.t===t);if(m)return m.d.replace('・稱號發光','');const fr=KINGDOM_FULL_REWARDS.find(x=>x.t===t);if(fr)return fr.d;const r=KINGDOM_SET_REWARDS.find(x=>x.t===t);if(r)return r.d;}catch(e){}return '紀念稱號';}
+function titleBuffSummaryText(){try{const b=equipTitleBuffTotals(null);const owned=claimedTitleNames();const parts=[];if(b.atk)parts.push('全隊物攻／法攻 +'+b.atk+'%');if(b.hp)parts.push('全隊生命 +'+b.hp+'%');if(b.def)parts.push('全隊物防／魔防 +'+b.def+'%');if(b.heal)parts.push('全隊受治療效果 +'+b.heal+'%');if(b.copper)parts.push('戰後銅幣 +'+b.copper+'%');if(b.loot)parts.push('探索裝備掉落 +'+b.loot+'%');if(b.spDrop)parts.push('SP 裝備掉落率 +'+b.spDrop+'%');if(b.startMp)parts.push('全隊開場 MP +'+b.startMp+'（上限 100）');if(b.critDmg)parts.push('全隊暴擊傷害 +'+b.critDmg+'%');if(b.skillDot)parts.push('全隊技能／DOT 傷害 +'+b.skillDot+'%');const sets=KINGDOM_SET_REWARDS.filter(r=>owned.has(r.t)).map(r=>r.d);if(sets.length)parts.push('王國套裝（於該王國探索時）：'+sets.join('、'));return parts.length?parts.join('、'):'尚未解鎖數值加成';}catch(e){return '尚未解鎖數值加成';}}
 function titleBuffChipsHtml(){const t=titleBuffSummaryText();if(!t||t==='尚未解鎖數值加成')return '<span class="title-buff-chip">尚未解鎖數值加成</span>';return t.split('、').map(x=>'<span class="title-buff-chip">'+x+'</span>').join('');}
 function profileTitles(u) {
   const out = [];
@@ -2216,9 +2287,10 @@ function profileTitles(u) {
     const map = { dawn:'翠影巡林客', frost:'永霜破冰者', arcane:'遺跡解謎人', azure:'深海征服者' };
     claimed.forEach(k => add(map[k]));
   } catch (e) {}
-  try { const unlocked = equipCodexUnlocked(); const c = unlocked.size; EQUIP_MILESTONES.forEach(m => { if (c >= m.n) add(m.t); }); KINGDOM_SET_REWARDS.forEach(r => { if (r.items.every(n => unlocked.has(n))) add(r.t); }); KINGDOM_FULL_REWARDS.forEach(r => { if (r.items.every(n => unlocked.has(n))) add(r.t); }); } catch (e) {}
   return out;
 }
+function claimableTitles(u){try{const acc=u||getUser();if(!acc)return[];const owned=new Set(profileTitles(acc));const out=[];const push=t=>{if(t&&!owned.has(t)&&!out.includes(t))out.push(t);};let def=[];try{def=[...new Set(JSON.parse(localStorage.getItem('eldia_defeated')||'[]'))];}catch(e){}const hunt={'初獵者':10,'討伐行者':25,'王國獵手':50};Object.entries(hunt).forEach(([k,v])=>{if(def.length>=v)push(k);});let jobs=[];try{jobs=Object.keys(JSON.parse(localStorage.getItem('eldia_job_progress')||'{}'));}catch(e){}const jn={'初心冒險者':1,'多面手':3,'職業探索者':6,'萬能冒險者':9,'十二職大師':12};Object.entries(jn).forEach(([k,v])=>{if(jobs.length>=v)push(k);});const set=equipCodexUnlocked();EQUIP_MILESTONES.forEach(m=>{if(set.size>=m.n)push(m.t);});KINGDOM_SET_REWARDS.forEach(r=>{if(r.items.every(n=>set.has(n)))push(r.t);});KINGDOM_FULL_REWARDS.forEach(r=>{if(r.items.every(n=>set.has(n)))push(r.t);});EQUIP_ACHIEVEMENT_TITLES.forEach(a=>{const p=equipAchievementProgress(a,set);if(p.total&&p.done>=p.total)push(a.t);});return out;}catch(e){return[];}}
+function claimProfileTitle(t){const u=getUser();if(!u||!claimableTitles(u).includes(t))return;updateUser(x=>{if(!Array.isArray(x.titles))x.titles=[];if(!x.titles.includes(t))x.titles.push(t);});alert('解鎖稱號【'+t+'】！加成已生效。');renderProfile();}
 function setProfileTitle(t) {
   const u = getUser();
   if (!u) return;
@@ -2406,18 +2478,29 @@ function equipCodexStats(e){return EQUIP_CODEX_STATS[equipCodexId(e)]||{};}
 function equipCodexTrait(e){if(e.name==='凜霜冰晶劍')return {label:'對受控／負面狀態目標增傷',pct:30};if(e.slot!=='武器'||!e.job)return null;const d=EQUIP_CODEX_TRAITS[e.job];if(!d)return null;const ti={N:0,R:1,SR:2,SSR:3,UR:4,SP:4}[e.rar];const t={label:d[0],pct:d[1][ti]};if(e.name.startsWith('晨曦')&&e.rar==='SP')t.extra='受治療效果 +10%';return t;}
 function equipCodexOwned(){try{return JSON.parse(localStorage.getItem('eldia_owned_equip')||'{}');}catch(err){return {};}}
 function equipCodexUnlocked(){const ow=equipCodexOwned();let saved=[];try{saved=JSON.parse(localStorage.getItem('eldia_equip_codex_unlocked')||'[]');}catch(err){saved=[];}const set=new Set(Array.isArray(saved)?saved:[]);let changed=false;try{if(localStorage.getItem('eldia_n_gift_logic_v1')!=='1'){EQUIP_CODEX_LIST.forEach(e=>{if(e.rar==='N'&&!(ow[e.name]>0)&&set.delete(e.name))changed=true;});localStorage.setItem('eldia_n_gift_logic_v1','1');}}catch(err){}EQUIP_CODEX_LIST.forEach(e=>{if(ow[e.name]>0&&!set.has(e.name)){set.add(e.name);changed=true;}});if(changed){try{localStorage.setItem('eldia_equip_codex_unlocked',JSON.stringify([...set]));}catch(err){}}return set;}
-const EQUIP_MILESTONES=[{n:5,t:'初試鋒芒',f:'銅紋素框',d:'戰後銅幣 +2%'},{n:15,t:'行囊充盈',f:'銀月細框',d:'全隊生命 +1%'},{n:45,t:'百煉成器',f:'金輝雕框',d:'全隊物防／魔防 +1%'},{n:70,t:'秘銀藏家',f:'秘銀星角框',d:'探索裝備掉落 +3%'},{n:85,t:'星輝典藏家',f:'星輝流光框',d:'全隊物攻／法攻 +2%'},{n:109,t:'四國行旅',f:'四色徽章框',d:'SP 裝備掉落率 +3%'},{n:135,t:'武庫宗師',f:'曜金聖徽框',d:'全隊開場 MP +3'},{n:153,t:'艾爾迪亞傳奇',f:'穹頂星海動態框',d:'全隊物攻／法攻 +3%・稱號發光'}];
+const EQUIP_MILESTONES=[{n:5,t:'初試鋒芒',f:'銅紋素框',d:'戰後銅幣 +2%',buff:{copper:2}},{n:15,t:'行囊充盈',f:'銀月細框',d:'全隊生命 +1%',buff:{hp:1}},{n:45,t:'百煉成器',f:'金輝雕框',d:'全隊物防／魔防 +1%',buff:{def:1}},{n:70,t:'秘銀藏家',f:'秘銀星角框',d:'探索裝備掉落 +3%',buff:{loot:3}},{n:85,t:'星輝典藏家',f:'星輝流光框',d:'全隊物攻／法攻 +2%',buff:{atk:2}},{n:109,t:'四國行旅',f:'四色徽章框',d:'SP 裝備掉落率 +3%',buff:{spDrop:3}},{n:135,t:'武庫宗師',f:'曜金聖徽框',d:'全隊開場 MP +3',buff:{startMp:3}},{n:153,t:'艾爾迪亞傳奇',f:'穹頂星海動態框',d:'全隊物攻／法攻 +3%・稱號發光',buff:{atk:3}},{n:200,t:'四國武庫行者',f:'四色武庫框',d:'全隊生命 +2%',buff:{hp:2}},{n:300,t:'萬象裝備典藏家',f:'萬象典藏框',d:'全隊物防／魔防 +2%・戰後銅幣 +3%',buff:{def:2,copper:3}},{n:425,t:'全套裝收集者',f:'全套裝穹頂框',d:'全隊物攻／法攻 +3%・全隊生命 +3%',buff:{atk:3,hp:3}}];
+const EQUIP_ACHIEVEMENT_TITLES=[
+{k:'dawn',kingdom:'晨曦',rar:'R',setName:'晨露',t:'晨露巡行者',d:'全隊受治療效果 +1%',buff:{heal:1},gems:480},{k:'dawn',kingdom:'晨曦',rar:'SR',setName:'金穗',t:'金穗守望者',d:'全隊受治療效果 +1%',buff:{heal:1},gems:800},{k:'dawn',kingdom:'晨曦',rar:'SSR',setName:'月桂',t:'月桂典藏者',d:'全隊受治療效果 +2%',buff:{heal:2},gems:1280},{k:'dawn',kingdom:'晨曦',rar:'UR',setName:'曙光',t:'曙光統御者',d:'全隊受治療效果 +2%',buff:{heal:2},gems:1920},{k:'dawn',kingdom:'晨曦',rar:null,setName:'晨曦王國套裝',t:'晨曦萬象典藏者',d:'全隊受治療效果 +3%',buff:{heal:3},gems:3200},
+{k:'frost',kingdom:'凜霜',rar:'R',setName:'霜紋',t:'霜紋行者',d:'全隊暴擊傷害 +1%',buff:{critDmg:1},gems:480},{k:'frost',kingdom:'凜霜',rar:'SR',setName:'寒梅',t:'寒梅守望者',d:'全隊暴擊傷害 +1%',buff:{critDmg:1},gems:800},{k:'frost',kingdom:'凜霜',rar:'SSR',setName:'永霜',t:'永霜典藏者',d:'全隊暴擊傷害 +2%',buff:{critDmg:2},gems:1280},{k:'frost',kingdom:'凜霜',rar:'UR',setName:'極光',t:'極光統御者',d:'全隊暴擊傷害 +2%',buff:{critDmg:2},gems:1920},{k:'frost',kingdom:'凜霜',rar:null,setName:'凜霜王國套裝',t:'凜霜萬象典藏者',d:'全隊暴擊傷害 +3%',buff:{critDmg:3},gems:3200},
+{k:'arcanth',kingdom:'奧術',rar:'R',setName:'星塵',t:'星塵行者',d:'全隊技能／DOT 傷害 +1%',buff:{skillDot:1},gems:480},{k:'arcanth',kingdom:'奧術',rar:'SR',setName:'星紋',t:'星紋守望者',d:'全隊技能／DOT 傷害 +1%',buff:{skillDot:1},gems:800},{k:'arcanth',kingdom:'奧術',rar:'SSR',setName:'紫晶',t:'紫晶典藏者',d:'全隊技能／DOT 傷害 +2%',buff:{skillDot:2},gems:1280},{k:'arcanth',kingdom:'奧術',rar:'UR',setName:'星穹',t:'星穹統御者',d:'全隊技能／DOT 傷害 +2%',buff:{skillDot:2},gems:1920},{k:'arcanth',kingdom:'奧術',rar:null,setName:'奧術王國套裝',t:'奧術萬象典藏者',d:'全隊技能／DOT 傷害 +3%',buff:{skillDot:3},gems:3200},
+{k:'tide',kingdom:'碧潮',rar:'R',setName:'海貝',t:'海貝行者',d:'探索裝備掉落 +1%',buff:{loot:1},gems:480},{k:'tide',kingdom:'碧潮',rar:'SR',setName:'珊瑚',t:'珊瑚守望者',d:'探索裝備掉落 +1%',buff:{loot:1},gems:800},{k:'tide',kingdom:'碧潮',rar:'SSR',setName:'潮汐',t:'潮汐典藏者',d:'探索裝備掉落 +1%',buff:{loot:1},gems:1280},{k:'tide',kingdom:'碧潮',rar:'UR',setName:'深海',t:'深海統御者',d:'探索裝備掉落 +2%',buff:{loot:2},gems:1920},{k:'tide',kingdom:'碧潮',rar:null,setName:'碧潮王國套裝',t:'碧潮萬象典藏者',d:'探索裝備掉落 +2%・SP 裝備掉落率 +2%',buff:{loot:2,spDrop:2},gems:3200},
+{k:'all',kingdom:'四國',rar:null,setName:'四國王國套裝',t:'四國套裝大師',d:'探索裝備掉落 +5%・全隊開場 MP +5',buff:{loot:5,startMp:5},gems:6400}];
+function equipCodexKingdomOf(e){if(e.kingdom)return e.kingdom;if(e.rar==='SP'){if(e.name.startsWith('晨曦'))return 'dawn';if(e.name.startsWith('凜霜'))return 'frost';if(e.name.startsWith('奧術'))return 'arcanth';if(e.name.startsWith('碧潮'))return 'tide';}return 'generic';}
+function equipAchievementItems(a){return EQUIP_CODEX_LIST.filter(e=>['R','SR','SSR','UR'].includes(e.rar)&&(a.k==='all'?equipCodexKingdomOf(e)!=='generic':equipCodexKingdomOf(e)===a.k)&&(!a.rar||e.rar===a.rar)).map(e=>e.name);}
+function equipAchievementProgress(a,set){const items=equipAchievementItems(a);const s=set||equipCodexUnlocked();return{done:items.filter(n=>s.has(n)).length,total:items.length};}
+function claimedTitleNames(u){let acc=u||null;if(!acc){try{const accs=JSON.parse(localStorage.getItem('eldia_gacha_accounts_v7')||'{}');acc=accs[localStorage.getItem('eldia_gacha_current_v7')];}catch(e){}}const out=new Set(acc&&Array.isArray(acc.titles)?acc.titles:[]);if(acc&&acc.title)out.add(acc.title);return out;}
+function equipTitleBuffTotals(kingdom,u){const owned=claimedTitleNames(u);const b={hp:0,atk:0,def:0,copper:0,loot:0,spDrop:0,startMp:0,crit:0,heal:0,critDmg:0,skillDot:0};const add=buff=>{if(buff)Object.keys(buff).forEach(k=>{if(k in b)b[k]+=buff[k];});};EQUIP_MILESTONES.forEach(m=>{if(owned.has(m.t))add(m.buff);});EQUIP_ACHIEVEMENT_TITLES.forEach(a=>{if(owned.has(a.t))add(a.buff);});KINGDOM_FULL_REWARDS.forEach(r=>{if(owned.has(r.t)){if(r.k==='dawn')b.atk+=2;else if(r.k==='frost')b.critDmg+=5;else if(r.k==='arcanth')b.skillDot+=3;else if(r.k==='tide'){b.loot+=3;b.spDrop+=3;}}});if(kingdom){const r=KINGDOM_SET_REWARDS.find(x=>x.k===kingdom);if(r&&owned.has(r.t)){if(kingdom==='dawn')b.heal+=5;else if(kingdom==='frost')b.crit+=2;else if(kingdom==='arcanth')b.startMp+=5;else if(kingdom==='tide')b.copper+=5;}}return b;}
 const KINGDOM_SET_REWARDS=[{k:'dawn',label:'晨曦月桂金穗套',t:'月桂守望者',f:'暖金麥穗・象牙白邊框',d:'晨曦探索受治療 +5%',items:['晨曦金穗劍','晨曦月桂盔','晨曦月桂鎧','晨曦月桂手套','晨曦月桂長靴','晨曦金穗徽鍊']},{k:'frost',label:'凜霜永霜冰晶套',t:'永霜鍛造師',f:'冰藍霜花・銀白毛邊框',d:'凜霜探索暴擊率 +2%',items:['凜霜冰晶劍','凜霜鐵砧盔','凜霜永霜重甲','凜霜寒梅護手','凜霜踏雪戰靴','凜霜霜心墜鍊']},{k:'arcanth',label:'奧術星晶紫紋套',t:'星塔秘學者',f:'紫金星紋・星芒邊框',d:'奧術探索開場 MP +5',items:['奧術星晶杖','奧術星紋法冠','奧術星界法袍','奧術星塵手套','奧術躍星長靴','奧術紫晶星鍊']},{k:'tide',label:'碧潮潮汐珊瑚套',t:'潮汐引航人',f:'青綠浪花・珊瑚邊框',d:'碧潮探索戰後銅幣 +5%',items:['碧潮珊瑚聖笛','碧潮浪花冠盔','碧潮鱗甲戰衣','碧潮海貝護手','碧潮踏浪長靴','碧潮珊瑚項鍊']}];
 const KINGDOM_FULL_REWARDS=[{k:'dawn',kingdom:'晨曦',label:'晨曦王國全收集',t:'晨曦全軍統帥',f:'暖金麥穗・全軍統帥框',d:'全隊物攻／法攻 +2%',items:['晨曦金穗劍','晨曦聖盾錘','晨曦麥影刃','晨曦曙光左輪','晨曦獵風長弓','晨曦暖拳套','晨曦聖穗杖','晨曦耀焰杖','晨曦草萃壺','晨曦古樹杖','晨曦牧靈鞭','晨曦晨頌笛','晨曦月桂盔','晨曦月桂鎧','晨曦月桂手套','晨曦月桂長靴','晨曦金穗徽鍊']},{k:'frost',kingdom:'凜霜',label:'凜霜王國全收集',t:'凜霜武庫之主',f:'冰藍霜花・武庫之主框',d:'全隊暴擊傷害 +5%',items:['凜霜冰晶劍','凜霜寒鐵戰錘','凜霜霜牙匕首','凜霜冰霰火銃','凜霜雪弦神弓','凜霜凍裂護拳','凜霜霜華祈杖','凜霜凝華法杖','凜霜寒餾瓶','凜霜冬青木杖','凜霜馴雪長鞭','凜霜冰韻螺笛','凜霜鐵砧盔','凜霜永霜重甲','凜霜寒梅護手','凜霜踏雪戰靴','凜霜霜心墜鍊']},{k:'arcanth',kingdom:'奧術',label:'奧術王國全收集',t:'奧術星穹典藏者',f:'紫金星紋・星穹典藏框',d:'全隊技能／DOT 傷害 +3%',items:['奧術星晶杖','奧術星輝巨劍','奧術星誓聖錘','奧術幽星短刃','奧術星軌手槍','奧術星穹獵弓','奧術星脈拳套','奧術星語神杖','奧術秘鍊蒸餾壺','奧術星森古杖','奧術星獸馭鞭','奧術星詠聖笛','奧術星紋法冠','奧術星界法袍','奧術星塵手套','奧術躍星長靴','奧術紫晶星鍊']},{k:'tide',kingdom:'碧潮',label:'碧潮王國全收集',t:'碧潮萬象制霸者',f:'青綠浪花・萬象制霸框',d:'探索裝備與 SP 掉落率 +3%',items:['碧潮珊瑚聖笛','碧潮珊瑚斷浪劍','碧潮海淵壁壘錘','碧潮暗流刺刃','碧潮浪沫燧槍','碧潮海鷗長弓','碧潮湧潮拳套','碧潮淨海聖杖','碧潮沸泉魔杖','碧潮鹽晶藥瓶','碧潮紅樹靈杖','碧潮喚鯨皮鞭','碧潮浪花冠盔','碧潮鱗甲戰衣','碧潮海貝護手','碧潮踏浪長靴','碧潮珊瑚項鍊']}];
 const OBSOLETE_EQUIP_TITLES=['百煉行囊','武庫傳承','艾爾迪亞典藏','萬兵典藏主'];
 function renderEquipMilestones(count){
- const total=EQUIP_CODEX_LIST.length;
  try{const accs=JSON.parse(localStorage.getItem('eldia_gacha_accounts_v7')||'{}');const cid=localStorage.getItem('eldia_gacha_current_v7')||Object.keys(accs)[0];const acc=cid?accs[cid]:null;
-  if(acc){if(!Array.isArray(acc.titles))acc.titles=[];let ch=false;const before=acc.titles.length;acc.titles=acc.titles.filter(t=>!OBSOLETE_EQUIP_TITLES.includes(t));if(acc.titles.length!==before)ch=true;if(OBSOLETE_EQUIP_TITLES.includes(acc.title)){const earned=EQUIP_MILESTONES.filter(m=>count>=m.n);acc.title=earned.length?earned[earned.length-1].t:'';ch=true;}EQUIP_MILESTONES.forEach(m=>{if(count>=m.n&&!acc.titles.includes(m.t)){acc.titles.push(m.t);ch=true;}});const unlocked=equipCodexUnlocked();KINGDOM_SET_REWARDS.forEach(r=>{if(r.items.every(n=>unlocked.has(n))&&!acc.titles.includes(r.t)){acc.titles.push(r.t);ch=true;}});KINGDOM_FULL_REWARDS.forEach(r=>{if(r.items.every(n=>unlocked.has(n))&&!acc.titles.includes(r.t)){acc.titles.push(r.t);ch=true;}});if(ch)localStorage.setItem('eldia_gacha_accounts_v7',JSON.stringify(accs));}}catch(e){}
+  if(acc){if(!Array.isArray(acc.titles))acc.titles=[];let ch=false;const before=acc.titles.length;acc.titles=acc.titles.filter(t=>!OBSOLETE_EQUIP_TITLES.includes(t));if(acc.titles.length!==before)ch=true;if(OBSOLETE_EQUIP_TITLES.includes(acc.title)){acc.title='';ch=true;}if(ch)localStorage.setItem('eldia_gacha_accounts_v7',JSON.stringify(accs));}}catch(e){}
 }
 function equipCodexStatText(e,sep){const st=equipCodexStats(e);const labels={patk:'物攻',matk:'法攻',pdef:'物防',mdef:'魔防',hp:'生命',crit:'暴擊',mpStart:'開場 MP',loot:'掉寶',sp:'SP'};return Object.keys(st).filter(k=>st[k]).map(k=>labels[k]+' +'+st[k]+(k==='crit'||k==='loot'?'%':'')).join(sep||'・')||'無額外數值';}
 function renderEquipCodex(){
  const grid=document.getElementById('equip-codex-grid');if(!grid)return;
+ const kingdomEl=document.getElementById('equip-codex-kingdom');const kingdomF=kingdomEl?kingdomEl.value:'all';
  const rarF=document.getElementById('equip-codex-rarity').value;
  const jobF=document.getElementById('equip-codex-job').value;
  const slotF=document.getElementById('equip-codex-slot').value;
@@ -2425,7 +2508,7 @@ function renderEquipCodex(){
  renderEquipMilestones(unlocked.size);
  const rc={SP:'#ff5da2',UR:'#ef4444',SSR:'#ffd166',SR:'#a855f7',R:'#38bdf8',N:'#8a6d3b'};
  const w={SP:6,UR:5,SSR:4,SR:3,R:2,N:1};
- const list=EQUIP_CODEX_LIST.filter(e=>(rarF==='all'||e.rar===rarF)&&(jobF==='all'||(jobF==='common'?!e.job:e.job===jobF))&&(slotF==='all'||e.slot===slotF)).slice().sort((a,b)=>(w[b.rar]-w[a.rar])||a.slot.localeCompare(b.slot,'zh-Hant')||a.name.localeCompare(b.name,'zh-Hant'));
+ const list=EQUIP_CODEX_LIST.filter(e=>(kingdomF==='all'||equipCodexKingdomOf(e)===kingdomF)&&(rarF==='all'||e.rar===rarF)&&(jobF==='all'||(jobF==='common'?!e.job:e.job===jobF))&&(slotF==='all'||e.slot===slotF)).slice().sort((a,b)=>(w[b.rar]-w[a.rar])||a.slot.localeCompare(b.slot,'zh-Hant')||a.name.localeCompare(b.name,'zh-Hant'));
  const cnt=document.getElementById('equip-codex-count');if(cnt)cnt.textContent=list.length+' / '+EQUIP_CODEX_LIST.length;
  grid.innerHTML=list.length?list.map(e=>{
   const un=unlocked.has(e.name);
@@ -2484,7 +2567,7 @@ function codexProgressData(){
 }
 function codexRewardDefs(progress){
  const p=progress||codexProgressData();const mt=p.monsters.total;
- const equipGems=[160,160,320,480,640,960,1280,3200];
+ const equipGems=[160,160,320,480,640,960,1280,3200,1920,2560,6400];
  return {
   monsters:[
    {id:'monster_10',n:10,t:'初獵者',gems:160,d:'討伐 10 隻不同怪物'},
@@ -2498,10 +2581,11 @@ function codexRewardDefs(progress){
    {id:'class_9',n:9,t:'萬能冒險者',gems:960,d:'解鎖 9 個職業'},
    {id:'class_12',n:12,t:'十二職大師',gems:1600,d:'解鎖全部 12 個職業'}],
   equipment:EQUIP_MILESTONES.map((m,i)=>({id:'equip_'+m.n,n:m.n,t:m.t,gems:equipGems[i]||160,d:m.f+'・'+m.d}))
-   .concat(KINGDOM_SET_REWARDS.map(r=>({id:'set_'+r.k,n:6,t:r.t,gems:640,d:r.label+' 6/6・'+r.f+'・'+r.d,set:r}))).concat(KINGDOM_FULL_REWARDS.map(r=>({id:'full_'+r.k,n:17,t:r.t,gems:1600,d:r.label+' 17/17・'+r.f+'・'+r.d,set:r})))
+   .concat(KINGDOM_SET_REWARDS.map(r=>({id:'set_'+r.k,n:6,t:r.t,gems:640,d:r.label+' 6/6・'+r.f+'・'+r.d,set:r}))).concat(KINGDOM_FULL_REWARDS.map(r=>({id:'full_'+r.k,n:17,t:r.t,gems:1600,d:r.label+' 17/17・'+r.f+'・'+r.d,set:r}))).concat(EQUIP_ACHIEVEMENT_TITLES.map(a=>({id:'ach_'+a.t,n:equipAchievementItems(a).length,t:a.t,gems:a.gems,d:titleHow(a.t)+'・'+a.d,ach:a})))
  };
 }
 function codexRewardReached(tab,r,progress){
+ if(tab==='equipment'&&r.ach){const p=equipAchievementProgress(r.ach,progress.equipment.unlocked);return p.total>0&&p.done>=p.total;}
  if(tab==='equipment'&&r.set)return r.set.items.every(n=>progress.equipment.unlocked.has(n));
  return progress[tab].done>=r.n;
 }
@@ -2919,12 +3003,13 @@ function playCardSfx(rarity){
  });
 }
 let musicAudio=null, musicOn=true, currentTab='world', currentTheme=null, currentKingdom=null, musicVolume=0.35, sfxVolume=0.6;
-function setMusicVolume(v){ musicVolume=v/100; if(musicAudio) musicAudio.volume=musicVolume; }
+function setMusicVolume(v){ musicVolume=v/100; if(musicAudio) musicAudio.volume=musicVolume; if(window.musicPlayerAudio) window.musicPlayerAudio.volume=musicVolume; const pv=document.getElementById('music-player-vol'); if(pv && +pv.value!==+v) pv.value=v; const pn=document.getElementById('music-player-vol-num'); if(pn) pn.textContent=v; }
 function setSfxVolume(v){ sfxVolume=v/100; }
 function stopKingdomMusic(){ if(musicAudio){musicAudio.pause();} currentTheme=null; }
 function applyKingdomGlow(){const cfg={dawn:['rgba(255,183,77,.16)','rgba(255,183,77,.10)'],frost:['rgba(125,211,252,.15)','rgba(125,211,252,.09)'],arcanth:['rgba(167,139,250,.16)','rgba(167,139,250,.10)'],tide:['rgba(45,212,191,.15)','rgba(45,212,191,.09)']}[currentKingdom]||['rgba(255,183,77,.16)','rgba(255,183,77,.10)'];const r=document.documentElement.style;r.setProperty('--kingdom-glow',cfg[0]);r.setProperty('--kingdom-glow-soft',cfg[1]);}
 function kingdomMusic(key){ currentKingdom=['frost','dawn','arcanth','tide'].includes(key)?key:null; try{applyKingdomGlow();}catch(e){} if(musicOn) playKingdomMusic(currentKingdom||'world'); }
 function playKingdomMusic(key, instant=false){
+ if(window.musicPlayerActive) return; /* 音樂鑑賞中不搶場景音樂 */
  if(musicAudio && musicAudio.src.endsWith('audio/'+key+'.mp3')){ currentTheme=key; if(musicAudio.paused) musicAudio.play().catch(()=>{}); return; }
  currentTheme=key;
  const oldAudio=musicAudio;
@@ -2942,7 +3027,7 @@ function toggleMusicPanel(){ /*dropdown only*/ return; musicOn=!musicOn; documen
  document.getElementById('music-vol').style.display=musicOn?'inline-flex':'none';
  if(musicOn){ const TAB_MUSIC={world:(typeof currentKingdom!=='undefined'&&currentKingdom)||'world',races:'world',culture:'world',gacha:'world',codex:'arcanth',exchange:'world',guide:'world',profile:'world'}; playKingdomMusic(TAB_MUSIC[currentTab]||'world'); }
  else stopKingdomMusic(); }
-document.addEventListener('click', function startDefaultMusic(){ if(musicOn && (!musicAudio || musicAudio.paused)) playKingdomMusic(currentKingdom||'world'); document.removeEventListener('click', startDefaultMusic); });
+document.addEventListener('click', function startDefaultMusic(){ if(!window.musicPlayerActive && musicOn && (!musicAudio || musicAudio.paused)) playKingdomMusic(currentKingdom||'world'); document.removeEventListener('click', startDefaultMusic); });
 
 const RPG_AREAS=[
  {name:'翠影森林',kingdom:'晨曦王國',level:1,monster:'森林史萊姆',img:'images/towns/town_16_dawn_emerald_forest.webp'},
@@ -3060,5 +3145,152 @@ const ELDIA_TEST_MODE=new URLSearchParams(location.search).get('dev')==='1';docu
 <script>
 window.mobileTestPanelInit=function(d){if(!window.matchMedia('(max-width:768px)').matches)return;const orig=d.innerHTML;const collapse=()=>{d.classList.add('test-collapsed');d.innerHTML='<button type="button" style="font-family:inherit;background:#ff5da2;color:#fff;border:0;border-radius:999px;font-weight:900;cursor:pointer">測試</button>';d.querySelector('button').onclick=expand;};const expand=()=>{d.classList.remove('test-collapsed');d.innerHTML=orig;d.querySelectorAll('button').forEach(b=>{if(b.textContent.trim()==='收起'){b.textContent='收合';b.onclick=collapse;}else{const oc=b.getAttribute('onclick');b.onclick=()=>{try{if(oc)eval(oc);}finally{d.style.display='none';}};}});};collapse();};
 </script>
-<script>document.addEventListener('DOMContentLoaded',()=>{const n=document.querySelector('.nav-tabs');if(!n||document.getElementById('nav-toggle'))return;const b=document.createElement('button');b.id='nav-toggle';b.textContent='收起導航';b.onclick=()=>{n.classList.toggle('collapsed');b.textContent=n.classList.contains('collapsed')?'展開導航':'收起導航';};(document.querySelector('.user-bar')?.parentElement||document.body).appendChild(b);});</script></body>
+<script>document.addEventListener('DOMContentLoaded',()=>{const n=document.querySelector('.nav-tabs');if(!n||document.getElementById('nav-toggle'))return;const b=document.createElement('button');b.id='nav-toggle';b.textContent='收起導航';b.onclick=()=>{n.classList.toggle('collapsed');b.textContent=n.classList.contains('collapsed')?'展開導航':'收起導航';};(document.querySelector('.user-bar')?.parentElement||document.body).appendChild(b);});</script>
+<script>
+/* ===== 音樂鑑賞播放器：audio/ 全部 36 首，掛機循環 ===== */
+const MUSIC_TRACKS=[
+ {file:'world.mp3',title:'艾爾迪亞世界主題',group:'世界與王國主題',cat:'主題'},
+ {file:'dawn.mp3',title:'晨曦王國主題',group:'世界與王國主題',cat:'主題'},
+ {file:'frost.mp3',title:'凜霜王國主題',group:'世界與王國主題',cat:'主題'},
+ {file:'arcanth.mp3',title:'奧術王國主題',group:'世界與王國主題',cat:'主題'},
+ {file:'tide.mp3',title:'碧潮王國主題',group:'世界與王國主題',cat:'主題'},
+ {file:'rpg.mp3',title:'冒險探索主題',group:'世界與王國主題',cat:'主題'},
+ {file:'profile.mp3',title:'個人檔案主題',group:'世界與王國主題',cat:'主題'},
+ {file:'moonlit-realm.mp3',title:'祈願祭壇・Moonlit Realm',group:'世界與王國主題',cat:'主題'},
+ {file:'battle_dawn.mp3',title:'晨曦戰鬥曲・Forest Valor',group:'四王國戰鬥曲',cat:'戰鬥'},
+ {file:'battle_frost.mp3',title:'凜霜戰鬥曲・Whitefront',group:'四王國戰鬥曲',cat:'戰鬥'},
+ {file:'battle_arcanth.mp3',title:'奧術戰鬥曲・Arcane Loop',group:'四王國戰鬥曲',cat:'戰鬥'},
+ {file:'battle_tide.mp3',title:'碧潮戰鬥曲・Tidebound Clash',group:'四王國戰鬥曲',cat:'戰鬥'},
+ {file:'guild.mp3',title:'冒險者公會',group:'設施音樂',cat:'設施'},
+ {file:'inn.mp3',title:'旅店',group:'設施音樂',cat:'設施'},
+ {file:'tavern.mp3',title:'麥穗酒館',group:'設施音樂',cat:'設施'},
+ {file:'item_shop.mp3',title:'道具店',group:'設施音樂',cat:'設施'},
+ {file:'weapon_shop.mp3',title:'武器店',group:'設施音樂',cat:'設施'},
+ {file:'facility_dawn.mp3',title:'晨曦・設施主題',group:'設施音樂',cat:'設施'},
+ {file:'facility_frost.mp3',title:'凜霜・設施主題',group:'設施音樂',cat:'設施'},
+ {file:'facility_arcanth_guild.mp3',title:'奧術・冒險者公會分會',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_arcanth_inn.mp3',title:'奧術・星塔旅店',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_arcanth_tavern.mp3',title:'奧術・星塵酒館',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_arcanth_shop.mp3',title:'奧術・米菈魔導劑店',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_arcanth_weapon.mp3',title:'奧術・星晶鍛造所',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_arcanth_market.mp3',title:'奧術・市集',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_frost_guild.mp3',title:'凜霜・冒險者公會分會',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_frost_tavern.mp3',title:'凜霜・寒梅酒館',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_frost_shop.mp3',title:'凜霜・可可暖爐雜貨',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_frost_weapon.mp3',title:'凜霜・格朗鐵砧鋪',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_frost_market.mp3',title:'凜霜・市集',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_tide_guild.mp3',title:'碧潮・冒險者公會分會',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_tide_inn.mp3',title:'碧潮・潟湖旅店',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_tide_tavern.mp3',title:'碧潮・浪花酒館',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_tide_shop.mp3',title:'碧潮・青檸藥鋪',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_tide_weapon.mp3',title:'碧潮・礁岩鍛造鋪',group:'四王國設施音樂',cat:'設施'},
+ {file:'facility_tide_market.mp3',title:'碧潮・翠葉聚落市集',group:'四王國設施音樂',cat:'設施'}
+];
+let musicPlayerIndex=-1, musicPlayerMode='all', musicPlayerFilterCat='全部';
+window.musicPlayerActive=false;
+window.musicPlayerAudio=new Audio();
+window.musicPlayerAudio.preload='metadata';
+function musicPlayerQueue(){ return MUSIC_TRACKS.map((t,i)=>i).filter(i=>musicPlayerFilterCat==='全部'||MUSIC_TRACKS[i].cat===musicPlayerFilterCat); }
+function musicFmt(sec){ if(!isFinite(sec)||sec<0) sec=0; const m=Math.floor(sec/60), s=Math.floor(sec%60); return m+':'+String(s).padStart(2,'0'); }
+function renderMusicList(){
+ const box=document.getElementById('music-list'); if(!box) return;
+ const groups=[...new Set(MUSIC_TRACKS.map(t=>t.group))];
+ box.innerHTML=groups.map(g=>{
+  const items=MUSIC_TRACKS.map((t,i)=>({t,i})).filter(x=>x.t.group===g&&(musicPlayerFilterCat==='全部'||x.t.cat===musicPlayerFilterCat));
+  if(!items.length) return '';
+  return '<h3 class="music-group">'+g+'（'+items.length+' 首）</h3><div class="music-grid">'+items.map(x=>{
+   const playing=x.i===musicPlayerIndex && !window.musicPlayerAudio.paused;
+   return '<button class="music-track'+(x.i===musicPlayerIndex?' playing':'')+'" onclick="musicPlayerPlay('+x.i+')">'+(playing?'♪ ':'')+x.t.title+'<span class="mt-cat">'+x.t.cat+'・'+x.t.file+'</span></button>';
+  }).join('')+'</div>';
+ }).join('');
+}
+function musicPlayerSyncUI(){
+ const a=window.musicPlayerAudio, t=MUSIC_TRACKS[musicPlayerIndex];
+ const title=document.getElementById('music-now-title'), cat=document.getElementById('music-now-cat'), btn=document.getElementById('music-play-btn');
+ if(title) title.textContent=t?t.title:'尚未播放';
+ if(cat) cat.textContent=t?(t.group+'・'+t.file):'從下方選一首開始吧';
+ if(btn) btn.textContent=(!a.paused&&t)?'❚❚ 暫停':'▶ 播放';
+ const cur=document.getElementById('music-cur'), dur=document.getElementById('music-dur'), seek=document.getElementById('music-seek');
+ if(cur) cur.textContent=musicFmt(a.currentTime);
+ if(dur) dur.textContent=musicFmt(a.duration);
+ if(seek && a.duration) seek.value=Math.round(a.currentTime/a.duration*1000);
+ renderMusicList();
+}
+function musicPlayerPlay(i){
+ const a=window.musicPlayerAudio;
+ if(i===musicPlayerIndex && a.src){ musicPlayerToggle(); return; }
+ musicPlayerIndex=i;
+ a.src='audio/'+MUSIC_TRACKS[i].file;
+ a.loop=(musicPlayerMode==='one');
+ a.volume=(typeof musicVolume!=='undefined')?musicVolume:0.35;
+ a.play().catch(()=>{});
+ if('mediaSession' in navigator){
+  try{
+   navigator.mediaSession.metadata=new MediaMetadata({title:MUSIC_TRACKS[i].title,artist:'艾爾迪亞 Eldia',album:MUSIC_TRACKS[i].group});
+   navigator.mediaSession.setActionHandler('play',()=>a.play().catch(()=>{}));
+   navigator.mediaSession.setActionHandler('pause',()=>a.pause());
+   navigator.mediaSession.setActionHandler('previoustrack',()=>musicPlayerStep(-1));
+   navigator.mediaSession.setActionHandler('nexttrack',()=>musicPlayerStep(1));
+  }catch(e){}
+ }
+ musicPlayerSyncUI();
+}
+function musicPlayerToggle(){
+ const a=window.musicPlayerAudio;
+ if(musicPlayerIndex<0){ const q=musicPlayerQueue(); if(q.length) musicPlayerPlay(q[0]); return; }
+ if(a.paused) a.play().catch(()=>{}); else a.pause();
+ musicPlayerSyncUI();
+}
+function musicPlayerStep(dir){
+ const q=musicPlayerQueue(); if(!q.length) return;
+ if(musicPlayerMode==='shuffle' && q.length>1){
+  let n=musicPlayerIndex; while(n===musicPlayerIndex) n=q[Math.floor(Math.random()*q.length)];
+  musicPlayerPlay(n); return;
+ }
+ const pos=q.indexOf(musicPlayerIndex);
+ musicPlayerPlay(q[(pos+dir+q.length)%q.length]);
+}
+function musicPlayerSetMode(mode){
+ musicPlayerMode=mode;
+ window.musicPlayerAudio.loop=(mode==='one');
+ document.querySelectorAll('.music-mode-btn').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+}
+function musicPlayerFilter(cat){
+ musicPlayerFilterCat=cat;
+ document.querySelectorAll('.music-filter-btn').forEach(b=>b.classList.toggle('on',b.dataset.filter===cat));
+ renderMusicList();
+}
+function musicPlayerSeek(v){
+ const a=window.musicPlayerAudio;
+ if(a.duration) a.currentTime=a.duration*(+v)/1000;
+}
+function enterMusicPlayer(){
+ window.musicPlayerActive=true;
+ if(typeof musicAudio!=='undefined' && musicAudio) musicAudio.pause(); /* 停場景音樂，不打架 */
+ const pv=document.getElementById('music-player-vol'), pn=document.getElementById('music-player-vol-num');
+ const vol=Math.round(((typeof musicVolume!=='undefined')?musicVolume:0.35)*100);
+ if(pv) pv.value=vol; if(pn) pn.textContent=vol;
+ window.musicPlayerAudio.volume=vol/100;
+ musicPlayerSyncUI();
+}
+function exitMusicPlayer(){
+ window.musicPlayerActive=false;
+ window.musicPlayerAudio.pause(); /* 離開分頁停播放器，showTab 隨後恢復場景音樂 */
+}
+window.musicPlayerAudio.addEventListener('timeupdate',()=>{
+ const a=window.musicPlayerAudio;
+ const cur=document.getElementById('music-cur'), seek=document.getElementById('music-seek');
+ if(cur) cur.textContent=musicFmt(a.currentTime);
+ if(seek && a.duration) seek.value=Math.round(a.currentTime/a.duration*1000);
+});
+window.musicPlayerAudio.addEventListener('loadedmetadata',musicPlayerSyncUI);
+window.musicPlayerAudio.addEventListener('play',musicPlayerSyncUI);
+window.musicPlayerAudio.addEventListener('pause',musicPlayerSyncUI);
+window.musicPlayerAudio.addEventListener('ended',()=>{
+ if(musicPlayerMode==='one') return; /* loop 已處理 */
+ musicPlayerStep(1); /* 全部循環／隨機：自動下一首，掛機不斷 */
+});
+renderMusicList();
+</script>
+</body>
 </html>
