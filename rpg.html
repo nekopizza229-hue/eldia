@@ -2465,9 +2465,9 @@ function K(){return KINGDOMS[currentKingdom]||KINGDOMS.dawn;}
    生成前列在 FACILITY_MUSIC_PENDING，暫播 fallback（凜霜 facility_frost、奧術/碧潮王國曲）不斷音樂；
    曲子生成放入 audio/ 後，把該檔名自 PENDING 移除即自動切換。切設施同曲不重播、異曲淡入淡出。 */
 const KINGDOM_FACILITY_MUSIC={
- dawn:{guild:'facility_arcanth_guild.mp3',inn:'facility_arcanth_inn.mp3',tavern:'tavern.mp3',item:'item_shop.mp3',weapon:'weapon_shop.mp3',market:'facility_dawn.mp3'},
- frost:{guild:'facility_arcanth_guild.mp3',inn:'facility_arcanth_inn.mp3',tavern:'tavern.mp3',item:'facility_frost_shop.mp3',weapon:'facility_frost_weapon.mp3',market:'facility_frost_market.mp3'},
- arcanth:{guild:'facility_arcanth_guild.mp3',inn:'facility_arcanth_inn.mp3',tavern:'tavern.mp3',item:'facility_arcanth_shop.mp3',weapon:'facility_arcanth_weapon.mp3',market:'facility_arcanth_market.mp3'},
+ dawn:{guild:'facility_arcanth_guild.mp3',inn:'facility_arcanth_inn.mp3',tavern:'tavern.mp3',item:'facility_tide_shop.mp3',weapon:'facility_tide_weapon.mp3',market:'facility_dawn.mp3'},
+ frost:{guild:'facility_arcanth_guild.mp3',inn:'facility_arcanth_inn.mp3',tavern:'tavern.mp3',item:'facility_tide_shop.mp3',weapon:'facility_tide_weapon.mp3',market:'facility_frost_market.mp3'},
+ arcanth:{guild:'facility_arcanth_guild.mp3',inn:'facility_arcanth_inn.mp3',tavern:'tavern.mp3',item:'facility_tide_shop.mp3',weapon:'facility_tide_weapon.mp3',market:'facility_arcanth_market.mp3'},
  tide:{guild:'facility_arcanth_guild.mp3',inn:'facility_arcanth_inn.mp3',tavern:'tavern.mp3',item:'facility_tide_shop.mp3',weapon:'facility_tide_weapon.mp3',market:'facility_tide_market.mp3'}
 };
 const FACILITY_MUSIC_PENDING=new Set([]); /* 2026-12-24 剩14首已直接生成安裝，四國24首全齊 */
