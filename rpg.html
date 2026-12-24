@@ -2967,10 +2967,12 @@ function supportEquipHtml(){
  html+='</div>';
  if(!owned.length){html+='<span style="color:#cbb27a">尚未持有支援卡，去主網頁抽卡取得吧</span></div>';return html;}
  const fbtn=(kind,val,label,active)=>'<button onclick="setSupportFilter(\''+kind+'\',\''+val+'\')" style="font-family:inherit;background:'+(active?'#8a6d3b':'#2a2118')+';color:#f3e7cf;border:1px solid #e8c87a;border-radius:999px;padding:4px 12px;cursor:pointer;font-size:.85rem">'+label+'</button>';
- html+='<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px">'
+ if(window.innerWidth<=768){const sel=(kind,cur,opts)=>'<select onchange="setSupportFilter(\''+kind+'\',this.value)" style="font-family:inherit;background:#2a2118;color:#f3e7cf;border:1px solid #e8c87a;border-radius:999px;padding:8px 10px;font-size:.9rem">'+opts.map(o=>'<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
+  html+='<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px">'+sel('kingdom',supportFilterKingdom,[['ALL','全部王國'],['凜霜','凜霜'],['晨曦','晨曦'],['奧術','奧術'],['碧潮','碧潮']])+sel('type',supportFilterType,[['ALL','全部屬性']].concat(CARD_TYPES.map(x=>[x,x])))+sel('rarity',supportFilterRarity,[['ALL','全部稀有度'],['UR','UR'],['SSR','SSR'],['SR','SR'],['R','R'],['N','N']])+'</div>';
+ }else{html+='<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px">'
   +fbtn('kingdom','ALL','全部王國',supportFilterKingdom==='ALL')+['凜霜','晨曦','奧術','碧潮'].map(k=>fbtn('kingdom',k,k,supportFilterKingdom===k)).join('')+'<span style="width:12px"></span>'
   +fbtn('type','ALL','全部屬性',supportFilterType==='ALL')+CARD_TYPES.map(t=>fbtn('type',t,t,supportFilterType===t)).join('')
-  +'<span style="width:12px"></span>'+fbtn('rarity','ALL','全部稀有度',supportFilterRarity==='ALL')+['UR','SSR','SR','R','N'].map(r=>fbtn('rarity',r,r,supportFilterRarity===r)).join('')+'</div>';
+  +'<span style="width:12px"></span>'+fbtn('rarity','ALL','全部稀有度',supportFilterRarity==='ALL')+['UR','SSR','SR','R','N'].map(r=>fbtn('rarity',r,r,supportFilterRarity===r)).join('')+'</div>';}
  const weight={SP:6,UR:5,SSR:4,SR:3,R:2,N:1};
  const list=owned.filter(id=>(supportFilterType==='ALL'||CARD_TYPE_MAP[id]===supportFilterType)&&(supportFilterRarity==='ALL'||(CARD_NAMES[id]||[])[1]===supportFilterRarity)&&(supportFilterKingdom==='ALL'||cardKingdom(id)===supportFilterKingdom))
   .sort((a,b)=>weight[(CARD_NAMES[b]||[])[1]]-weight[(CARD_NAMES[a]||[])[1]]||(((acc.stars&&acc.stars[b])||1)-((acc.stars&&acc.stars[a])||1)));
