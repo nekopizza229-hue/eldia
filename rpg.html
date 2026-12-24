@@ -2650,7 +2650,7 @@ function showPreBattleConfirm(){
   +'<h3 style="color:#ffd75e;margin:0 0 4px">出發前確認・'+pendingExploreArea+'（推薦 Lv.'+(pendingStageLv||1)+'）</h3>'
   +'<div style="color:#cbb27a">消耗體力 10（目前 '+stamina+'）</div>'
   +'<div style="display:flex;gap:14px;margin-top:16px;flex-wrap:wrap;justify-content:center">'+cards+'</div>'+supportHtml+tip
-  +'<div style="margin-top:20px"><button onclick="document.getElementById(\'prebattle-modal\').style.display=\'none\';showPrep()" style="background:#2a2118;color:#f3e7cf;border:1px solid #e8c87a;border-radius:999px;padding:12px 28px;cursor:pointer;margin-right:10px">返回整備</button>'
+  +'<div style="margin-top:20px"><button onclick="document.getElementById(\'prebattle-modal\').style.display=\'none\'" style="background:#2a2118;color:#f3e7cf;border:1px solid #e8c87a;border-radius:999px;padding:12px 28px;cursor:pointer;margin-right:10px">返回關卡</button><button onclick="document.getElementById(\'prebattle-modal\').style.display=\'none\';showPrep()" style="background:#2a2118;color:#f3e7cf;border:1px solid #e8c87a;border-radius:999px;padding:12px 28px;cursor:pointer;margin-right:10px">返回整備</button>'
   +'<button onclick="document.getElementById(\'prebattle-modal\').style.display=\'none\';doStartExplore(pendingExploreArea)" style="background:#d9b26f;color:#241a10;border:0;border-radius:999px;padding:12px 34px;font-weight:900;cursor:pointer">確認出發</button></div></div>';
 }
 
