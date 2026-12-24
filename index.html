@@ -1765,10 +1765,11 @@ function resolveRegionKeyFromTown(title = "") {
   return null;
 }
 
+function mpos(label,x,y){if(window.innerWidth>768)return[x,y];const ov={'晶石 晶岩山脈':[68,20],'晶石 晶脈鎮':[52,36],'月影峽谷':[58,50],'月影驛站':[36,60],'南方群島':[78,84],'翠瀾城':[56,72],'琉璃海岸':[30,80],'冒險者公會・晨曦分會':[32,24],'武器店':[38,48],'商店':[62,38],'酒館':[68,60]};return ov[label]||[x,y];}
 function renderWorldHotspots() {
   document.getElementById('map-hotspots').innerHTML = WORLD_HOTSPOTS.map(h =>`
     <button class="hotspot node-cluster ${h.cls} ${currentMapKey === h.key ? 'selected' : ''}"
-      style="left:${h.x}%; top:${h.y}%;"
+      style="left:${mpos(h.label,h.x,h.y)[0]}%; top:${mpos(h.label,h.x,h.y)[1]}%;"
       onclick="zoomToRegion('${h.key}', '${h.origin}')">${h.label}</button>
   `).join('');
 }
@@ -1810,7 +1811,7 @@ function zoomToRegion(key, origin = "center center") {
       document.getElementById("map-breadcrumb").textContent = `${r.name}`;
       document.getElementById("map-hotspots").innerHTML = r.subSpots.map((s, idx) =>`
         <button class="hotspot ${s.cls} ${s.townImg ? 'node-cluster' : 'node-terminal'}"
-          style="left:${s.x}%; top:${s.y}%;"
+          style="left:${mpos(s.label,s.x,s.y)[0]}%; top:${mpos(s.label,s.x,s.y)[1]}%;"
           data-tt-title="${encodeURIComponent(s.title)}"data-tt-desc="${encodeURIComponent(s.desc)}"onclick="selectSubSpot('${key}', ${idx}, this)">${s.label}</button>
       `).join("");
       renderRegionPanel(key, r.subSpots[0]);
@@ -1843,7 +1844,7 @@ function enterTownWithCloud(townNameOrKey, townImg = "") {
       document.getElementById("map-breadcrumb").textContent = `${r.name} → ${matchedSub?.title || townNameOrKey}`;
       document.getElementById("map-hotspots").innerHTML = r.subSpots.map((s, idx) =>`
         <button class="hotspot ${s.cls} ${s.townImg ? 'node-cluster' : 'node-terminal'} ${s === matchedSub ? "selected": ""}"
-          style="left:${s.x}%; top:${s.y}%;"
+          style="left:${mpos(s.label,s.x,s.y)[0]}%; top:${mpos(s.label,s.x,s.y)[1]}%;"
           data-tt-title="${encodeURIComponent(s.title)}"data-tt-desc="${encodeURIComponent(s.desc)}"onclick="selectSubSpot('${regionKey}', ${idx}, this)">${s.label}</button>
       `).join("");
       renderRegionPanel(regionKey, matchedSub, matchedSub?.title || townNameOrKey);
@@ -1880,7 +1881,7 @@ function renderSubHotspots(regionKey, selectedSpot = null) {
   const r = REGIONS[regionKey];
   document.getElementById("map-hotspots").innerHTML = r.subSpots.map((s, idx) =>`
     <button class="hotspot ${s.cls} ${s.townImg ? 'node-cluster' : 'node-terminal'} ${s === selectedSpot ? "selected": ""}"
-      style="left:${s.x}%; top:${s.y}%;"
+      style="left:${mpos(s.label,s.x,s.y)[0]}%; top:${mpos(s.label,s.x,s.y)[1]}%;"
       data-tt-title="${encodeURIComponent(s.title)}"data-tt-desc="${encodeURIComponent(s.desc)}"onclick="selectSubSpot('${regionKey}', ${idx}, this)">${s.label}</button>
   `).join("");
 }
@@ -1888,7 +1889,7 @@ function renderSubHotspots(regionKey, selectedSpot = null) {
 function renderTownHotspots(townImg, cls = "dawn") {
   const spots = TOWN_SPOTS[townImg] || [];
   document.getElementById("map-hotspots").innerHTML = spots.map(sp =>`
-    <button class="hotspot node-terminal ${cls}"style="left:${sp.x}%; top:${sp.y}%;"
+    <button class="hotspot node-terminal ${cls}"style="left:${mpos(sp.label,sp.x,sp.y)[0]}%; top:${mpos(sp.label,sp.x,sp.y)[1]}%;"
       data-tt-title="${encodeURIComponent(sp.label)}"data-tt-desc="${encodeURIComponent(sp.desc)}"onclick="showTownNote('${sp.label}', '${sp.desc}', this)">${sp.label}</button>
   `).join("");
 }
@@ -2028,7 +2029,7 @@ function renderRegionPanel(key, activeSpot = null, townTitle = '') {
         <h3>${townTitle || '城鎮內部地圖'}</h3>
         <div class="map-wrap"style="margin-top:10px;">
           <img src="${activeTownImg}"alt="${townTitle}"onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div style="display:none;min-height:300px;align-items:center;justify-content:center;color:#e8dcc0;background:#241d16;text-align:center;padding:24px;">城鎮圖還沒放進資料夾<br>把 ${activeTownImg} 放到 HTML 旁邊就會顯示</div>
-          ${spots.map(sp =>`<button class="hotspot node-terminal dawn"style="left:${sp.x}%; top:${sp.y}%;"data-tt-title="${encodeURIComponent(sp.label)}"data-tt-desc="${encodeURIComponent(sp.desc)}"onclick="showTownNote('${sp.label}', '${sp.desc}', this)">${sp.label}</button>`).join('')}
+          ${spots.map(sp =>`<button class="hotspot node-terminal dawn"style="left:${mpos(sp.label,sp.x,sp.y)[0]}%; top:${mpos(sp.label,sp.x,sp.y)[1]}%;"data-tt-title="${encodeURIComponent(sp.label)}"data-tt-desc="${encodeURIComponent(sp.desc)}"onclick="showTownNote('${sp.label}', '${sp.desc}', this)">${sp.label}</button>`).join('')}
         </div>
         <div id="town-spot-note"class="spot-note">點擊上方建築熱點查看說明。</div>
       </div>
