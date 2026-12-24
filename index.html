@@ -564,7 +564,7 @@ img{max-width:100%}
  #explore-monster-codex .row-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
  #explore-monster-codex .row-actions .btn{width:100%}
 }
-</style></head>
+</style><link rel="preload" as="image" href="images/maps/map_00_world.webp"><link rel="preload" as="image" href="images/maps/map_01_frost_north.webp"><link rel="preload" as="image" href="images/maps/map_02_dawn_west.webp"><link rel="preload" as="image" href="images/maps/map_03_arcanth_east.webp"><link rel="preload" as="image" href="images/maps/map_04_tide_south.webp"><link rel="preload" as="image" href="images/maps/map_05_starsea_center.webp"></head>
 <body>
 
 <header>
@@ -1601,8 +1601,8 @@ function runCloudTravel({ origin = "center center", onSwap, onDone, reverse = fa
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const W = layer.clientWidth || stage.clientWidth || 960;
   const H = layer.clientHeight || stage.clientHeight || 540;
-  const total = reduced ? 450 : (reverse ? 1450 : 1600);
-  const swapAt = reduced ? 180 : (reverse ? 650 : 720);
+  const total = reduced ? 300 : (reverse ? 800 : 900);
+  const swapAt = reduced ? 120 : (reverse ? 320 : 360);
   const spawnStart = 30;
   const spawnEnd = reduced ? 0 : (reverse ? 920 : 1050);
   const fogPeak = reduced ? 0.2 : (reverse ? 0.82 : 0.98);
