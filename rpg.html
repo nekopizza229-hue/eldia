@@ -2455,7 +2455,7 @@ const KINGDOM_FACILITY_MUSIC={
  arcanth:{guild:'facility_arcanth_guild.mp3',inn:'facility_arcanth_inn.mp3',tavern:'facility_arcanth_tavern.mp3',item:'facility_arcanth_shop.mp3',weapon:'facility_arcanth_weapon.mp3',market:'facility_arcanth_market.mp3'},
  tide:{guild:'facility_tide_guild.mp3',inn:'facility_tide_inn.mp3',tavern:'facility_tide_tavern.mp3',item:'facility_tide_shop.mp3',weapon:'facility_tide_weapon.mp3',market:'facility_tide_market.mp3'}
 };
-const FACILITY_MUSIC_PENDING=new Set(["facility_frost_weapon.mp3", "facility_frost_market.mp3", "facility_arcanth_guild.mp3", "facility_arcanth_inn.mp3", "facility_arcanth_tavern.mp3", "facility_arcanth_shop.mp3", "facility_arcanth_weapon.mp3", "facility_arcanth_market.mp3", "facility_tide_guild.mp3", "facility_tide_inn.mp3", "facility_tide_tavern.mp3", "facility_tide_shop.mp3", "facility_tide_weapon.mp3", "facility_tide_market.mp3"]); /* 2026-12-24 剩14首已直接生成安裝，四國24首全齊 */
+const FACILITY_MUSIC_PENDING=new Set([]); /* 2026-12-24 剩14首已直接生成安裝，四國24首全齊 */
 const FACILITY_MUSIC_FALLBACK={frost:'facility_frost.mp3',arcanth:'arcanth.mp3',tide:'tide.mp3'};
 function kingdomFacilityMusic(facility){const k=['dawn','frost','arcanth','tide'].includes(currentKingdom)?currentKingdom:'dawn';const t=KINGDOM_FACILITY_MUSIC[k]&&KINGDOM_FACILITY_MUSIC[k][facility];if(!t)return K().music;return FACILITY_MUSIC_PENDING.has(t)?(FACILITY_MUSIC_FALLBACK[k]||K().music):t;}
 function playFacilityMusic(facility){playMusic(kingdomFacilityMusic(facility));}
