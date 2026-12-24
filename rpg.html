@@ -235,6 +235,7 @@ h1{color:#e8c87a;margin:6px}
 @media(min-width:769px){#title-modal .title-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(min-width:769px){html{font-size:16.5px}}
 @media(min-width:769px){#rpg-side-nav.collapsed{display:none!important}#nav-toggle{position:fixed;bottom:14px;left:14px;z-index:950;background:#2a2118;color:#ffe9ad;border:1px solid #d9b26f;border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit;font-weight:900}}@media(max-width:768px){#nav-toggle{display:none}}
+.menu-grid button,.menu-grid>div{min-height:150px}.menu-grid b{white-space:normal!important;word-break:keep-all}
 </style>
 <style>
 /* 手機版適配 2026-12-24 */
@@ -1601,8 +1602,8 @@ function openTavernMenu(){
  const cur=mealBuff();
  document.getElementById('tavern-actions').innerHTML='<div style="width:100%;max-width:980px;margin:0 auto;background:#1e1812;border:2px solid #c89d54;border-radius:16px;padding:18px;text-align:left">'
  +'<b style="color:#ffd75e">'+K().tavernName+'・料理菜單</b>'+(cur?'<span style="color:#7ce38b">　目前增益：【'+cur.label+'】（'+cur.mealName+'）</span>':'')
- +'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px">'
- +tavernMenuItems().map(m=>'<button onclick="orderMeal(\''+m.scope+'\',\''+m.id+'\')" style="font-family:inherit;display:flex;gap:12px;align-items:center;background:linear-gradient(160deg,#3a2c1c,#241a10);color:#f3e7cf;border:'+(m.buff?'2px solid #d9b26f':'1px solid #8a6d3b')+';border-radius:14px;padding:10px;text-align:left;cursor:pointer"><img src="images/food/food_'+String(m.img).padStart(2,'0')+'.webp" style="width:72px;height:72px;object-fit:contain;flex:none"><span><b style="color:#ffd75e">'+(m.sig?'【招牌】':'')+m.name+'</b><br><span style="color:#e8c87a">'+(m.cost>=100?(m.cost/100)+' 銀幣':m.cost+' 銅幣')+'</span><br><span style="font-size:.85rem;color:#cbbba0">'+m.desc+'</span></span></button>').join('')
+ +'<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px">'
+ +tavernMenuItems().map(m=>'<button onclick="orderMeal(\''+m.scope+'\',\''+m.id+'\')" style="font-family:inherit;display:flex;gap:12px;align-items:flex-start;min-height:132px;background:linear-gradient(160deg,#3a2c1c,#241a10);color:#f3e7cf;border:'+(m.buff?'2px solid #d9b26f':'1px solid #8a6d3b')+';border-radius:14px;padding:10px;text-align:left;cursor:pointer"><img src="images/food/food_'+String(m.img).padStart(2,'0')+'.webp" style="width:72px;height:72px;object-fit:contain;flex:none"><span><b style="color:#ffd75e">'+(m.sig?'【招牌】<br>':'')+m.name+'</b><br><span style="color:#e8c87a">'+(m.cost>=100?(m.cost/100)+' 銀幣':m.cost+' 銅幣')+'</span><br><span style="font-size:.85rem;color:#cbbba0">'+m.desc+'</span></span></button>').join('')
  +'</div><div style="text-align:center;margin-top:14px"><button onclick="tavernMenu(\'keeper\')" style="font-family:inherit;background:transparent;color:#f3e7cf;border:1px solid #f3e7cf;border-radius:999px;padding:9px 22px;cursor:pointer">收起菜單</button></div></div>';
 }
 function orderMeal(scope,id){
@@ -2794,7 +2795,7 @@ function showJobChange(){
  const unlocked=jobUnlockedList();const memory=memoryItemCount();
  el.innerHTML='<b style="color:#ffd75e;font-size:1.15rem">轉職／職業登記櫃檯</b> <span style="color:#7ce38b">已開通 '+unlocked.length+' 個職業</span>'
  +'<div style="color:#cbbba0;margin:8px 0;line-height:1.7">'+name+' 目前職業：<b style="color:#ffd75e">'+cur+' Lv.'+curProg.lv+'</b>（武器：'+JOB_WEAPON_LABEL[cur]+'）<br>每職業獨立記錄等級、經驗與技能配點：轉職會保存目前進度（已投入 '+pts+' 點不退回），切回來無縫接續；首次開通的職業從 Lv.1 開始。<br>武器各職業獨立記憶，切換時自動裝回該職業上次的武器；<b style="color:#ffd75e">戰鬥格退回倉庫</b>，藥水放共用倉庫，切職業後到整備「背包」分頁點擊空位裝填（新職業為空戰鬥格）。防具／飾品共用穿戴。<br>收費定案：首次解鎖第 1～3 個職業免費、第 4 個起 1 金幣（10,000 銅幣）；切換已開通舊職業依目標等級 Lv.1–15 收 5 銀幣、Lv.16–30 收 20 銀幣、Lv.31–45 收 50 銀幣、Lv.46+ 收 1 金幣；記憶道具 ×1 可免當次費用（持有 '+memory+' 個）。</div>'
- +'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px">'
+ +'<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px">'
  +JOB_CHANGE_LIST.map(j=>{
    const isCur=j===cur;const jp=jobProgressOf(j);const fee=jobChangeFeeInfo(j);
    return '<button '+(isCur?'disabled':'onclick="confirmJobChange(\''+j+'\')"')+' style="font-family:inherit;background:'+(isCur?'#3a2c18':'#2a2118')+';color:#f3e7cf;border:2px solid '+(isCur?'#ffd75e':'#8a6d3b')+';border-radius:12px;padding:10px 6px;cursor:'+(isCur?'default':'pointer')+';opacity:'+(isCur?'.85':'1')+'">'
