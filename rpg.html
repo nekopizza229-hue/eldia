@@ -632,7 +632,7 @@ img{max-width:100%}
   </div>
  </div>
 </div>
-<script>
+<script>function tutK(k){return k+'_'+(localStorage.getItem('eldia_gacha_current_v7')||'guest');}
 const tip=document.getElementById('tip'),scene=document.getElementById('scene');
 document.querySelectorAll('[data-tip]').forEach(el=>{
  el.addEventListener('mouseenter',e=>{tip.innerHTML=el.dataset.tip;tip.style.display='block';});
@@ -3576,7 +3576,7 @@ function renderCurrentParty(){try{const all=[{name:(window._playerName||'玩家�
 function activeTitle(){try{const {acc}=titleAccount();const t=acc?(acc.title||''):'';return OBSOLETE_EQUIP_TITLES.includes(t)?'':t;}catch(e){return '';}}
 function renderTitlePlate(){try{const btn=document.getElementById('player-title-btn');if(!btn)return;const {acc}=titleAccount();const name=window._playerName||(acc&&(acc.name||acc.displayName))||'玩家本人';let lv=1;try{lv=memberProgress(name).lv||1;}catch(e){}const rawT=acc?(acc.title||''):'';const t=OBSOLETE_EQUIP_TITLES.includes(rawT)?'':rawT;btn.classList.remove('title-glow','title-rainbow','title-full17');if(titleColorStyle(t))btn.style.setProperty('--tg',(TITLE_COLORS[t][0])+'99');btn.style.color=t&&TITLE_COLORS[t]?TITLE_COLORS[t][0]:'#ffe9ad';btn.style.textShadow='';btn.style.boxShadow=t==='艾爾迪亞傳奇'?'0 0 18px rgba(255,215,94,.75),0 4px 16px rgba(0,0,0,.45)':'0 4px 16px rgba(0,0,0,.45)';btn.textContent='';if(acc){if(t){const ts=document.createElement('span');ts.className=titleGlowClass(t);ts.textContent='【'+t+'】 ';btn.appendChild(ts);}btn.appendChild(document.createTextNode(name+'　Lv.'+lv+(t?'':'　・尚未使用稱號')));}else btn.textContent='登入後顯示稱號名牌';btn.title=acc?'點擊更換稱號':'請先登入帳號';}catch(e){}}
 function titleAccount(){try{const accs=JSON.parse(localStorage.getItem('eldia_gacha_accounts_v7')||'{}');const cid=localStorage.getItem('eldia_gacha_current_v7')||Object.keys(accs)[0];return {accs,cid,acc:cid?accs[cid]:null};}catch(e){return {accs:{},cid:'',acc:null};}}
-function ownedTitles(){const {acc}=titleAccount();const out=[];const add=t=>{if(t&&!OBSOLETE_EQUIP_TITLES.includes(t)&&!out.includes(t))out.push(t);};if(acc){(Array.isArray(acc.titles)?acc.titles:[]).forEach(add);add(acc.title);}try{if(localStorage.getItem('eldia_tut_done')==='1')add('晨星新秀');}catch(e){}try{const claimed=JSON.parse(localStorage.getItem('eldia_codex_claimed')||'[]');if(typeof CODEX_KINGDOMS!=='undefined')claimed.forEach(k=>{if(CODEX_KINGDOMS[k])add(CODEX_KINGDOMS[k][2]);});}catch(e){}try{const set=equipCodexUnlockedSet();const c=Math.min(153,set.size);EQUIP_MILESTONES.forEach(m=>{if(c>=m.n)add(m.t);});KINGDOM_SET_REWARDS.forEach(r=>{if(r.items.every(n=>set.has(n)))add(r.t);});KINGDOM_FULL_REWARDS.forEach(r=>{if(r.items.every(n=>set.has(n)))add(r.t);});}catch(e){}return out;}
+function ownedTitles(){const {acc}=titleAccount();const out=[];const add=t=>{if(t&&!OBSOLETE_EQUIP_TITLES.includes(t)&&!out.includes(t))out.push(t);};if(acc){(Array.isArray(acc.titles)?acc.titles:[]).forEach(add);add(acc.title);}try{if(localStorage.getItem(tutK('eldia_tut_done'))==='1')add('晨星新秀');}catch(e){}try{const claimed=JSON.parse(localStorage.getItem('eldia_codex_claimed')||'[]');if(typeof CODEX_KINGDOMS!=='undefined')claimed.forEach(k=>{if(CODEX_KINGDOMS[k])add(CODEX_KINGDOMS[k][2]);});}catch(e){}try{const set=equipCodexUnlockedSet();const c=Math.min(153,set.size);EQUIP_MILESTONES.forEach(m=>{if(c>=m.n)add(m.t);});KINGDOM_SET_REWARDS.forEach(r=>{if(r.items.every(n=>set.has(n)))add(r.t);});KINGDOM_FULL_REWARDS.forEach(r=>{if(r.items.every(n=>set.has(n)))add(r.t);});}catch(e){}return out;}
 function grantTitle(acc,t){if(!acc||!t)return;if(!Array.isArray(acc.titles))acc.titles=[];if(!acc.titles.includes(t))acc.titles.push(t);acc.title=t;try{setTimeout(renderTitlePlate,0);}catch(e){}}
 function equipTitle(t){const {accs,cid,acc}=titleAccount();if(!acc){alert('請先登入帳號再更換稱號');return;}if(t&&!ownedTitles().includes(t))return;acc.title=t||'';if(!Array.isArray(acc.titles))acc.titles=ownedTitles();localStorage.setItem('eldia_gacha_accounts_v7',JSON.stringify(accs));renderTitlePlate();openTitleChanger();}
 const TITLE_COLORS={'初試鋒芒':['#c89b6e',0],'初獵者':['#c89b6e',0],'初心冒險者':['#c89b6e',0],'行囊充盈':['#cbd5e1',0],'討伐行者':['#cbd5e1',0],'多面手':['#cbd5e1',0],'百煉成器':['#f3d79b',0],'晨星新秀':['#f3d79b',0],'翠影巡林客':['#f3d79b',0],'王國獵手':['#f3d79b',0],'職業探索者':['#f3d79b',0],'秘銀藏家':['#93c5fd',0],'遺跡解謎人':['#93c5fd',0],'永霜破冰者':['#93c5fd',0],'萬能冒險者':['#93c5fd',0],'星輝典藏家':['#fde68a',1],'四國行旅':['#fde68a',1],'武庫宗師':['#fde68a',1],'艾爾迪亞傳奇':['#fde68a',1],'深海征服者':['#fde68a',1],'全境討伐者':['#fde68a',1],'十二職大師':['#fde68a',1],'月桂守望者':['#fbbf24',1],'永霜鍛造師':['#7dd3fc',1],'星塔秘學者':['#c084fc',1],'潮汐引航人':['#5eead4',1],'晨曦全軍統帥':['#fbbf24',1],'凜霜武庫之主':['#7dd3fc',1],'奧術星穹典藏者':['#c084fc',1],'碧潮萬象制霸者':['#5eead4',1]};
@@ -3602,7 +3602,7 @@ function titleProgressText(t){try{
  if(km[t]&&typeof MONSTER_CODEX!=='undefined'&&MONSTER_CODEX[km[t]]){const names=MONSTER_CODEX[km[t]].map(x=>x[0]);return '進度 '+names.filter(n=>def.includes(n)).length+' / '+names.length+' 種';}
  const jobNeed={'初心冒險者':1,'多面手':3,'職業探索者':6,'萬能冒險者':9,'十二職大師':12};
  if(jobNeed[t]){let jobs=[];try{jobs=Object.keys(JSON.parse(localStorage.getItem('eldia_job_progress')||'{}'));}catch(e){}return '進度 '+Math.min(jobs.length,jobNeed[t])+' / '+jobNeed[t]+' 職';}
- if(t==='晨星新秀')return '進度 '+(localStorage.getItem('eldia_tut_done')==='1'?'1':'0')+' / 1';
+ if(t==='晨星新秀')return '進度 '+(localStorage.getItem(tutK('eldia_tut_done'))==='1'?'1':'0')+' / 1';
 }catch(e){}return '尚未獲得';}
 function titleLockedName(t){return HIDDEN_TITLES.includes(t)?'【？？？】':'【'+t+'】';}
 function titleUnlockBuffText(t){try{const m=EQUIP_MILESTONES.find(x=>x.t===t);if(m)return m.d.replace('・稱號發光','');const fr=KINGDOM_FULL_REWARDS.find(x=>x.t===t);if(fr)return fr.d;const r=KINGDOM_SET_REWARDS.find(x=>x.t===t);if(r)return r.d;}catch(e){}return '紀念稱號';}
@@ -3629,12 +3629,12 @@ const TUT=[
  {t:'整備站位與攜帶特產',d:'嗚咪：冒險途中記得收集金幣，也別忘了整理背包。合適的裝備和藥水都能幫上大忙！點左側【整備】確認站位，並裝備至少 1 張支援卡！',r:'銀幣 +10',done:()=>{try{const a=JSON.parse(localStorage.getItem('eldia_gacha_accounts_v7')||'{}');const c=localStorage.getItem('eldia_gacha_current_v7');return a[c]&&(a[c].equipped||[]).length>=1;}catch(e){return false;}}},
  {t:'首次探索翠影森林',d:'嗚咪：好啦！基本操作都介紹完了！接下來就換你自己探索艾爾迪亞啦！嗚咪會在這裡替你加油！點世界地圖進入翠影森林，完成首場探索吧！',r:'晶石 +320・金幣 +1・稱號【晨星新秀】',done:()=>{try{return JSON.parse(localStorage.getItem('eldia_defeated')||'[]').length>=1;}catch(e){return false;}}}
 ];
-function tutStep(){return parseInt(localStorage.getItem('eldia_tut_step')||'1');}
+function tutStep(){return parseInt(localStorage.getItem(tutK('eldia_tut_step'))||'1');}
 function renderTut(){
  const b=document.getElementById('tut-banner');if(!b)return;
- if(localStorage.getItem('eldia_tut_done')==='1'){b.style.display='none';return;}
+ if(localStorage.getItem(tutK('eldia_tut_done'))==='1'){b.style.display='none';return;}
  let step=tutStep();if(step===3&&document.getElementById('guild')&&document.getElementById('guild').style.display!=='none'){claimTut();return;}
- if(!TUT[0].done())step=1;else if(step===1){step=2;localStorage.setItem('eldia_tut_step','2');}
+ if(!TUT[0].done())step=1;else if(step===1){step=2;localStorage.setItem(tutK('eldia_tut_step'),'2');}
  const s=TUT[step-1];if(!s){b.style.display='none';return;}
  b.style.display='flex';
  document.getElementById('tut-badge').textContent='新手引導 '+step+'/6';
@@ -3657,11 +3657,11 @@ function claimTut(){
  if(step===4)localStorage.setItem('eldia_wallet_copper',wallet+500);
  if(step===5)localStorage.setItem('eldia_wallet_copper',wallet+1000);
  if(step===6){localStorage.setItem('eldia_wallet_copper',wallet+10000);try{const a=JSON.parse(localStorage.getItem('eldia_gacha_accounts_v7')||'{}');const c=localStorage.getItem('eldia_gacha_current_v7');if(a[c]){a[c].gems=(a[c].gems||0)+320;grantTitle(a[c],'晨星新秀');localStorage.setItem('eldia_gacha_accounts_v7',JSON.stringify(a));}}catch(e){}}
- if(step>=6)localStorage.setItem('eldia_tut_done','1');else localStorage.setItem('eldia_tut_step',step+1);
+ if(step>=6)localStorage.setItem(tutK('eldia_tut_done'),'1');else localStorage.setItem(tutK('eldia_tut_step'),step+1);
  renderTut();if(typeof renderWallet==='function')renderWallet();
 }
 let tutSkip=0;
-function skipTut(){tutSkip++;if(tutSkip===1){document.getElementById('tut-dialog').textContent='嗚咪：咦？真的要跳過嗎？這些內容對第一次冒險的人還是很有幫助的喔！再點一次「跳過教學」確認。';setTimeout(()=>tutSkip=0,4000);return;}localStorage.setItem('eldia_tut_done','1');renderTut();}
+function skipTut(){tutSkip++;if(tutSkip===1){document.getElementById('tut-dialog').textContent='嗚咪：咦？真的要跳過嗎？這些內容對第一次冒險的人還是很有幫助的喔！再點一次「跳過教學」確認。';setTimeout(()=>tutSkip=0,4000);return;}localStorage.setItem(tutK('eldia_tut_done'),'1');renderTut();}
 setInterval(renderTut,2000);renderTut();
 </script>
 <div id="battle-lock-modal" style="display:none;position:fixed;inset:0;background:#000a;z-index:9000;align-items:center;justify-content:center"><div style="background:#1b150f;border:2px solid #c89d54;border-radius:14px;padding:24px 28px;max-width:380px;text-align:center;color:#f5ebd6"><div style="font-size:18px;color:#ffd97d;font-weight:bold;margin-bottom:10px">正在討伐中</div><div style="font-size:14px;line-height:1.6">戰鬥還沒結束，不能前往其他地方喔！<br>想離開的話，請先按右下角「逃跑」。</div><button onclick="document.getElementById('battle-lock-modal').style.display='none'" style="margin-top:16px;background:#c89d54;border:1px solid #ffe082;color:#1a1208;font-weight:bold;padding:8px 22px;border-radius:8px;cursor:pointer">知道了</button></div></div><script>// 艾爾迪亞共用存檔模組（測試版：本機存檔）
