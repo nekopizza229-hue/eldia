@@ -589,13 +589,14 @@ img{max-width:100%}
   <button class="tab-btn"onclick="showTab('gacha')">祈願祭壇</button>
   <button class="tab-btn"onclick="showTab('codex')">圖鑑</button>
   <button class="tab-btn"onclick="showTab('exchange')">分解兌換</button>
-  <button class="tab-btn"onclick="showTab('rpg')">冒險探索</button>
+  <button class="tab-btn"onclick="showTab('rpg')" style="background:linear-gradient(180deg,#8a5a1e,#5c3a10);color:#ffe9bb;border-color:#ffd75e;font-weight:900">開始冒險</button>
   <button class="tab-btn"onclick="showTab('guide')">遊玩與存檔教學</button>
 </nav>
 
 <main>
   <!-- 1. 世界地圖 -->
   <section id="tab-world"class="section active">
+    <div style="text-align:center;margin:10px 0"><button onclick="showTab('rpg')" style="font-family:inherit;font-size:1.15rem;font-weight:900;padding:14px 44px;border-radius:999px;border:2px solid #ffd75e;background:linear-gradient(180deg,#8a5a1e,#5c3a10);color:#ffe9bb;cursor:pointer;box-shadow:0 0 18px #ffd75e55">開始冒險</button></div>
     <div class="map-toolbar">
       <p class="map-hint"id="map-breadcrumb">艾爾迪亞世界地圖</p>
       <button class="btn btn-sm"id="btn-zoom-out"style="display:none;"onclick="zoomToWorld()">← 返回世界地圖</button>
