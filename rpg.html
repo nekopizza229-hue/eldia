@@ -42,7 +42,7 @@ h1{color:#e8c87a;margin:6px}
 #hand{position:absolute;bottom:12px;left:60px;right:170px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;z-index:3}
 .wave-clear-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;width:min(680px,92vw);max-height:min(452px,88vh);overflow-y:auto;box-sizing:border-box;margin:0;background:linear-gradient(180deg,#2b1e12,#1d130b);border:2px solid #ffd75e;border-radius:18px;padding:16px 20px 15px;color:#f5e6c8;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.88),0 0 0 999px rgba(8,5,3,.38);animation:waveClearPop .28s ease-out}
 @keyframes waveClearPop{from{opacity:0;transform:translate(-50%,calc(-50% + 14px)) scale(.98)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-#scene.wave-clearing #energy,#scene.wave-clearing #battle-log,#scene.wave-clearing #endturn,#scene.wave-clearing #flee,#scene.wave-clearing #btnBag{display:none!important}
+#scene.wave-clearing #energy,#scene.wave-clearing #battle-log,#scene.wave-clearing #endturn,#scene.wave-clearing #btnAuto,#scene.wave-clearing #flee,#scene.wave-clearing #btnBag{display:none!important}
 .wave-clear-title{color:#ffd75e;font-size:1.45rem;font-weight:900;line-height:1.25;letter-spacing:.04em}
 .wave-clear-subtitle{margin-top:3px;color:#cbb27a;font-size:.86rem}
 .wave-reward-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
@@ -69,6 +69,7 @@ h1{color:#e8c87a;margin:6px}
 .hcard .cost{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;background:#2b5ea7;border:2px solid #bcd7ff;display:flex;align-items:center;justify-content:center;font-weight:900}
 .hcard .n{margin-top:26px;font-weight:900;font-size:1rem;line-height:1.3;color:#fff3d6;white-space:nowrap;text-shadow:0 1px 3px #000}.hcard .t{font-size:.8rem;color:#e6d3a8;line-height:1.4;word-break:break-all}
 #energy{position:absolute;left:36px;bottom:150px;z-index:4;white-space:nowrap;min-width:84px;box-sizing:border-box;text-align:center;background:rgba(20,13,6,.94);border:2px solid #ffd75e;border-radius:999px;padding:6px 14px;color:#ffe082;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.6);text-shadow:0 1px 3px #000}
+#btnAuto{position:absolute;bottom:78px;right:150px;z-index:3;font-family:inherit;background:#2a2118;color:#ffe9ad;border:1px solid #ffd75e;border-radius:999px;padding:12px 20px;cursor:pointer;font-size:.92rem;font-weight:900}
 #endturn{position:absolute;bottom:78px;right:20px;z-index:3;font-family:inherit;background:#8a6d3b;color:#fff;border:1px solid #ffd75e;border-radius:999px;padding:12px 22px;cursor:pointer;font-size:.92rem;font-weight:900}
 #flee{position:absolute;bottom:30px;right:20px;z-index:3;font-family:inherit;background:#3d2c17;color:#ffe9bb;border:2px solid #ffd75e;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.55);border-radius:999px;padding:10px 22px;cursor:pointer;font-size:.88rem}
 #battle-log{position:absolute;bottom:126px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;background:#000b;border:1px solid #8a6d3b;border-radius:999px;padding:4px 14px;color:#f3e7cf;font-size:.8rem;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
@@ -230,6 +231,8 @@ h1{color:#e8c87a;margin:6px}
 .title-buff-chip{display:inline-block;background:rgba(124,227,139,.12);border:1px solid rgba(124,227,139,.45);color:#7ce38b;border-radius:999px;padding:3px 10px;font-size:12.5px;line-height:1.5}
 @media(max-width:1100px){.title-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.title-grid{grid-template-columns:minmax(0,1fr)}}
+#title-modal button{white-space:nowrap!important;flex:0 0 auto!important;min-width:78px}
+@media(min-width:769px){#title-modal .title-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 <style>
 /* 手機版適配 2026-12-24 */
@@ -264,7 +267,7 @@ img{max-width:100%}
  .mbar,.mpbar{width:82%}.mname{font-size:.72rem;min-height:3.8em}
  #hand{left:8px;right:8px;bottom:56px;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  .hcard{height:94px;padding:6px}.hcard:hover{transform:none}.hcard .n{margin-top:23px;font-size:.84rem}.hcard .t{font-size:.68rem}
- #endturn{right:8px;bottom:8px;min-height:44px;padding:10px 20px}
+ #endturn{right:8px;bottom:8px;min-height:44px;padding:10px 20px} #btnAuto{right:118px;bottom:8px;min-height:44px;padding:10px 16px}
  #flee{left:8px;right:auto;bottom:8px;min-height:44px;padding:10px 20px}
  #energy{left:8px;bottom:auto;top:56px;min-width:0;padding:5px 10px}
  #btnBag{left:auto;right:8px;bottom:auto;top:56px;padding:8px 14px}
@@ -607,7 +610,7 @@ img{max-width:100%}
  </div>
  <div id="energy"><span style="font-size:.95rem">0/3</span><span style="font-size:.62rem;margin-left:2px">已規劃</span></div>
  <div id="hand"><div style="grid-column:1/-1;justify-self:center;transform:translateX(55px);white-space:nowrap;background:#000a;border:1px solid #8a6d3b;border-radius:999px;padding:10px 22px;text-align:center">點擊小隊角色，選擇技能</div></div>
- <div id="battle-log">點擊小隊角色，選擇技能</div><button id="btnBag" onclick="openPotionDrawer()">背包</button><button id="endturn" onclick="endTurn()">結束回合</button><button id="flee" onclick="confirmFlee()">逃跑</button>
+ <div id="battle-log">點擊小隊角色，選擇技能</div><button id="btnBag" onclick="openPotionDrawer()">背包</button><button id="btnAuto" onclick="toggleAuto()">自動</button><button id="endturn" onclick="endTurn()">結束回合</button><button id="flee" onclick="confirmFlee()">逃跑</button>
 <div id="tip"></div>
 </div>
 
@@ -969,7 +972,7 @@ function hitEnemy(e,rawDmg,piercePct){
 }
 
 function loadWave(wave){
- const _sc=document.getElementById('scene');if(_sc)_sc.classList.remove('wave-clearing');battlePanelCache={};battleRound=wave;Object.keys(partyHp).forEach(n=>{partyMp[n]=(partyMp[n]==null?startMpFor(n,partyJobs[n]):clampMp(partyMp[n]));partyGuard[n]=0;partyShield[n]=0;});Object.keys(partyRegen).forEach(k=>delete partyRegen[k]);Object.keys(partyAtkBuff).forEach(k=>delete partyAtkBuff[k]);Object.keys(partyMitigation).forEach(k=>delete partyMitigation[k]);partyTaunt={};/* 負面狀態過波保留，不清除 */partyCarryCrit={};enemies=pickWaveEnemies(wave);lockedSlot=defaultLockSlot();syncEnemyCompat();renderEnemies();clearAllyTargeting();acted=new Set();plannedActions={};executing=false;selectedName='';battleOver=false;battleFinished=false;['endturn','flee','btnBag'].forEach(id=>{const b=document.getElementById(id);if(b)b.style.display='';});
+ const _sc=document.getElementById('scene');if(_sc)_sc.classList.remove('wave-clearing');battlePanelCache={};battleRound=wave;Object.keys(partyHp).forEach(n=>{partyMp[n]=(partyMp[n]==null?startMpFor(n,partyJobs[n]):clampMp(partyMp[n]));partyGuard[n]=0;partyShield[n]=0;});Object.keys(partyRegen).forEach(k=>delete partyRegen[k]);Object.keys(partyAtkBuff).forEach(k=>delete partyAtkBuff[k]);Object.keys(partyMitigation).forEach(k=>delete partyMitigation[k]);partyTaunt={};/* 負面狀態過波保留，不清除 */partyCarryCrit={};enemies=pickWaveEnemies(wave);lockedSlot=defaultLockSlot();syncEnemyCompat();renderEnemies();clearAllyTargeting();acted=new Set();plannedActions={};executing=false;selectedName='';battleOver=false;battleFinished=false;['endturn','flee','btnBag','btnAuto'].forEach(id=>{const b=document.getElementById(id);if(b)b.style.display='';});if(autoBattle)setTimeout(autoPlan,900);
  document.getElementById('wave').textContent='波次 '+wave+'/10';
  document.getElementById('place').textContent=(typeof currentArea!=='undefined'?currentArea:'翠影森林')+'・探索中';
  document.getElementById('hand').innerHTML='<div style="grid-column:1/-1;justify-self:center;transform:translateX(55px);white-space:nowrap;background:#000a;border:1px solid #8a6d3b;border-radius:999px;padding:10px 22px;text-align:center">點擊小隊角色，選擇技能</div>';
@@ -1198,6 +1201,14 @@ function damagePlayer(name,raw,heavy){
  return dmg;
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+let autoBattle=false;
+function toggleAuto(){autoBattle=!autoBattle;const b=document.getElementById('btnAuto');if(b){b.textContent=autoBattle?'自動中':'自動';b.style.background=autoBattle?'#ffd75e':'';b.style.color=autoBattle?'#241a10':'';}battleLog(autoBattle?'自動戰鬥開啟：全隊自動規劃並施放，隨時可關閉接手':'自動戰鬥關閉');if(autoBattle&&!executing&&!battleOver)autoPlan();}
+function autoPlan(){if(!autoBattle||executing||battleOver||!aliveEnemies().length)return;const alive=Object.keys(partyHp).filter(n=>partyHp[n][0]>0);const target=aliveEnemies().slice().sort((a,b)=>a.hp-b.hp)[0];alive.forEach(name=>{const job=partyJobs[name]||'戰士';const skills=SKILLS[job]||SKILLS['戰士'];const low=alive.slice().sort((a,b)=>partyHp[a][0]/partyHp[a][1]-partyHp[b][0]/partyHp[b][1])[0];
+ if(job==='牧師'&&partyHp[low][0]/partyHp[low][1]<0.6){const heal=skills.find(s=>s[0]==='治癒之光');if(heal&&skillMpDelta(name,heal[0])>=-((partyMp[name]||0))){plannedActions[name]={skill:heal[0],cost:heal[1],type:heal[3],target:low};acted.add(name);return;}}
+ const cand=skills.slice(0,5).filter(s=>s[3]==='dmg'&&skillMpDelta(name,s[0])>=-((partyMp[name]||0))).sort((a,b)=>b[4]-a[4])[0]||skills[0];
+ plannedActions[name]={skill:cand[0],cost:cand[1],type:cand[3],enemySlot:skillScopeOf(job,cand[0],cand[3])==='single'?target.slot:null};acted.add(name);});
+ refresh();setTimeout(()=>{if(autoBattle&&!executing&&!battleOver)endTurn();},600);}
 async function endTurn(){
  if(!aliveEnemies().length&&enemies.some(Boolean)&&!battleOver){executing=false;waveClear(false);return;}
  if(battleOver||executing||!aliveEnemies().length)return;
@@ -1255,7 +1266,7 @@ async function enemyTurn(){
   refresh();await sleep(650);
  }
  acted=new Set();plannedActions={};partyTaunt={};selectedName='';executing=false;previewScope=null;refresh();
- if(!Object.values(partyHp).every(h=>h[0]<=0))battleLog('我方回合：點角色選技能，單體技能再點怪物決定攻擊目標');
+ if(!Object.values(partyHp).every(h=>h[0]<=0)){battleLog(autoBattle?'自動戰鬥中……':'我方回合：點角色選技能，單體技能再點怪物決定攻擊目標');if(autoBattle)setTimeout(autoPlan,700);}
  if(Object.values(partyHp).every(h=>h[0]<=0)){
   battleOver=true;battleFinished=true;executing=false;['endturn','flee','btnBag'].forEach(id=>{const b=document.getElementById(id);if(b)b.style.display='none';});
   showBattleSummary('小隊全滅・探索中斷（第 '+battleRound+' 波）');
