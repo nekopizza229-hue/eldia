@@ -870,7 +870,7 @@ function renderMonsterDetail(){
 
 const CODEX_NAMES={dawn:'晨曦王國',frost:'凜霜王國',arcane:'奧術王國',azure:'碧潮王國'};
 function showKingdomMonsters(k){
- let defeated=JSON.parse(localStorage.getItem('eldia_defeated')||'[]'); if(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE&&localStorage.getItem('eldia_gacha_current_v7'))defeated=[...new Set(Object.values(MONSTER_CODEX).flat().map(x=>x[0]))];
+ let defeated=localStorage.getItem('eldia_gacha_current_v7')?JSON.parse(localStorage.getItem('eldia_defeated')||'[]'):[]; if(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE&&localStorage.getItem('eldia_gacha_current_v7'))defeated=[...new Set(Object.values(MONSTER_CODEX).flat().map(x=>x[0]))];
  const list=MONSTER_CODEX[k];
  document.getElementById('kingdom-monsters').innerHTML='<b style="color:var(--gold)">'+CODEX_NAMES[k]+'（'+list.filter(x=>defeated.includes(x[0])).length+'/'+list.length+'）</b><div class="monster-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px">'
  +list.map((x,xi)=>{const un=defeated.includes(x[0]);const im=MONSTER_IMG[x[0]]?'images/monsters/'+MONSTER_IMG[x[0]]+'.webp':'';const _tm=(x[6]||'').match(/^【(首領|菁英|稀有)】\s*/);const _tag=monsterTagHtml('【'+(_tm?_tm[1]:'普通')+'】');const _note=_tm?x[6].slice(_tm[0].length):x[6];
