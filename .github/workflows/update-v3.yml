@@ -1,4 +1,4 @@
-name: Update Eldia v3
+name: Update Eldia v4
 on: workflow_dispatch
 permissions:
   contents: write
@@ -9,12 +9,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Update only index and rpg
         run: |
-          unzip -o eldia-github-v3.zip index.html rpg.html
+          unzip -o eldia-github-v4.zip index.html rpg.html
           grep -q "monster-grid" index.html rpg.html
-          rm eldia-github-v3.zip .github/workflows/update-v3.yml
+          rm eldia-github-v3.zip eldia-github-v4.zip .github/workflows/update-v3.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- index.html rpg.html eldia-github-v3.zip .github/workflows/update-v3.yml
+          git add -A -- index.html rpg.html eldia-github-v3.zip eldia-github-v4.zip .github/workflows/update-v3.yml
           git status --porcelain
-          git commit -m "Update Eldia to v3"
+          git commit -m "Update Eldia to v4"
           git push
