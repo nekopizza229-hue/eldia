@@ -827,8 +827,7 @@ function monsterTagHtml(t){let h=_mdEsc(t||'');const st={'首領':'color:#ff9d5c
 function monsterById(k,id){const list=MONSTER_CODEX[k]||[];const i=list.findIndex(x=>monsterId(x[0])===id);return i;}
 function _mdEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function _mdDefeated(){let d=[];try{d=JSON.parse(localStorage.getItem('eldia_defeated')||'[]');}catch(e){} d=d.map(x=>x==='巨鉗港口蟹'?'成年港口蟹':x==='王冠史萊姆'?'皇冠史萊姆':x);
- if(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE)d=Object.values(MONSTER_CODEX).flat().map(x=>x[0]);
- if(document.getElementById('kingdom-monsters'))d=[...new Set(Object.values(MONSTER_CODEX).flat().map(x=>x[0]))]; /* 主頁測試全亮，與卡片一致 */
+ if(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE&&localStorage.getItem('eldia_gacha_current_v7'))d=Object.values(MONSTER_CODEX).flat().map(x=>x[0]);
  return d;}
 function closeMonsterDetail(){const m=document.getElementById('monster-detail-modal');if(m)m.style.display='none';}
 function openMonsterDetail(k,id){_mdKingdom=k;if(typeof id==='number'){_mdIndex=id;}else{const i=monsterById(k,id);_mdIndex=i>=0?i:0;}_mdId=monsterId((MONSTER_CODEX[k]||[])[_mdIndex][0]);renderMonsterDetail();}
