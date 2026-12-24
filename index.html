@@ -538,9 +538,10 @@ img{max-width:100%}
  /* 2026-12-24 實機截圖修正：建角／圖鑑／教學橫幅／測試鈕 */
  #eldia-test-panel.test-collapsed{width:44px!important;height:44px!important;max-width:44px!important;border-radius:50%!important;left:8px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important}
  #eldia-test-panel.test-collapsed button{white-space:nowrap;width:44px;height:44px;padding:0!important;font-size:11px;border-radius:50%}
- #tut-banner{position:fixed!important;left:10px!important;right:10px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:none!important;box-sizing:border-box;padding:12px 12px 12px 82px!important;margin:0!important;z-index:85!important}
+ #tut-banner{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;box-sizing:border-box;padding:12px 12px 12px 82px!important;margin:10px auto!important;z-index:1!important}
  #tut-banner>div:first-child{width:64px!important;height:76px!important;left:6px!important}
  #tut-reward{float:none!important;display:block;margin-top:2px}
+ .modal-mask{z-index:1000!important}
  #auth-box{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;box-sizing:border-box;max-height:88dvh;overflow-y:auto}
  .reg-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
  .reg-grid select,.reg-grid input{width:100%;box-sizing:border-box}
@@ -863,7 +864,7 @@ const CODEX_NAMES={dawn:'晨曦王國',frost:'凜霜王國',arcane:'奧術王國
 function showKingdomMonsters(k){
  let defeated=JSON.parse(localStorage.getItem('eldia_defeated')||'[]'); /* 測試模式：主網頁怪物圖鑑全亮 */ defeated=[...new Set(Object.values(MONSTER_CODEX).flat().map(x=>x[0]))];
  const list=MONSTER_CODEX[k];
- document.getElementById('kingdom-monsters').innerHTML='<b style="color:var(--gold)">'+CODEX_NAMES[k]+'（'+list.filter(x=>defeated.includes(x[0])).length+'/'+list.length+'）</b><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px">'
+ document.getElementById('kingdom-monsters').innerHTML='<b style="color:var(--gold)">'+CODEX_NAMES[k]+'（'+list.filter(x=>defeated.includes(x[0])).length+'/'+list.length+'）</b><div class="monster-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px">'
  +list.map((x,xi)=>{const un=defeated.includes(x[0]);const im=MONSTER_IMG[x[0]]?'images/monsters/'+MONSTER_IMG[x[0]]+'.webp':'';const _tm=(x[6]||'').match(/^【(首領|菁英|稀有)】\s*/);const _tag=monsterTagHtml('【'+(_tm?_tm[1]:'普通')+'】');const _note=_tm?x[6].slice(_tm[0].length):x[6];
   return '<div class="monster-card" title="點開詳情" onclick="openMonsterDetail(\''+k+'\',\''+monsterId(x[0])+'\')" style="display:flex;gap:12px;align-items:flex-start;background:rgba(217,178,111,.08);border:1px solid #c89d54;border-radius:14px;padding:14px;line-height:1.7;box-sizing:border-box;text-align:left;cursor:pointer;transition:transform .15s ease,border-color .15s ease" onmouseover="this.style.transform=\'translateY(-3px)\';this.style.borderColor=\'#e2b86b\'" onmouseout="this.style.transform=\'\';this.style.borderColor=\'#c89d54\'">'
   +(im?'<img src="'+im+'" style="width:104px;height:104px;flex:0 0 104px;object-fit:contain;image-rendering:pixelated;'+(un?'':'filter:brightness(0) opacity(.35)')+'">':'<div style="width:104px;height:104px;flex:0 0 104px;display:flex;align-items:center;justify-content:center;font-size:3rem;color:var(--gold-soft)">？</div>')
@@ -879,7 +880,7 @@ showKingdomMonsters('dawn');
   <!-- 7. 遊玩與存檔教學 -->
   <section id="tab-guide"class="section">
     <div class="panel">
-      <h2>遊玩教學</h2><div style="display:flex;gap:18px;flex-wrap:wrap;margin:22px 0"><button class="btn" onclick="showGuide('start')">開始與地圖</button><button class="btn" onclick="showGuide('gacha')">抽卡與圖鑑</button><button class="btn" onclick="showGuide('rpg')">RPG</button><button class="btn" onclick="showGuide('save')">存檔</button></div>
+      <h2>遊玩教學</h2><div style="display:flex;gap:18px;flex-wrap:wrap;margin:22px 0"><button class="btn" onclick="showGuide('start')">開始與地圖</button><button class="btn" onclick="showGuide('gacha')">抽卡與圖鑑</button><button class="btn" onclick="showGuide('rpg')">RPG</button><button class="btn" onclick="showGuide('save')">存檔</button><button class="btn" onclick="reopenTut()">重新開啟嗚咪教學</button></div>
       <div class="card-box">
         <h3 id="guide-start">開始冒險</h3>
         <ul>
@@ -2947,6 +2948,7 @@ function claimTut(){
  renderTut();if(typeof renderWallet==='function')renderWallet();
 }
 let tutSkip=0;
+function reopenTut(){localStorage.removeItem('eldia_tut_done');localStorage.setItem('eldia_tut_step','1');renderTut();showTab('world');window.scrollTo({top:0,behavior:'smooth'});}
 function skipTut(){tutSkip++;if(tutSkip===1){document.getElementById('tut-dialog').textContent='嗚咪：咦？真的要跳過嗎？這些內容對第一次冒險的人還是很有幫助的喔！再點一次「跳過教學」確認。';setTimeout(()=>tutSkip=0,4000);return;}localStorage.setItem('eldia_tut_done','1');renderTut();}
 setInterval(renderTut,2000);renderTut();
 </script>
