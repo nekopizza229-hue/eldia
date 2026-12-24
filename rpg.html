@@ -386,6 +386,8 @@ img{max-width:100%}
  .battle-side-btns{top:52px!important}
  #btnBag{left:8px!important;right:auto!important;top:96px!important}
  .hcard{height:94px!important;padding:6px 4px!important}.hcard .n{margin-top:14px!important}.hcard .t{line-height:1.25!important}
+ #enemies{top:118px!important;left:6px!important;right:6px!important;gap:4px!important}
+ .eslot{height:196px!important;padding-top:18px!important}
  .recruit-genders{clear:both}
 }
 @media(max-width:768px) and (max-height:760px){
@@ -732,6 +734,7 @@ function toggleBattleSupport(){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const el=document.getElementById('battle-support');if(el&&el.style.display!=='none'){el.style.display='none';e.stopImmediatePropagation();}}},true);
 function toggleStatusGuide(){const g=document.getElementById('status-guide');const open=g.style.display==='none';document.getElementById('battle-support').style.display='none';g.style.display=open?'block':'none';}
+document.addEventListener('click',e=>{const g=document.getElementById('status-guide'),s=document.getElementById('battle-support');const open=(g&&g.style.display!=='none')||(s&&s.style.display!=='none');if(!open)return;if(e.target.closest('.battle-side-btns'))return;if(g)g.style.display='none';if(s)s.style.display='none';},true);
 function battleLog(msg){const el=document.getElementById('battle-log');if(el)el.textContent=msg;}
 
 const AREA_MONSTERS={
