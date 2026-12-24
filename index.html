@@ -2843,10 +2843,10 @@ function stopKingdomMusic(){ if(musicAudio){musicAudio.pause();} currentTheme=nu
 function applyKingdomGlow(){const cfg={dawn:['rgba(255,183,77,.16)','rgba(255,183,77,.10)'],frost:['rgba(125,211,252,.15)','rgba(125,211,252,.09)'],arcanth:['rgba(167,139,250,.16)','rgba(167,139,250,.10)'],tide:['rgba(45,212,191,.15)','rgba(45,212,191,.09)']}[currentKingdom]||['rgba(255,183,77,.16)','rgba(255,183,77,.10)'];const r=document.documentElement.style;r.setProperty('--kingdom-glow',cfg[0]);r.setProperty('--kingdom-glow-soft',cfg[1]);}
 function kingdomMusic(key){ currentKingdom=['frost','dawn','arcanth','tide'].includes(key)?key:null; try{applyKingdomGlow();}catch(e){} if(musicOn) playKingdomMusic(currentKingdom||'world'); }
 function playKingdomMusic(key, instant=false){
- if(musicAudio && musicAudio.src.endsWith('audio/'+key+'.m4a')){ currentTheme=key; if(musicAudio.paused) musicAudio.play().catch(()=>{}); return; }
+ if(musicAudio && musicAudio.src.endsWith('audio/'+key+'.mp3')){ currentTheme=key; if(musicAudio.paused) musicAudio.play().catch(()=>{}); return; }
  currentTheme=key;
  const oldAudio=musicAudio;
- const next=new Audio('audio/'+key+'.m4a'); next.loop=true; next.volume=instant?musicVolume:0;
+ const next=new Audio('audio/'+key+'.mp3'); next.loop=true; next.volume=instant?musicVolume:0;
  if(instant && oldAudio) oldAudio.pause();
  musicAudio=next; next.play().catch(()=>{});
  if(instant) return;
