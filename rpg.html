@@ -721,7 +721,7 @@ const MONSTER_POOL=[
 ];
 const ELITE_MONSTER={name:'【菁英】森林狼',role:'elite',hp:150,atk:11,img:'images/monsters/monster_dawn_forest_wolf_adult.webp',filter:'',intents:[{type:'attack',label:'撕咬',mult:1.1},{type:'multi',label:'狂暴撕咬',mult:.7,hits:2},{type:'attack',label:'鎖喉撲殺',mult:2.1,heavy:true}]};
 const BOSS_MONSTER={name:'【首領】森林狼王',role:'boss',hp:260,atk:13,img:'images/monsters/monster_dawn_forest_wolf_king.webp',filter:'',intents:[{type:'aoe',label:'狼群咆哮（全體）',mult:.8},{type:'shield',label:'蓄勢＋護盾',mult:2.2},{type:'attack',label:'滅殺撲擊',mult:2.5,heavy:true},{type:'heal',label:'舔舐傷口',mult:1.8}]};
-const ELDIA_TEST_MODE=true;/* 測試模式：圖鑑全亮、四國各區域第一關、商店/道具店免Lv5；正式版改false */
+const ELDIA_TEST_MODE=new URLSearchParams(location.search).get('dev')==='1';/* 測試模式：圖鑑全亮、四國各區域第一關、商店/道具店免Lv5；正式版改false */
 const CROWN_SLIME={name:'皇冠史萊姆（稀有）',role:'rare',hp:600,def:45,atk:3,img:'images/monsters/monster_dawn_crown_slime.webp',filter:'',intents:[{type:'gaze',label:'皇冠凝視'},{type:'escapeTry',label:'想逃跑'}]};
 const CROWN_STATS={dawn:{hp:600,def:45},frost:{hp:1200,def:80},arcanth:{hp:2000,def:115},tide:{hp:3000,def:150}};/* 皇冠史萊姆純血厚防高依王國（2026-12-23 大小姐選定，無破盾機制） */
 function crownSlime(){const st=CROWN_STATS[localStorage.getItem('eldia_kingdom')||'dawn']||CROWN_STATS.dawn;return {...CROWN_SLIME,hp:st.hp,def:st.def};}
