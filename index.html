@@ -496,6 +496,8 @@
 @media(max-width:1100px){.title-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.title-grid{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:769px){html{font-size:16.5px}}
+@media(min-width:769px){.nav-tabs{position:sticky;top:0;z-index:900;background:rgba(20,16,12,.97);padding:10px 0}.nav-tabs.collapsed{display:none}#nav-toggle{position:fixed;top:10px;right:14px;z-index:950;background:#2a2118;color:#ffe9ad;border:1px solid #d9b26f;border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit;font-weight:900}}@media(max-width:768px){#nav-toggle{display:none}}
+@media(min-width:769px){body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}main{overflow-y:auto;min-height:0;flex:1;width:100%}}
 </style>
 <link rel="preconnect"href="https://fonts.googleapis.com">
 <link rel="preconnect"href="https://fonts.gstatic.com"crossorigin>
@@ -3021,5 +3023,5 @@ const ELDIA_TEST_MODE=new URLSearchParams(location.search).get('dev')==='1';docu
 <script>
 window.mobileTestPanelInit=function(d){if(!window.matchMedia('(max-width:768px)').matches)return;const orig=d.innerHTML;const collapse=()=>{d.classList.add('test-collapsed');d.innerHTML='<button type="button" style="font-family:inherit;background:#ff5da2;color:#fff;border:0;border-radius:999px;font-weight:900;cursor:pointer">測試</button>';d.querySelector('button').onclick=expand;};const expand=()=>{d.classList.remove('test-collapsed');d.innerHTML=orig;d.querySelectorAll('button').forEach(b=>{if(b.textContent.trim()==='收起'){b.textContent='收合';b.onclick=collapse;}else{const oc=b.getAttribute('onclick');b.onclick=()=>{try{if(oc)eval(oc);}finally{d.style.display='none';}};}});};collapse();};
 </script>
-</body>
+<script>document.addEventListener('DOMContentLoaded',()=>{const n=document.querySelector('.nav-tabs');if(!n||document.getElementById('nav-toggle'))return;const b=document.createElement('button');b.id='nav-toggle';b.textContent='收起導航';b.onclick=()=>{n.classList.toggle('collapsed');b.textContent=n.classList.contains('collapsed')?'展開導航':'收起導航';};document.body.appendChild(b);});</script></body>
 </html>
