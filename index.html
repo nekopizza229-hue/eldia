@@ -3147,7 +3147,7 @@ window.mobileTestPanelInit=function(d){if(!window.matchMedia('(max-width:768px)'
 </script>
 <script>document.addEventListener('DOMContentLoaded',()=>{const n=document.querySelector('.nav-tabs');if(!n||document.getElementById('nav-toggle'))return;const b=document.createElement('button');b.id='nav-toggle';b.textContent='收起導航';b.onclick=()=>{n.classList.toggle('collapsed');b.textContent=n.classList.contains('collapsed')?'展開導航':'收起導航';};(document.querySelector('.user-bar')?.parentElement||document.body).appendChild(b);});</script>
 <script>
-/* ===== 音樂鑑賞播放器：audio/ 全部 36 首，掛機循環 ===== */
+/* ===== 音樂鑑賞播放器：只留遊戲實際播放的 18 首，掛機循環 ===== */
 const MUSIC_TRACKS=[
  {file:'world.mp3',title:'艾爾迪亞世界主題',group:'世界與王國主題',cat:'主題'},
  {file:'dawn.mp3',title:'晨曦王國主題',group:'世界與王國主題',cat:'主題'},
@@ -3161,30 +3161,12 @@ const MUSIC_TRACKS=[
  {file:'battle_frost.mp3',title:'凜霜戰鬥曲・Whitefront',group:'四王國戰鬥曲',cat:'戰鬥'},
  {file:'battle_arcanth.mp3',title:'奧術戰鬥曲・Arcane Loop',group:'四王國戰鬥曲',cat:'戰鬥'},
  {file:'battle_tide.mp3',title:'碧潮戰鬥曲・Tidebound Clash',group:'四王國戰鬥曲',cat:'戰鬥'},
- {file:'guild.mp3',title:'冒險者公會',group:'設施音樂',cat:'設施'},
- {file:'inn.mp3',title:'旅店',group:'設施音樂',cat:'設施'},
- {file:'tavern.mp3',title:'麥穗酒館',group:'設施音樂',cat:'設施'},
- {file:'item_shop.mp3',title:'道具店',group:'設施音樂',cat:'設施'},
- {file:'weapon_shop.mp3',title:'武器店',group:'設施音樂',cat:'設施'},
- {file:'facility_dawn.mp3',title:'晨曦・設施主題',group:'設施音樂',cat:'設施'},
- {file:'facility_frost.mp3',title:'凜霜・設施主題',group:'設施音樂',cat:'設施'},
- {file:'facility_arcanth_guild.mp3',title:'奧術・冒險者公會分會',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_arcanth_inn.mp3',title:'奧術・星塔旅店',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_arcanth_tavern.mp3',title:'奧術・星塵酒館',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_arcanth_shop.mp3',title:'奧術・米菈魔導劑店',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_arcanth_weapon.mp3',title:'奧術・星晶鍛造所',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_arcanth_market.mp3',title:'奧術・市集',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_frost_guild.mp3',title:'凜霜・冒險者公會分會',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_frost_tavern.mp3',title:'凜霜・寒梅酒館',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_frost_shop.mp3',title:'凜霜・可可暖爐雜貨',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_frost_weapon.mp3',title:'凜霜・格朗鐵砧鋪',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_frost_market.mp3',title:'凜霜・市集',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_tide_guild.mp3',title:'碧潮・冒險者公會分會',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_tide_inn.mp3',title:'碧潮・潟湖旅店',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_tide_tavern.mp3',title:'碧潮・浪花酒館',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_tide_shop.mp3',title:'碧潮・青檸藥鋪',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_tide_weapon.mp3',title:'碧潮・礁岩鍛造鋪',group:'四王國設施音樂',cat:'設施'},
- {file:'facility_tide_market.mp3',title:'碧潮・翠葉聚落市集',group:'四王國設施音樂',cat:'設施'}
+ {file:'facility_arcanth_guild.mp3',title:'冒險者公會',group:'設施音樂',cat:'設施'},
+ {file:'facility_arcanth_inn.mp3',title:'旅店・星塔旅店',group:'設施音樂',cat:'設施'},
+ {file:'tavern.mp3',title:'酒館・麥穗酒館',group:'設施音樂',cat:'設施'},
+ {file:'facility_tide_shop.mp3',title:'道具店・青檸藥鋪',group:'設施音樂',cat:'設施'},
+ {file:'facility_tide_weapon.mp3',title:'武器店・礁岩鍛造鋪',group:'設施音樂',cat:'設施'},
+ {file:'facility_tide_market.mp3',title:'市集・翠葉聚落',group:'設施音樂',cat:'設施'}
 ];
 let musicPlayerIndex=-1, musicPlayerMode='all', musicPlayerFilterCat='全部';
 window.musicPlayerActive=false;
