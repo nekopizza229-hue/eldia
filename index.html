@@ -515,11 +515,16 @@
 #tab-music .music-filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0 6px}
 #tab-music .music-group{color:#ffd97d;margin:22px 0 10px;font-size:1.1rem}
 #tab-music .music-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-#tab-music .music-track{font-family:inherit;text-align:left;background:rgba(42,33,24,.85);color:#f3e7cf;border:1px solid #8a6d3b;border-radius:12px;padding:13px 15px;cursor:pointer;min-height:58px;line-height:1.45}
+#tab-music .music-track{display:flex;align-items:stretch;background:rgba(42,33,24,.85);color:#f3e7cf;border:1px solid #8a6d3b;border-radius:12px;overflow:hidden;min-height:58px}
 #tab-music .music-track:hover{border-color:#ffd75e}
 #tab-music .music-track.playing{background:linear-gradient(180deg,#8a5a1e,#5c3a10);border-color:#ffd75e;color:#ffe9bb}
+#tab-music .music-track-main{flex:1;min-width:0;font-family:inherit;text-align:left;background:transparent;color:inherit;border:0;padding:13px 8px 13px 15px;cursor:pointer;line-height:1.45}
+#tab-music .music-fav-btn{flex:0 0 52px;font-family:inherit;background:transparent;color:#cbb27a;border:0;border-left:1px solid rgba(232,200,122,.28);cursor:pointer;font-size:1.35rem;line-height:1;padding:0}
+#tab-music .music-fav-btn:hover{color:#ff9db1;background:rgba(255,157,177,.1)}
+#tab-music .music-fav-btn.faved{color:#ff7d9c}
 #tab-music .music-track .mt-cat{display:block;font-size:.8rem;color:#cbb27a}
 #tab-music .music-track.playing .mt-cat{color:#ffe9ad}
+#tab-music .music-empty{color:#cbb27a;text-align:center;line-height:1.9;padding:28px 12px;border:1px dashed #8a6d3b;border-radius:12px;margin-top:18px}
 #tab-music .music-note{color:#cbb27a;text-align:center;line-height:1.8}
 @media(max-width:768px){#tab-music .music-grid{grid-template-columns:minmax(0,1fr)}#tab-music .music-btn{padding:11px 16px}}
 </style>
@@ -1051,7 +1056,7 @@ showKingdomMonsters('dawn');
   <section id="tab-music"class="section">
     <div class="music-player">
       <h2 style="text-align:center">音樂鑑賞</h2>
-      <p class="music-note">艾爾迪亞的全部音樂都在這裡，點一首就能播放，適合掛機慢慢聽。<br>離開這個分頁後，會自動恢復原本的場景音樂。</p>
+      <p class="music-note">艾爾迪亞的全部音樂都在這裡，點一首就能播放，適合掛機慢慢聽。<br>點曲目右邊的愛心可以收藏，再切到「我的收藏」只聽喜歡的歌。<br>離開這個分頁後，會自動恢復原本的場景音樂。</p>
       <div class="music-now">
         <div class="music-now-title" id="music-now-title">尚未播放</div>
         <div class="music-now-cat" id="music-now-cat">從下方選一首開始吧</div>
@@ -1081,6 +1086,7 @@ showKingdomMonsters('dawn');
         <button class="music-btn music-filter-btn" data-filter="主題" onclick="musicPlayerFilter('主題')">主題</button>
         <button class="music-btn music-filter-btn" data-filter="戰鬥" onclick="musicPlayerFilter('戰鬥')">戰鬥</button>
         <button class="music-btn music-filter-btn" data-filter="設施" onclick="musicPlayerFilter('設施')">設施</button>
+        <button class="music-btn music-filter-btn" data-filter="我的收藏" onclick="musicPlayerFilter('我的收藏')">♥ 我的收藏（<span id="music-fav-count">0</span>）</button>
       </div>
       <div id="music-list"></div>
     </div>
@@ -3172,18 +3178,54 @@ let musicPlayerIndex=-1, musicPlayerMode='all', musicPlayerFilterCat='全部';
 window.musicPlayerActive=false;
 window.musicPlayerAudio=new Audio();
 window.musicPlayerAudio.preload='metadata';
-function musicPlayerQueue(){ return MUSIC_TRACKS.map((t,i)=>i).filter(i=>musicPlayerFilterCat==='全部'||MUSIC_TRACKS[i].cat===musicPlayerFilterCat); }
+const MUSIC_FAV_KEY='eldia_music_favorites_v1';
+function musicPlayerLoadFavs(){
+ try{
+  const raw=JSON.parse(localStorage.getItem(MUSIC_FAV_KEY)||'[]');
+  if(!Array.isArray(raw)) return [];
+  const valid=new Set(MUSIC_TRACKS.map(t=>t.file));
+  return [...new Set(raw.filter(f=>valid.has(f)))];
+ }catch(e){ return []; }
+}
+let musicPlayerFavs=musicPlayerLoadFavs();
+function musicPlayerIsFav(i){ return musicPlayerFavs.includes(MUSIC_TRACKS[i].file); }
+function musicPlayerSaveFavs(){ try{ localStorage.setItem(MUSIC_FAV_KEY,JSON.stringify(musicPlayerFavs)); }catch(e){} }
+function musicPlayerToggleFav(i){
+ const file=MUSIC_TRACKS[i].file;
+ if(musicPlayerFavs.includes(file)) musicPlayerFavs=musicPlayerFavs.filter(f=>f!==file);
+ else musicPlayerFavs.push(file);
+ musicPlayerSaveFavs();
+ renderMusicList();
+}
+function musicPlayerQueue(){
+ if(musicPlayerFilterCat==='我的收藏') return musicPlayerFavs.map(f=>MUSIC_TRACKS.findIndex(t=>t.file===f)).filter(i=>i>=0);
+ return MUSIC_TRACKS.map((t,i)=>i).filter(i=>musicPlayerFilterCat==='全部'||MUSIC_TRACKS[i].cat===musicPlayerFilterCat);
+}
 function musicFmt(sec){ if(!isFinite(sec)||sec<0) sec=0; const m=Math.floor(sec/60), s=Math.floor(sec%60); return m+':'+String(s).padStart(2,'0'); }
+function musicTrackCard(x){
+ const playing=x.i===musicPlayerIndex && !window.musicPlayerAudio.paused;
+ const faved=musicPlayerIsFav(x.i);
+ return '<div class="music-track'+(x.i===musicPlayerIndex?' playing':'')+'">'
+  +'<button class="music-track-main" onclick="musicPlayerPlay('+x.i+')">'+(playing?'♪ ':'')+x.t.title+'<span class="mt-cat">'+x.t.cat+'・'+x.t.file+'</span></button>'
+  +'<button class="music-fav-btn'+(faved?' faved':'')+'" onclick="musicPlayerToggleFav('+x.i+')" aria-pressed="'+faved+'" aria-label="'+(faved?'取消收藏':'加入收藏')+'：'+x.t.title+'" title="'+(faved?'取消收藏':'加入收藏')+'">'+(faved?'♥':'♡')+'</button>'
+  +'</div>';
+}
 function renderMusicList(){
+ const count=document.getElementById('music-fav-count');
+ if(count) count.textContent=musicPlayerFavs.length;
  const box=document.getElementById('music-list'); if(!box) return;
+ if(musicPlayerFilterCat==='我的收藏'){
+  const items=musicPlayerQueue().map(i=>({t:MUSIC_TRACKS[i],i}));
+  box.innerHTML=items.length
+   ? '<h3 class="music-group">我的收藏（'+items.length+' 首）</h3><div class="music-grid">'+items.map(musicTrackCard).join('')+'</div>'
+   : '<div class="music-empty">還沒有收藏的歌曲。<br>回到「全部」，點喜歡的曲目右邊的愛心，就會收進這裡。</div>';
+  return;
+ }
  const groups=[...new Set(MUSIC_TRACKS.map(t=>t.group))];
  box.innerHTML=groups.map(g=>{
   const items=MUSIC_TRACKS.map((t,i)=>({t,i})).filter(x=>x.t.group===g&&(musicPlayerFilterCat==='全部'||x.t.cat===musicPlayerFilterCat));
   if(!items.length) return '';
-  return '<h3 class="music-group">'+g+'（'+items.length+' 首）</h3><div class="music-grid">'+items.map(x=>{
-   const playing=x.i===musicPlayerIndex && !window.musicPlayerAudio.paused;
-   return '<button class="music-track'+(x.i===musicPlayerIndex?' playing':'')+'" onclick="musicPlayerPlay('+x.i+')">'+(playing?'♪ ':'')+x.t.title+'<span class="mt-cat">'+x.t.cat+'・'+x.t.file+'</span></button>';
-  }).join('')+'</div>';
+  return '<h3 class="music-group">'+g+'（'+items.length+' 首）</h3><div class="music-grid">'+items.map(musicTrackCard).join('')+'</div>';
  }).join('');
 }
 function musicPlayerSyncUI(){
@@ -3230,6 +3272,7 @@ function musicPlayerStep(dir){
   musicPlayerPlay(n); return;
  }
  const pos=q.indexOf(musicPlayerIndex);
+ if(pos<0){ musicPlayerPlay(dir<0?q[q.length-1]:q[0]); return; }
  musicPlayerPlay(q[(pos+dir+q.length)%q.length]);
 }
 function musicPlayerSetMode(mode){
