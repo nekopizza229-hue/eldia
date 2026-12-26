@@ -260,7 +260,6 @@ img{max-width:100%}
  #hub,#kingdom,#town,#guild,#inn,#tavern,#shop-scene,#weapon-scene,#market,#prep,#stages{max-width:100%!important;box-sizing:border-box;padding:16px 12px!important}
  .title-grid{grid-template-columns:minmax(0,1fr)!important}
  #title-modal>div,#monster-codex-modal>div,#teamInfo>div,.rpg-supply-box,.summary-box{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;max-height:86dvh!important;overflow-y:auto;box-sizing:border-box}
- #eldia-test-panel{left:8px!important;right:8px;bottom:calc(76px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 16px);box-sizing:border-box}
  #scene{height:min(720px,calc(100dvh - 120px));min-height:640px;margin:10px auto}
  #enemies{top:30px;gap:4px;padding:0 4px;box-sizing:border-box}
  .eslot{flex:1 1 0;width:auto;min-width:0;height:226px;padding:18px 2px 2px}
@@ -281,7 +280,7 @@ img{max-width:100%}
  .summary-party{grid-template-columns:1fr}
  .summary-currencies{flex-wrap:wrap;gap:8px}
 }
-/* 手機骨架補強 2026-12-24：底部高頻列＋更多抽屜／稱號摘要／戰鬥高度／測試收合 */
+/* 手機骨架補強 2026-12-24：底部高頻列＋更多抽屜／稱號摘要／戰鬥高度 */
 #nav-more{display:none}
 @media(max-width:768px){
  #rpg-side-nav{flex-wrap:wrap;overflow-x:hidden}
@@ -304,13 +303,8 @@ img{max-width:100%}
  .loot-flip-card:hover,.hcard:hover{transform:none}
  .eslot.alive:hover{outline:none}
  .wave-next-btn:hover{filter:none}
- /* 測試面板收合小按鈕 */
- #eldia-test-panel.test-collapsed{right:auto!important;width:fit-content!important;max-width:fit-content!important;padding:0!important;border-radius:999px;overflow:hidden}
- #eldia-test-panel.test-collapsed button{min-height:44px;padding:10px 18px}
 
  /* 2026-12-24 RPG實機截圖修正 */
- #eldia-test-panel.test-collapsed{width:44px!important;height:44px!important;max-width:44px!important;border-radius:50%!important;left:8px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important}
- #eldia-test-panel.test-collapsed button{width:44px;height:44px;padding:0!important;font-size:11px;border-radius:50%;white-space:nowrap}
  #tut-banner{left:10px!important;right:10px!important;top:8px!important;transform:none!important;width:auto!important;max-width:none!important;padding:12px 12px 12px 82px!important}
  #tut-banner>div:first-child{width:64px!important;height:76px!important;left:6px!important}
  #tut-reward{float:none!important;display:block;margin-top:2px}
@@ -442,7 +436,6 @@ img{max-width:100%}
  #top-status{flex-wrap:wrap;gap:6px 14px;border-radius:18px!important;padding:10px 14px!important}
  #hub,#kingdom,#town,#guild,#inn,#tavern,#shop-scene,#weapon-scene,#market,#prep,#stages{max-width:100%!important;box-sizing:border-box}
  #title-modal>div,#monster-codex-modal>div,#teamInfo>div,.rpg-supply-box,.summary-box{width:calc(100vw - 28px)!important;max-width:calc(100vw - 28px)!important;max-height:86dvh!important;overflow-y:auto;box-sizing:border-box}
- #eldia-test-panel{left:10px!important;right:10px;bottom:calc(84px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 20px);box-sizing:border-box}
  /* 戰鬥：敵人/隊伍等寬縮放，避免直立寬度被 scene overflow 裁掉 */
  #scene{max-width:100%;height:min(700px,calc(100dvh - 130px))}
  #enemies{gap:4px;padding:0 6px;box-sizing:border-box}
@@ -461,7 +454,6 @@ img{max-width:100%}
  h1{margin:48px 64px 4px}
  #rpg-side-nav button{min-height:48px;padding:9px 6px!important}
  #scene{height:min(700px,calc(100dvh - 104px))}
- #eldia-test-panel{bottom:calc(72px + env(safe-area-inset-bottom))!important}
 }
 
 /* 底部導航可收合 2026-12-25：平板直立/橫向＋手機，收合只留右下小按鈕不擋內容；電腦版不動 */
@@ -810,7 +802,6 @@ const MONSTER_POOL=[
 ];
 const ELITE_MONSTER={name:'【菁英】森林狼',role:'elite',hp:150,atk:11,img:'images/monsters/monster_dawn_forest_wolf_adult.webp',filter:'',intents:[{type:'attack',label:'撕咬',mult:1.1},{type:'multi',label:'狂暴撕咬',mult:.7,hits:2},{type:'attack',label:'鎖喉撲殺',mult:2.1,heavy:true}]};
 const BOSS_MONSTER={name:'【首領】森林狼王',role:'boss',hp:260,atk:13,img:'images/monsters/monster_dawn_forest_wolf_king.webp',filter:'',intents:[{type:'aoe',label:'狼群咆哮（全體）',mult:.8},{type:'shield',label:'蓄勢＋護盾',mult:2.2},{type:'attack',label:'滅殺撲擊',mult:2.5,heavy:true},{type:'heal',label:'舔舐傷口',mult:1.8}]};
-const ELDIA_TEST_MODE=new URLSearchParams(location.search).get('dev')==='1';/* 測試模式：圖鑑全亮、四國各區域第一關、商店/道具店免Lv5；正式版改false */
 const CROWN_SLIME={name:'皇冠史萊姆（稀有）',role:'rare',hp:600,def:45,atk:3,img:'images/monsters/monster_dawn_crown_slime.webp',filter:'',intents:[{type:'gaze',label:'皇冠凝視'},{type:'escapeTry',label:'想逃跑'}]};
 const CROWN_STATS={dawn:{hp:600,def:45},frost:{hp:1200,def:80},arcanth:{hp:2000,def:115},tide:{hp:3000,def:150}};/* 皇冠史萊姆純血厚防高依王國（2026-12-23 大小姐選定，無破盾機制） */
 function crownSlime(){const st=CROWN_STATS[localStorage.getItem('eldia_kingdom')||'dawn']||CROWN_STATS.dawn;return {...CROWN_SLIME,hp:st.hp,def:st.def};}
@@ -1414,8 +1405,6 @@ function monsterTagHtml(t){let h=_mdEsc(t||'');const st={'首領':'color:#ff9d5c
 function monsterById(k,id){const list=MONSTER_CODEX[k]||[];const i=list.findIndex(x=>monsterId(x[0])===id);return i;}
 function _mdEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function _mdDefeated(){let d=[];try{d=JSON.parse(localStorage.getItem('eldia_defeated')||'[]');}catch(e){} d=d.map(x=>x==='巨鉗港口蟹'?'成年港口蟹':x==='王冠史萊姆'?'皇冠史萊姆':x);
- if(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE)d=Object.values(MONSTER_CODEX).flat().map(x=>x[0]);
- if(document.getElementById('kingdom-monsters'))d=[...new Set(Object.values(MONSTER_CODEX).flat().map(x=>x[0]))]; /* 主頁測試全亮，與卡片一致 */
  return d;}
 function closeMonsterDetail(){const m=document.getElementById('monster-detail-modal');if(m)m.style.display='none';}
 function openMonsterDetail(k,id){_mdKingdom=k;if(typeof id==='number'){_mdIndex=id;}else{const i=monsterById(k,id);_mdIndex=i>=0?i:0;}_mdId=monsterId((MONSTER_CODEX[k]||[])[_mdIndex][0]);renderMonsterDetail();}
@@ -1462,7 +1451,7 @@ function openMonsterCodex(){guildHighlight('討伐紀錄');
 }
 function renderMonsterCodex(){try{applyKingdomGlow();}catch(e){}
  const m=document.getElementById('monster-codex-modal');
- let defeated=[];try{defeated=JSON.parse(localStorage.getItem('eldia_defeated')||'[]');}catch(e){} defeated=defeated.map(x=>x==='巨鉗港口蟹'?'成年港口蟹':x==='王冠史萊姆'?'皇冠史萊姆':x); if(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE)defeated=Object.values(MONSTER_CODEX).flat().map(x=>x[0]);
+ let defeated=[];try{defeated=JSON.parse(localStorage.getItem('eldia_defeated')||'[]');}catch(e){} defeated=defeated.map(x=>x==='巨鉗港口蟹'?'成年港口蟹':x==='王冠史萊姆'?'皇冠史萊姆':x);
  let claimed=[];try{claimed=JSON.parse(localStorage.getItem('eldia_codex_claimed')||'[]');}catch(e){}
  const list=MONSTER_CODEX[codexKingdom];const done=list.filter(x=>defeated.includes(x[0])).length;
  const info=CODEX_KINGDOMS[codexKingdom];const complete=done>=list.length;const isClaimed=claimed.includes(codexKingdom);
@@ -1506,8 +1495,8 @@ function openStages(area){currentArea=area;if(recruited.length<2){alert('先到�
  try{playerLevel=memberProgress(window._playerName||'玩家本人').lv;}catch(e){} const levels={'翠影森林':[1,5,9,13,17,21],'金穗丘陵':[4,8,12,16,20,24],'曙光港':[7,11,15,19,23,27],'凜湖港':[16,20,24,28,32,36],'蒼木森林':[20,24,28,32,36,40],'永霜山脈':[24,28,32,36,40,44],'月影峽谷':[30,33,36,39,42,45],'晶岩山脈':[34,37,40,43,46,49],'遺忘谷地':[38,41,44,47,50,52],'琉璃海岸':[45,47,49,51,53,55],'瀑布高地':[49,51,53,55,57,58],'南方群島':[53,55,56,58,59,60]}[area]||[1,5,9,13,17,21]; let html='';
  const thumb={'翠影森林':'images/towns/town_16_dawn_emerald_forest.webp','金穗丘陵':'images/towns/town_09_goldsheaf.webp','曙光港':'images/towns/town_08_dawnport.webp','凜湖港':'images/towns/town_07_rimehaven.webp','蒼木森林':'images/towns/town_17_frost_palewood_forest.webp','永霜山脈':'images/towns/town_19_frost_everfrost_mountains.webp','月影峽谷':'images/towns/town_20_arcanth_moonshade_canyon.webp','晶岩山脈':'images/towns/town_18_arcanth_crystalrock_mountains.webp','遺忘谷地':'images/towns/town_22_arcanth_forgotten_valley.webp','琉璃海岸':'images/towns/town_21_tide_glazed_coast.webp','瀑布高地':'images/towns/town_10_tide_cascade_highlands.webp','南方群島':'images/towns/town_15_southern_islands.webp'}[area]||'images/maps/map_00_world.webp';
  const stageMeta={'翠影森林':['怕破甲／中毒','森林狼王｜全體＋回復'],'金穗丘陵':['怕範圍傷害','麥穗鼠王｜連擊＋回復'],'曙光港':['建議破甲','港口蟹王｜護盾＋全體'],'凜湖港':['建議淨化／護盾','凍湖水母｜降攻＋控場'],'蒼木森林':['建議淨化／護盾','凜霜騎士｜絕對零度＋護盾'],'永霜山脈':['怕破甲／中毒','凍土巨人｜雪崩＋重擊'],'月影峽谷':['高魔防／重物傷','峽谷石像｜蓄力＋護盾'],'晶岩山脈':['怕破甲','晶岩蠍｜高防＋毒'],'遺忘谷地':['建議淨化／護盾','遺跡守衛｜全體＋蓄力'],'琉璃海岸':['怕中毒／持續傷害','海洋史萊姆｜回復＋消耗'],'瀑布高地':['建議回復／護盾','瀑布蛙｜全體＋消耗'],'南方群島':['怕中毒／持續傷害','海獸｜全體＋消耗']}[area]||['怕破甲／中毒','首領｜全體＋護盾'];
- const areaIdx={'翠影森林':1,'金穗丘陵':2,'曙光港':3,'凜湖港':1,'蒼木森林':2,'永霜山脈':3,'月影峽谷':1,'晶岩山脈':2,'遺忘谷地':3,'琉璃海岸':1,'瀑布高地':2,'南方群島':3}[area]||1;const clearedMap=stageClearedMap();let recIdx=-1;for(let j=0;j<6;j++){const l2=Math.min(60,levels[j]);const lk=j>0&&!clearedMap[area+'_'+Math.min(60,levels[j-1])]&&!(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE);if(!lk&&!clearedMap[area+'_'+l2]){recIdx=j;break;}}
- for(let i=0;i<6;i++){const lv=Math.min(60,levels[i]);const cleared=!!clearedMap[area+'_'+lv];const locked=i>0&&!clearedMap[area+'_'+Math.min(60,levels[i-1])]&&!(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE);const gate=i>=5?'終盤':i>=4?'高壓':i>=2?'適中':'暖身';const rec=i===recIdx;
+ const areaIdx={'翠影森林':1,'金穗丘陵':2,'曙光港':3,'凜湖港':1,'蒼木森林':2,'永霜山脈':3,'月影峽谷':1,'晶岩山脈':2,'遺忘谷地':3,'琉璃海岸':1,'瀑布高地':2,'南方群島':3}[area]||1;const clearedMap=stageClearedMap();let recIdx=-1;for(let j=0;j<6;j++){const l2=Math.min(60,levels[j]);const lk=j>0&&!clearedMap[area+'_'+Math.min(60,levels[j-1])];if(!lk&&!clearedMap[area+'_'+l2]){recIdx=j;break;}}
+ for(let i=0;i<6;i++){const lv=Math.min(60,levels[i]);const cleared=!!clearedMap[area+'_'+lv];const locked=i>0&&!clearedMap[area+'_'+Math.min(60,levels[i-1])];const gate=i>=5?'終盤':i>=4?'高壓':i>=2?'適中':'暖身';const rec=i===recIdx;
   const badge=locked?`<span style="display:inline-block;background:#17120c;color:#9e8c74;border:1px solid #4a3b28;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:900;white-space:nowrap;line-height:1.4">通關上一關解鎖</span>`:cleared?`<span title="重刷 +1%" style="display:inline-block;background:linear-gradient(180deg,#2e7d4f,#1d5c38);color:#d8ffe6;border:1px solid #3ddc97;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:900;white-space:nowrap;line-height:1.4">✓ 已通關・重刷 +1%</span>`:`<span style="display:inline-block;background:linear-gradient(180deg,#ffe082,#d9a441);color:#241a10;border:1px solid #fff2b0;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:900;white-space:nowrap;line-height:1.4">首通 +5%</span>${rec?'<span style="display:inline-block;margin-left:6px;background:#3a2a10;color:#ffd75e;border:1px solid #ffd75e;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:900;white-space:nowrap;line-height:1.4">推薦</span>':''}`;
   html+=`<button ${locked?'disabled':''} class="stage-card ${rec?'stage-rec':''}" onclick="startExplore('${area}',${lv})" style="position:relative;font-family:inherit;display:flex;align-items:center;gap:16px;background:${locked?'#1d160f':cleared?'linear-gradient(90deg,#24301f,#1d160f)':'linear-gradient(90deg,#2b2116,#1d160f)'};color:#f3e7cf;border:${locked?'1px solid #4a3b28':cleared?'2px solid #3ddc97':'2px solid #e5b354'};border-radius:12px;padding:10px 16px;cursor:${locked?'not-allowed':'pointer'};text-align:left;opacity:${locked?'.55':'1'}">`
   +`<span style="position:absolute;top:8px;right:12px;z-index:2;display:flex;align-items:center;pointer-events:none">${badge}</span>`
@@ -1962,8 +1951,6 @@ function swapJobBag(name,oldJob,newJob){
 }
 function partyNames(){return [window._playerName||'玩家本人'].concat((typeof recruited!=='undefined'?recruited:[]).map(r=>r.name));}
 
-/* 測試用暫時繞過商店/武器店 Lv.5 鎖（大小姐測試完再關回去：改回 false 即可，鎖邏輯保留） */
-const SHOP_LV5_LOCK_BYPASS_TEST=true;/* 測試模式開啟 */
 let shopKeeperHappy=false,shopKeeperSell=false,weaponKeeperHappy=false,weaponKeeperSell=false,shopKeeperLine='',weaponKeeperLine='';
 
 /* 商店/武器店 NPC 語氣差異化（大小姐 2026-12-23 設計）：每國老闆個性不同，
@@ -2179,7 +2166,7 @@ function shopKeeperThanks(kind,line){
 }
 function shopKeeperSellReact(line){shopKeeperSell=true;shopKeeperHappy=false;shopKeeperLine=line;applyShopKeeper('item');}
 function askLeaveShop(kind){const isW=kind==='weapon';const dlg=document.getElementById(isW?'weapon-dialog':'shop-dialog');if(!dlg)return;const name=isW?weaponKeeperName():itemKeeperName();const bs='font-family:inherit;background:#2a2118;color:#f3e7cf;border:1px solid #e8c87a;border-radius:999px;padding:11px 26px;cursor:pointer;margin-top:10px';dlg.innerHTML=name+'：'+(isW?weaponLines():itemLines()).leave+'<br><button onclick="enterTown()" style="'+bs+'">離開，回到'+K().town+'</button> <button onclick="applyShopKeeper(\''+kind+'\')" style="'+bs+'">再待一下</button>';}/* 商店/武器店離開確認：再待一下恢復口頭禪/先前台詞與表情狀態（大小姐 2026-12-23 指定全設施離開前確認） */
-function enterShop(kind){let lv=1;try{lv=memberProgress(window._playerName||'玩家本人').lv;}catch(e){}if(!SHOP_LV5_LOCK_BYPASS_TEST&&lv<(kind==='weapon'?5:3)){alert((kind==='weapon'?'武器店需要 Lv.5':'商店需要 Lv.3')+' 才能使用（目前 Lv.'+lv+'）');return;}if(kind==='weapon'){weaponKeeperHappy=false;weaponKeeperSell=false;weaponKeeperLine='';}else{shopKeeperHappy=false;shopKeeperSell=false;shopKeeperLine='';}playFacilityMusic(kind==='weapon'?'weapon':'item');transitionToScene(kind==='weapon'?K().weaponName:K().shopName,()=>openShop(kind));}
+function enterShop(kind){let lv=1;try{lv=memberProgress(window._playerName||'玩家本人').lv;}catch(e){}if(lv<(kind==='weapon'?5:3)){alert((kind==='weapon'?'武器店需要 Lv.5':'商店需要 Lv.3')+' 才能使用（目前 Lv.'+lv+'）');return;}if(kind==='weapon'){weaponKeeperHappy=false;weaponKeeperSell=false;weaponKeeperLine='';}else{shopKeeperHappy=false;shopKeeperSell=false;shopKeeperLine='';}playFacilityMusic(kind==='weapon'?'weapon':'item');transitionToScene(kind==='weapon'?K().weaponName:K().shopName,()=>openShop(kind));}
 function goWarehouseFromShop(){showOnly('prep');showPrepTab('warehouse');try{playMusic('profile.mp3');}catch(e){}}
 function goEquipPrepFromWeaponShop(){showOnly('prep');showPrepTab('equip');try{playMusic('profile.mp3');}catch(e){}}
 function openShop(kind){try{playFacilityMusic(kind==='weapon'?'weapon':'item');}catch(e){}
@@ -2639,9 +2626,9 @@ function syncKingdomUI(){try{applyFacilityBg();}catch(e){}const k=K();const hub=
  const mt=document.getElementById('market-title');if(mt)mt.textContent='市集（'+k.town+'）';}
 setInterval(syncKingdomUI,800);
 
-function renderKingdomFog(){document.querySelectorAll('.kingdom-fog').forEach(e=>e.remove());document.querySelectorAll('#hub button').forEach(b=>{const m=b.textContent.match(/探索 (\d+)%/);if(!m)return;if(!b.dataset.fogOrig)b.dataset.fogOrig=b.getAttribute('style')||'';if(!(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE)&&explorePct<+m[1]){b.style.background='#000d';b.style.color='#999';b.style.border='1px solid #555';b.style.boxShadow='0 0 60px 40px #000c';b.style.zIndex='2';}else{b.setAttribute('style',b.dataset.fogOrig);}});}
+function renderKingdomFog(){document.querySelectorAll('.kingdom-fog').forEach(e=>e.remove());document.querySelectorAll('#hub button').forEach(b=>{const m=b.textContent.match(/探索 (\d+)%/);if(!m)return;if(!b.dataset.fogOrig)b.dataset.fogOrig=b.getAttribute('style')||'';if(explorePct<+m[1]){b.style.background='#000d';b.style.color='#999';b.style.border='1px solid #555';b.style.boxShadow='0 0 60px 40px #000c';b.style.zIndex='2';}else{b.setAttribute('style',b.dataset.fogOrig);}});}
 setInterval(renderKingdomFog,1000);
-function enterKingdomK(key){const need={dawn:0,frost:25,arcanth:50,tide:75}[key]||0;if(!(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE)&&explorePct<need){alert(KINGDOMS[key].name+'需要探索度 '+need+'% 才能進入（目前 '+explorePct+'%）');return;}currentKingdom=key;localStorage.setItem('eldia_kingdom',key);transitionToScene(K().name,()=>{playMusic(K().music);showOnly('kingdom');renderKingdom();});}
+function enterKingdomK(key){const need={dawn:0,frost:25,arcanth:50,tide:75}[key]||0;if(explorePct<need){alert(KINGDOMS[key].name+'需要探索度 '+need+'% 才能進入（目前 '+explorePct+'%）');return;}currentKingdom=key;localStorage.setItem('eldia_kingdom',key);transitionToScene(K().name,()=>{playMusic(K().music);showOnly('kingdom');renderKingdom();});}
 
 function hubBtn(label,sub,onclick,key){return '<button data-spot="'+key+'" onmouseenter="highlightSpot(\''+key+'\')" onmouseleave="highlightSpot(null)" onclick="'+onclick+'" style="font-family:inherit;width:100%;display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#f3e8d2;cursor:pointer;text-align:left"><span>'+label+'</span><small style="color:#c9b48a">'+sub+'</small></button>';}
 function highlightSpot(key){document.querySelectorAll('#town-spots button').forEach(b=>{b.style.boxShadow=(key&&b.dataset.spot===key)?'0 0 18px 4px #ffd75e':'none';});}
@@ -3902,7 +3889,7 @@ let tutSkip=0;
 function skipTut(){tutSkip++;if(tutSkip===1){document.getElementById('tut-dialog').textContent='嗚咪：咦？真的要跳過嗎？這些內容對第一次冒險的人還是很有幫助的喔！再點一次「跳過教學」確認。';setTimeout(()=>tutSkip=0,4000);return;}localStorage.setItem(tutK('eldia_tut_done'),'1');renderTut();}
 setInterval(renderTut,2000);renderTut();
 </script>
-<div id="battle-lock-modal" style="display:none;position:fixed;inset:0;background:#000a;z-index:9000;align-items:center;justify-content:center"><div style="background:#1b150f;border:2px solid #c89d54;border-radius:14px;padding:24px 28px;max-width:380px;text-align:center;color:#f5ebd6"><div style="font-size:18px;color:#ffd97d;font-weight:bold;margin-bottom:10px">正在討伐中</div><div style="font-size:14px;line-height:1.6">戰鬥還沒結束，不能前往其他地方喔！<br>想離開的話，請先按右下角「逃跑」。</div><button onclick="document.getElementById('battle-lock-modal').style.display='none'" style="margin-top:16px;background:#c89d54;border:1px solid #ffe082;color:#1a1208;font-weight:bold;padding:8px 22px;border-radius:8px;cursor:pointer">知道了</button></div></div><script>// 艾爾迪亞共用存檔模組（測試版：本機存檔）
+<div id="battle-lock-modal" style="display:none;position:fixed;inset:0;background:#000a;z-index:9000;align-items:center;justify-content:center"><div style="background:#1b150f;border:2px solid #c89d54;border-radius:14px;padding:24px 28px;max-width:380px;text-align:center;color:#f5ebd6"><div style="font-size:18px;color:#ffd97d;font-weight:bold;margin-bottom:10px">正在討伐中</div><div style="font-size:14px;line-height:1.6">戰鬥還沒結束，不能前往其他地方喔！<br>想離開的話，請先按右下角「逃跑」。</div><button onclick="document.getElementById('battle-lock-modal').style.display='none'" style="margin-top:16px;background:#c89d54;border:1px solid #ffe082;color:#1a1208;font-weight:bold;padding:8px 22px;border-radius:8px;cursor:pointer">知道了</button></div></div><script>// 艾爾迪亞共用存檔模組（本機存檔）
 const SAVE_KEY='eldia_save_v1';
 const DEFAULT_SAVE={schemaVersion:1,profile:{name:'旅人',kingdom:'晨曦王國',race:'曙裔人',job:'巫師'},economy:{gems:3200,dust:0,copper:0},gacha:{pity:0,cards:{},equipped:[],lastHourly:0,lastDaily:0},rpg:{stamina:100,explorePct:0,partyProgress:{},recruited:[],positions:{},inventory:{storage:[],partyBags:{}}},updatedAt:Date.now()};
 function loadSave(){try{const raw=localStorage.getItem(SAVE_KEY);if(raw)return JSON.parse(raw);}catch(e){}return migrateOldSave();}
@@ -4183,76 +4170,12 @@ document.addEventListener('keydown',e=>{
 });
 </script>
 <script>
-/* ===== 測試功能面板（ELDIA_TEST_MODE） ===== */
-function testGrantJobs(){const all=jobProgressAll();JOB_CHANGE_LIST.forEach(j=>{all[j]=normalizeJobProgress(all[j]||{lv:1,exp:0,sp:1,skills:[0,0,0,0,0,0,0,0,0]});});localStorage.setItem('eldia_job_progress',JSON.stringify(all));return JOB_CHANGE_LIST.length;}
-function testGrantGems(){try{const accs=JSON.parse(localStorage.getItem('eldia_gacha_accounts_v7')||'{}');const cid=localStorage.getItem('eldia_gacha_current_v7')||Object.keys(accs)[0];if(!cid||!accs[cid])return 0;accs[cid].gems=(accs[cid].gems||0)+90000;localStorage.setItem('eldia_gacha_accounts_v7',JSON.stringify(accs));return accs[cid].gems;}catch(e){return 0;}}
-function testGrantEquip(){const ow=ownedEquip();EQUIP_LIST.forEach(e=>{if(!(ow[e[0]]>0))ow[e[0]]=1;});saveOwnedEquip(ow);return EQUIP_LIST.length;}
-function testLightCodex(){const names=[...new Set(Object.values(MONSTER_CODEX).flat().map(x=>x[0]))];localStorage.setItem('eldia_defeated',JSON.stringify(names));return names.length;}
-function testMaxPlayerLevel(silent){
- try{
-  const accs=JSON.parse(localStorage.getItem('eldia_gacha_accounts_v7')||'{}');
-  const cid=localStorage.getItem('eldia_gacha_current_v7')||Object.keys(accs)[0];
-  const acc=cid?accs[cid]:null;
-  const name=window._playerName||(acc&&(acc.name||acc.displayName))||'玩家本人';
-  const curJob=window._playerJob||(acc&&acc.job)||'巫師';
-  window._playerName=name;window._playerJob=curJob;
-  const allocatedOf=skills=>(Array.isArray(skills)?skills:[]).reduce((a,v,i)=>a+(i===5?0:Math.max(0,parseInt(v)||0)),0);
-  /* 目前職業：party_progress 是即時鏡像，技能配點保留、可用點補滿至 60-已投入 */
-  const curSkills=memberSkillLevels(name);
-  const curSp=Math.max(0,60-allocatedOf(curSkills));
-  let progress={};try{progress=JSON.parse(localStorage.getItem('eldia_party_progress')||'{}');}catch(e){}
-  progress[name]={lv:60,exp:0,sp:curSp};
-  localStorage.setItem('eldia_party_progress',JSON.stringify(progress));
-  /* 已開通的每個職業一起滿等（先按一鍵領取開全職業，再按滿等即 12 職全滿）；未開通不擅自解鎖 */
-  const all=jobProgressAll();
-  const jobs=[...new Set([curJob,...Object.keys(all).filter(j=>JOB_CHANGE_LIST.includes(j))])];
-  jobs.forEach(j=>{
-   const rec=normalizeJobProgress(all[j]||{lv:1,exp:0,sp:1,skills:[0,0,0,0,0,0,0,0,0]});
-   const skills=j===curJob?curSkills:rec.skills;
-   all[j]={lv:60,exp:0,sp:Math.max(0,60-allocatedOf(skills)),skills:skills};
-  });
-  localStorage.setItem('eldia_job_progress',JSON.stringify(all));
-  try{playerLevel=60;}catch(e){}
-  try{renderWallet();}catch(e){}
-  try{renderTitlePlate();}catch(e){}
-  try{const prep=document.getElementById('prep');if(prep&&prep.style.display!=='none'){if(window._playerInline)renderPlayerInline(document.getElementById('prep-detail'));else if(typeof renderCurrentParty==='function')renderCurrentParty();}}catch(e){}
-  if(!silent)alert('玩家滿等完成！\n'+name+'（'+curJob+'）Lv.60\n可用技能點：'+curSp+' 點（總計 60 點，已投入的配點保留）\n已開通職業 '+jobs.length+' 職全部 Lv.60\n夥伴等級未變更');
-  return {name:name,job:curJob,sp:curSp,jobs:jobs.length};
- }catch(e){if(!silent)alert('玩家滿等失敗：'+e.message);return null;}
-}
-function testMaxAllLevel(){
- try{
-  const info=testMaxPlayerLevel(true);
-  let partners=[];try{partners=JSON.parse(localStorage.getItem('eldia_recruited')||'[]');}catch(e){}
-  if(typeof recruited!=='undefined'&&Array.isArray(recruited)&&recruited.length)partners=recruited;
-  const allocatedOf=skills=>(Array.isArray(skills)?skills:[]).reduce((a,v,i)=>a+(i===5?0:Math.max(0,parseInt(v)||0)),0);
-  let progress={};try{progress=JSON.parse(localStorage.getItem('eldia_party_progress')||'{}');}catch(e){}
-  const done=[];
-  partners.forEach(r=>{
-   if(!r||!r.name)return;
-   const skills=memberSkillLevels(r.name);
-   progress[r.name]={lv:60,exp:0,sp:Math.max(0,60-allocatedOf(skills))};
-   done.push(r.name+'（'+(r.job||'')+'）');
-  });
-  localStorage.setItem('eldia_party_progress',JSON.stringify(progress));
-  try{renderWallet();}catch(e){}
-  try{renderTitlePlate();}catch(e){}
-  try{renderCurrentParty();}catch(e){}
-  try{const prep=document.getElementById('prep');if(prep&&prep.style.display!=='none'){if(window._playerInline)renderPlayerInline(document.getElementById('prep-detail'));else showPrepTab('member');}}catch(e){}
-  alert('全隊滿等完成！\n玩家'+(info?(' '+info.name+'（'+info.job+'）'):'')+' Lv.60（已開通職業'+(info?(' '+info.jobs+' 職'):'')+'全部 Lv.60）\n夥伴 '+done.length+' 位 Lv.60'+(done.length?('：'+done.join('、')):'（目前沒有已招募夥伴）')+'\n每人可用技能點補滿至 60 − 已投入，已分配技能保留\n之後新招募的夥伴不受影響');
- }catch(e){alert('全隊滿等失敗：'+e.message);}
-}
-function testGrantAll(){const j=testGrantJobs(),g=testGrantGems(),e=testGrantEquip(),c=testLightCodex();alert('測試領取完成！\n全部職業：'+j+' 職\n晶石：'+(g?('目前 '+g.toLocaleString()+'（+90,000）'):'尚未建立帳號，未發放')+'\n全部裝備：'+e+' 件（每件至少1）\n怪物圖鑑全亮：'+c+' 隻\n四國各區域第一關已開放、商店/道具店免 Lv.5');if(typeof renderWallet==='function')renderWallet();}
-document.addEventListener('DOMContentLoaded',()=>{if(typeof ELDIA_TEST_MODE==='undefined'||!ELDIA_TEST_MODE)return;const d=document.createElement('div');d.id='eldia-test-panel';d.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9600;background:#241a10ee;border:2px solid #ff5da2;border-radius:14px;padding:10px 12px;color:#f5e6c8;font-size:13px;box-shadow:0 8px 24px #000a';d.innerHTML='<b style="color:#ff8fbf">測試模式</b> 圖鑑全亮・各區第一關・商店免Lv5<br><button onclick="testGrantAll()" style="font-family:inherit;margin-top:7px;background:#ff5da2;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:900;cursor:pointer">一鍵領取：全職業＋9萬晶石＋全裝備</button> <button onclick="testMaxPlayerLevel()" style="font-family:inherit;margin-top:7px;background:#7c3aed;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:900;cursor:pointer">玩家滿等 Lv.60</button> <button onclick="testMaxAllLevel()" style="font-family:inherit;margin-top:7px;background:#db2777;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:900;cursor:pointer">全隊滿等 Lv.60</button> <button onclick="this.parentElement.style.display=\'none\'" style="font-family:inherit;background:#2a2118;color:#f3e7cf;border:1px solid #8a6d3b;border-radius:999px;padding:7px 10px;cursor:pointer">收起</button>';document.body.appendChild(d);if(window.mobileTestPanelInit)mobileTestPanelInit(d);});
-</script>
-<script>
 /* 手機骨架補強 2026-12-24 */
 function toggleMobileMore(){const n=document.getElementById('rpg-side-nav');if(!n)return;const open=n.classList.toggle('more-open');const b=document.getElementById('nav-more');if(b){b.textContent=open?'收合':'更多';b.setAttribute('aria-expanded',open?'true':'false');}}
 function closeMobileMore(){const n=document.getElementById('rpg-side-nav');if(n)n.classList.remove('more-open');const b=document.getElementById('nav-more');if(b){b.textContent='更多';b.setAttribute('aria-expanded','false');}}
 function isMobileTap(){return window.matchMedia('(max-width:768px)').matches;}
 function equipPickTap(btn,ev){if(ev)ev.stopPropagation();if(btn.dataset.armed!=='1'){document.querySelectorAll('#equip-picker [data-armed]').forEach(b=>{b.dataset.armed='';b.style.outline='';});btn.dataset.armed='1';btn.style.outline='3px solid #ffd75e';equipPreviewDiff(btn.dataset.name);const pv=document.getElementById('equip-preview');if(pv)pv.innerHTML+='<div style="color:#ffd75e;font-weight:900;margin-top:6px">再點一次穿上</div>';return;}try{applyEquip(window._eqName,window._eqSlot,btn.dataset.file,btn.dataset.name);}catch(e){alert('換裝失敗：'+e.message);}document.getElementById('equip-picker').style.display='none';}
 function toggleWeaponShopTip(el,ev){if(!isMobileTap())return;if(ev&&ev.target&&ev.target.closest&&ev.target.closest('button'))return;const t=document.getElementById('weapon-shop-tip');const same=t&&t.style.display!=='none'&&window._tipEquip===(el.dataset&&el.dataset.equip);if(same&&Date.now()-(window._tipAt||0)>400){hideWeaponShopTip();window._tipEquip='';return;}showWeaponShopTip(el,ev);}
-window.mobileTestPanelInit=function(d){if(!isMobileTap())return;const orig=d.innerHTML;const collapse=()=>{d.classList.add('test-collapsed');d.innerHTML='<button type="button" style="font-family:inherit;background:#ff5da2;color:#fff;border:0;border-radius:999px;font-weight:900;cursor:pointer">測試</button>';d.querySelector('button').onclick=expand;};const expand=()=>{d.classList.remove('test-collapsed');d.innerHTML=orig;d.querySelectorAll('button').forEach(b=>{if(b.textContent.trim()==='收起'){b.textContent='收合';b.onclick=collapse;}else{const oc=b.getAttribute('onclick');b.onclick=()=>{try{if(oc)eval(oc);}finally{d.style.display='none';}};}});};collapse();};
 </script>
 <script>document.addEventListener('DOMContentLoaded',()=>{const n=document.getElementById('rpg-side-nav');if(!n||document.getElementById('nav-toggle'))return;const b=document.createElement('button');b.id='nav-toggle';b.type='button';b.textContent='收起導航';b.setAttribute('aria-expanded','true');b.setAttribute('aria-controls','rpg-side-nav');b.onclick=()=>{const c=n.classList.toggle('collapsed');document.body.classList.toggle('nav-collapsed',c);if(c&&typeof closeMobileMore==='function')closeMobileMore();b.textContent=c?'展開導航':'收起導航';b.setAttribute('aria-expanded',c?'false':'true');};document.body.appendChild(b);});</script><script>
 /* 彈窗開啟時鎖定背景捲動，關閉恢復（整備鎖定由 showOnly 的 eldia-prep-open 處理） */

@@ -262,6 +262,13 @@
   }
   #tab-rpg .panel { width: min(1180px, calc(100vw - 48px)); box-sizing: border-box; margin:0 auto; }
   #tab-codex .panel { width: min(1480px, calc(100vw - 48px)); margin:0 auto; }
+  /* 電腦版圖鑑置中 2026-12-26：面板(1480)比 main(1180)寬，margin auto 會溢出右側被裁切，改以容器中心對齊面板中心 */
+  @media(min-width:769px){ #tab-codex .panel { margin-left: calc(50% - min(740px, 50vw - 24px)); margin-right: 0; } #tab-rpg .panel { margin-left: calc(50% - min(590px, 50vw - 24px)); margin-right: 0; } }
+  /* 電腦版圖鑑五個一列 2026-12-26：比照分解兌換，面板收回 main 寬度內不裁切；手機／平板（粗指標且 ≤1366px）不動 */
+  @media(min-width:769px) and (pointer:fine), (min-width:1367px){
+    #tab-codex .panel, #tab-rpg .panel { width: min(1148px, 100%); margin-left: auto; margin-right: auto; }
+    #codex-grid, #equip-codex-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
   .panel h2 { color: var(--gold-soft); font-size: 1.35rem; margin-bottom: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .badge-clickable, .pill-clickable { cursor: pointer; transition: all .2s; }
   .pill-clickable:hover { background: var(--gold); color: #241a10; border-color: var(--gold-soft); box-shadow: 0 0 14px rgba(217,178,111,0.55); }
@@ -555,21 +562,16 @@ img{max-width:100%}
  .grid-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .grid-2,.race-grid,.title-grid{grid-template-columns:minmax(0,1fr)!important}
  .modal-box{width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;max-height:86dvh;overflow-y:auto;box-sizing:border-box}
- #eldia-test-panel{left:8px!important;right:8px;bottom:calc(76px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 16px);box-sizing:border-box}
  .hotspot{min-height:0!important;font-size:9.5px!important;padding:2px 6px!important;border-width:1px!important;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media(max-width:420px){.grid-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.user-bar{font-size:.82rem}}
-/* 手機骨架補強 2026-12-24：稱號防擠／測試收合／hover 位移停用 */
+/* 手機骨架補強 2026-12-24：稱號防擠／hover 位移停用 */
 @media(max-width:768px){
  .title-grid>*{min-width:0;overflow-wrap:anywhere}
  .title-buff-chip{overflow-wrap:anywhere}
  .g-card:hover,.race-card:hover{transform:none}
- #eldia-test-panel.test-collapsed{right:auto!important;padding:0!important;border-radius:999px;overflow:hidden}
- #eldia-test-panel.test-collapsed button{min-height:44px;padding:10px 18px}
 
- /* 2026-12-24 實機截圖修正：建角／圖鑑／教學橫幅／測試鈕 */
- #eldia-test-panel.test-collapsed{width:44px!important;height:44px!important;max-width:44px!important;border-radius:50%!important;left:8px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important}
- #eldia-test-panel.test-collapsed button{white-space:nowrap;width:44px;height:44px;padding:0!important;font-size:11px;border-radius:50%}
+ /* 2026-12-24 實機截圖修正：建角／圖鑑／教學橫幅 */
  #tut-banner{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:calc(100vw - 20px)!important;max-width:calc(100vw - 20px)!important;box-sizing:border-box;padding:12px 12px 12px 82px!important;margin:10px auto!important;z-index:1!important}
  #tut-banner>div:first-child{width:64px!important;height:76px!important;left:6px!important}
  #tut-reward{float:none!important;display:block;margin-top:2px}
@@ -589,7 +591,6 @@ img{max-width:100%}
  .g-card .btn{min-height:40px;margin-top:6px!important}
  #ritual-results{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:58dvh;gap:10px}
  #ritual-overlay{padding:14px 14px calc(84px + env(safe-area-inset-bottom))!important;box-sizing:border-box}
- #eldia-test-panel{z-index:90!important}
  #explore-monster-codex .row-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
  #explore-monster-codex .row-actions .btn{width:100%}
 }
@@ -866,7 +867,6 @@ function monsterTagHtml(t){let h=_mdEsc(t||'');const st={'首領':'color:#ff9d5c
 function monsterById(k,id){const list=MONSTER_CODEX[k]||[];const i=list.findIndex(x=>monsterId(x[0])===id);return i;}
 function _mdEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function _mdDefeated(){let d=[];try{d=JSON.parse(localStorage.getItem('eldia_defeated')||'[]');}catch(e){} d=d.map(x=>x==='巨鉗港口蟹'?'成年港口蟹':x==='王冠史萊姆'?'皇冠史萊姆':x);
- if(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE&&localStorage.getItem('eldia_gacha_current_v7'))d=Object.values(MONSTER_CODEX).flat().map(x=>x[0]);
  return d;}
 function closeMonsterDetail(){const m=document.getElementById('monster-detail-modal');if(m)m.style.display='none';}
 function openMonsterDetail(k,id){_mdKingdom=k;if(typeof id==='number'){_mdIndex=id;}else{const i=monsterById(k,id);_mdIndex=i>=0?i:0;}_mdId=monsterId((MONSTER_CODEX[k]||[])[_mdIndex][0]);renderMonsterDetail();}
@@ -906,7 +906,7 @@ function renderMonsterDetail(){
 
 const CODEX_NAMES={dawn:'晨曦王國',frost:'凜霜王國',arcane:'奧術王國',azure:'碧潮王國'};
 function showKingdomMonsters(k){
- let defeated=localStorage.getItem('eldia_gacha_current_v7')?JSON.parse(localStorage.getItem('eldia_defeated')||'[]'):[]; if(typeof ELDIA_TEST_MODE!=='undefined'&&ELDIA_TEST_MODE&&localStorage.getItem('eldia_gacha_current_v7'))defeated=[...new Set(Object.values(MONSTER_CODEX).flat().map(x=>x[0]))];
+ let defeated=localStorage.getItem('eldia_gacha_current_v7')?JSON.parse(localStorage.getItem('eldia_defeated')||'[]'):[];
  const list=MONSTER_CODEX[k];
  document.getElementById('kingdom-monsters').innerHTML='<b style="color:var(--gold)">'+CODEX_NAMES[k]+'（'+list.filter(x=>defeated.includes(x[0])).length+'/'+list.length+'）</b><div class="monster-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px">'
  +list.map((x,xi)=>{const un=defeated.includes(x[0]);const im=MONSTER_IMG[x[0]]?'images/monsters/'+MONSTER_IMG[x[0]]+'.webp':'';const _tm=(x[6]||'').match(/^【(首領|菁英|稀有)】\s*/);const _tag=monsterTagHtml('【'+(_tm?_tm[1]:'普通')+'】');const _note=_tm?x[6].slice(_tm[0].length):x[6];
@@ -3134,7 +3134,7 @@ function reopenTut(){localStorage.removeItem(tutK('eldia_tut_done'));localStorag
 function skipTut(){tutSkip++;if(tutSkip===1){document.getElementById('tut-dialog').textContent='嗚咪：咦？真的要跳過嗎？這些內容對第一次冒險的人還是很有幫助的喔！再點一次「跳過教學」確認。';setTimeout(()=>tutSkip=0,4000);return;}localStorage.setItem(tutK('eldia_tut_done'),'1');renderTut();}
 setInterval(renderTut,2000);renderTut();
 </script>
-<script>// 艾爾迪亞共用存檔模組（測試版：本機存檔）
+<script>// 艾爾迪亞共用存檔模組（本機存檔）
 const SAVE_KEY='eldia_save_v1';
 const DEFAULT_SAVE={schemaVersion:1,profile:{name:'旅人',kingdom:'晨曦王國',race:'曙裔人',job:'巫師'},economy:{gems:3200,dust:0,copper:0},gacha:{pity:0,cards:{},equipped:[],lastHourly:0,lastDaily:0},rpg:{stamina:100,explorePct:0,partyProgress:{},recruited:[],positions:{},inventory:{storage:[],partyBags:{}}},updatedAt:Date.now()};
 function loadSave(){try{const raw=localStorage.getItem(SAVE_KEY);if(raw)return JSON.parse(raw);}catch(e){}return migrateOldSave();}
@@ -3143,15 +3143,7 @@ function migrateOldSave(){const d=JSON.parse(JSON.stringify(DEFAULT_SAVE));try{c
 function exportSave(){const raw=localStorage.getItem(SAVE_KEY)||JSON.stringify(loadSave());return btoa(unescape(encodeURIComponent(raw)));}
 function importSave(code){try{const parsed=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));if(!parsed||typeof parsed!=='object'||!parsed.schemaVersion)throw new Error('格式無效');saveSave(parsed);return{ok:true,data:parsed};}catch(e){return{ok:false,error:'存檔碼無效或已損毀'};}}
 loadSave();
-</script><script>function deleteAccount(){if(confirm('確定刪除這隻帳號？存檔會消失')){Object.keys(localStorage).filter(k=>k.startsWith('eldia')).forEach(k=>localStorage.removeItem(k));location.reload();}}</script><div id="music-vol-box" style="display:none;position:fixed;top:72px;right:24px;width:230px;z-index:2000;background:#241a10;border:1px solid #d9b26f;border-radius:12px;padding:10px 14px;color:#e8c87a">音樂音量 <input type="range" min="0" max="100" value="20" style="accent-color:#d9b26f" oninput="setMusicVolume(this.value)"></div><div id="sfx-vol-box" style="display:none;position:fixed;top:128px;right:24px;width:230px;z-index:2000;background:#241a10;border:1px solid #d9b26f;border-radius:12px;padding:10px 14px;color:#e8c87a">音效音量 <input type="range" min="0" max="100" value="60" style="accent-color:#d9b26f" oninput="try{setSfxVolume(this.value)}catch(e){}"></div><script>document.addEventListener('click',e=>{if(e.target.closest('#music-toggle')){const b=document.getElementById('music-vol-box');b.style.display=b.style.display==='none'?'block':'none';}if(e.target.closest('#sfx-toggle')){const b=document.getElementById('sfx-vol-box');b.style.display=b.style.display==='none'?'block':'none';}});</script><script>
-/* 測試功能：主網頁怪物圖鑑全亮＋9萬晶石＋裝備全給 */
-function testGrantGemsIdx(){try{const accs=JSON.parse(localStorage.getItem('eldia_gacha_accounts_v7')||'{}');const cid=localStorage.getItem('eldia_gacha_current_v7')||Object.keys(accs)[0];if(!cid||!accs[cid]){alert('尚未建立帳號，先註冊/登入再領取喔');return;}accs[cid].gems=(accs[cid].gems||0)+90000;localStorage.setItem('eldia_gacha_accounts_v7',JSON.stringify(accs));const names=[...new Set(Object.values(MONSTER_CODEX).flat().map(x=>x[0]))];localStorage.setItem('eldia_defeated',JSON.stringify(names));const ow=equipCodexOwned();EQUIP_CODEX_LIST.forEach(e=>{if(!(ow[e.name]>0))ow[e.name]=1;});localStorage.setItem('eldia_owned_equip',JSON.stringify(ow));localStorage.setItem('eldia_equip_codex_unlocked',JSON.stringify(EQUIP_CODEX_LIST.map(e=>e.name)));alert('測試領取完成！晶石目前 '+accs[cid].gems.toLocaleString()+'（+90,000），怪物圖鑑全亮 '+names.length+' 隻，裝備全給 '+EQUIP_CODEX_LIST.length+' 件（每件至少1）');location.reload();}catch(e){alert('領取失敗：'+e.message);}}
-const ELDIA_TEST_MODE=new URLSearchParams(location.search).get('dev')==='1';document.addEventListener('DOMContentLoaded',()=>{if(!ELDIA_TEST_MODE)return;const d=document.createElement('div');d.id='eldia-test-panel';d.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9600;background:#241a10ee;border:2px solid #ff5da2;border-radius:14px;padding:10px 12px;color:#f5e6c8;font-size:13px;box-shadow:0 8px 24px #000a';d.innerHTML='<b style="color:#ff8fbf">測試模式</b> 怪物／裝備圖鑑全亮<br><button onclick="testGrantGemsIdx()" style="font-family:inherit;margin-top:7px;background:#ff5da2;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-weight:900;cursor:pointer">領取 9 萬晶石＋圖鑑全亮＋裝備全給</button> <button onclick="this.parentElement.style.display=\'none\'" style="font-family:inherit;background:#2a2118;color:#f3e7cf;border:1px solid #8a6d3b;border-radius:999px;padding:7px 10px;cursor:pointer">收起</button>';document.body.appendChild(d);if(window.mobileTestPanelInit)mobileTestPanelInit(d);});
-</script>
-<script>
-window.mobileTestPanelInit=function(d){if(!window.matchMedia('(max-width:768px)').matches)return;const orig=d.innerHTML;const collapse=()=>{d.classList.add('test-collapsed');d.innerHTML='<button type="button" style="font-family:inherit;background:#ff5da2;color:#fff;border:0;border-radius:999px;font-weight:900;cursor:pointer">測試</button>';d.querySelector('button').onclick=expand;};const expand=()=>{d.classList.remove('test-collapsed');d.innerHTML=orig;d.querySelectorAll('button').forEach(b=>{if(b.textContent.trim()==='收起'){b.textContent='收合';b.onclick=collapse;}else{const oc=b.getAttribute('onclick');b.onclick=()=>{try{if(oc)eval(oc);}finally{d.style.display='none';}};}});};collapse();};
-</script>
-<script>document.addEventListener('DOMContentLoaded',()=>{const n=document.querySelector('.nav-tabs');if(!n||document.getElementById('nav-toggle'))return;const b=document.createElement('button');b.id='nav-toggle';b.textContent='收起導航';b.onclick=()=>{n.classList.toggle('collapsed');b.textContent=n.classList.contains('collapsed')?'展開導航':'收起導航';};(document.querySelector('.user-bar')?.parentElement||document.body).appendChild(b);});</script>
+</script><script>function deleteAccount(){if(confirm('確定刪除這隻帳號？存檔會消失')){Object.keys(localStorage).filter(k=>k.startsWith('eldia')).forEach(k=>localStorage.removeItem(k));location.reload();}}</script><div id="music-vol-box" style="display:none;position:fixed;top:72px;right:24px;width:230px;z-index:2000;background:#241a10;border:1px solid #d9b26f;border-radius:12px;padding:10px 14px;color:#e8c87a">音樂音量 <input type="range" min="0" max="100" value="20" style="accent-color:#d9b26f" oninput="setMusicVolume(this.value)"></div><div id="sfx-vol-box" style="display:none;position:fixed;top:128px;right:24px;width:230px;z-index:2000;background:#241a10;border:1px solid #d9b26f;border-radius:12px;padding:10px 14px;color:#e8c87a">音效音量 <input type="range" min="0" max="100" value="60" style="accent-color:#d9b26f" oninput="try{setSfxVolume(this.value)}catch(e){}"></div><script>document.addEventListener('click',e=>{if(e.target.closest('#music-toggle')){const b=document.getElementById('music-vol-box');b.style.display=b.style.display==='none'?'block':'none';}if(e.target.closest('#sfx-toggle')){const b=document.getElementById('sfx-vol-box');b.style.display=b.style.display==='none'?'block':'none';}});</script><script>document.addEventListener('DOMContentLoaded',()=>{const n=document.querySelector('.nav-tabs');if(!n||document.getElementById('nav-toggle'))return;const b=document.createElement('button');b.id='nav-toggle';b.textContent='收起導航';b.onclick=()=>{n.classList.toggle('collapsed');b.textContent=n.classList.contains('collapsed')?'展開導航':'收起導航';};(document.querySelector('.user-bar')?.parentElement||document.body).appendChild(b);});</script>
 <script>
 /* ===== 音樂鑑賞播放器：只留遊戲實際播放的 18 首，掛機循環 ===== */
 const MUSIC_TRACKS=[
